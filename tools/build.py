@@ -1,0 +1,658 @@
+#!/usr/bin/env python3
+"""
+FlexiNex site generator.
+
+All page content lives in this file (PRODUCTS, PROJECTS, INDUSTRIES ...).
+Run from the repo root:   python3 tools/build.py
+It writes plain static HTML files (index.html, products/*.html, ...) and
+assets/js/data.js. The output needs no build step to host.
+"""
+import json, os, html
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+E = html.escape
+
+# ------------------------------------------------------------------ icons
+I = {
+ 'erp':'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+ 'hrms':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ 'crm':'<path d="M3 12h4l3 7 4-14 3 7h4"/>',
+ 'asset':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/>',
+ 'ext':'<path d="M9 3h6v4a2 2 0 1 0 4 0V3h2v18H3V3h2v4a2 2 0 1 0 4 0z"/>',
+ 'arrow':'<path d="M7 17 17 7M8 7h9v9"/>',
+ 'right':'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ 'left':'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ 'check':'<path d="M20 6 9 17l-5-5"/>',
+ 'x':'<path d="M6 6l12 12M18 6 6 18"/>',
+ 'chev':'<path d="m6 9 6 6 6-6"/>',
+ 'pin':'<path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ 'mail':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ 'phone':'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+ 'people':'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/>',
+ 'link':'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11 16.7 6M7.3 13l9.4 5"/>',
+ 'tool':'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.6-.4-.4-2.6z"/>',
+ 'grow':'<path d="M3 20h18M6 16v-3M10 16V9M14 16v-5M18 16V5"/>',
+ 'db':'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ 'factory':'<path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/>',
+ 'bag':'<path d="M3 9h18l-2 11H5zM8 9V6a4 4 0 0 1 8 0v3"/>',
+ 'build':'<path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/>',
+ 'brief':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+ 'store':'<path d="M4 10v10h16V10M3 4h18l-1 6H4z"/>',
+ 'school':'<path d="M2 9l10-5 10 5-10 5zM6 11v5c2 2 10 2 12 0v-5"/>',
+ 'ledger':'<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/>',
+ 'box':'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+ 'cart':'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/>',
+ 'invoice':'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+ 'gear':'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+ 'chart':'<path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/>',
+ 'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ 'cal':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ 'wallet':'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18"/>',
+ 'user':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ 'doc':'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>',
+ 'bell':'<path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/>',
+ 'target':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ 'funnel':'<path d="M3 4h18l-7 9v6l-4 2v-8z"/>',
+ 'tag':'<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+ 'wrench':'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.6-.4-.4-2.6z"/>',
+ 'shield':'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+ 'flow':'<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h4a2 2 0 0 1 2 2v7"/>',
+ 'plug':'<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',
+ 'scan':'<path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4M7 12h10"/>',
+ 'search':'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+}
+def ic(name, w=None, sw='1.8'):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[name]}</svg>'
+
+LOGO = lambda dark='#0b0b12', acc='#4f1df0': f'<svg viewBox="0 0 52 40" fill="none" aria-hidden="true"><rect x="0" y="22" width="16" height="16" rx="8" fill="{dark}"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="{dark}"/><path d="M30 20h14l-4 8H26z" fill="{acc}"/></svg>'
+
+# ------------------------------------------------------------------ content
+CONTACT = dict(
+  address='Plot No. 1051, I Block, 35th Street, Anna Nagar 18th Main Road, Chennai – 600040',
+  email='sales@flexinextechnologies.com', phone1='70922 03304', phone2='98403 36165',
+  tel1='+917092203304', tel2='+919840336165')
+
+PRODUCTS = [
+ dict(slug='erp', short='ERP', name='Enterprise Resource Planning', icon='erp', silk='violet',
+  tag='Run the whole business on one ledger.',
+  intro='Finance, inventory, purchase, sales and production in one connected system — so every number your team sees comes from the same source.',
+  features=[
+   ('Finance & accounts','General ledger, payables, receivables, bank reconciliation and GST-ready books.','ledger'),
+   ('Inventory','Multi-location stock, batches, reorder levels and transfers between warehouses.','box'),
+   ('Purchase','Indents, purchase orders, GRN and multi-level approvals with vendor history.','cart'),
+   ('Sales & billing','Quotations, sales orders, dispatch and invoicing linked end to end.','invoice'),
+   ('Production','Bills of material, work orders and job-wise cost tracking.','gear'),
+   ('Reports & MIS','Role-based dashboards and the report formats your team already uses.','chart'),
+   ('Approvals','Configurable approval chains for purchases, expenses and discounts.','shield'),
+   ('Audit trail','Every change is logged with who made it and when.','search')],
+  flow=[('Indent','Department raises a need','doc'),('Purchase order','Approved and sent to vendor','cart'),('Goods receipt','Stock checked into stores','box'),('Invoice','Matched to PO and GRN','invoice'),('Payment','Posted to the ledger','wallet')],
+  benefits=[('One version of the truth','Sales, stores and accounts work from the same data, so month-end stops being a reconciliation exercise.'),('Live stock visibility','Know what is on hand, on order and committed across every location.'),('Faster decisions','Dashboards update as transactions happen — no waiting for spreadsheets.')],
+  faqs=[('Can ERP be set up for our existing chart of accounts?','Yes. Masters such as your chart of accounts, items, customers and vendors are configured during implementation, and existing data can be migrated.'),('Does ERP work with HRMS and CRM?','Yes. Payroll from HRMS posts into ERP accounts, and CRM quotations convert directly into ERP sales orders — no re-entry.'),('Can we start with only accounts and inventory?','Yes. You can switch on the parts you need first and add purchase, production or other modules later.')],
+  mini=dict(t='Sales Orders',s='This week',k=[('Orders','148'),('Value','₹62.4 L'),('Dispatched','91%')],rows=[('SO-2481 · Kumar Traders','Dispatched','g'),('SO-2480 · Apex Industries','Packing','v'),('SO-2479 · Sri Balaji Agencies','Invoice due','o'),('SO-2478 · Nova Retail','Dispatched','g')])),
+ dict(slug='hrms', short='HRMS', name='Human Resource Management', icon='hrms', silk='plum', shift='.6',
+  tag='People, attendance and payroll — connected.',
+  intro='Hire-to-retire people management with attendance, leave and payroll built in, posting straight into your accounts.',
+  features=[
+   ('Employee records','One profile per employee with documents, history and reporting lines.','user'),
+   ('Attendance','Shift rosters with biometric device integration and late-mark rules.','clock'),
+   ('Leave management','Leave policies, balances and approval workflows per location.','cal'),
+   ('Payroll','Salary structures, statutory deductions and payslips, posted to the ledger.','wallet'),
+   ('Onboarding','Checklists and document collection for new joiners.','doc'),
+   ('Self-service','Employees view payslips, apply for leave and update details.','people'),
+   ('Reimbursements','Expense claims with approvals and payroll settlement.','invoice'),
+   ('HR reports','Headcount, attrition, attendance and cost reports.','chart')],
+  flow=[('Attendance','Captured from devices','clock'),('Leave & OT','Approved by managers','cal'),('Payroll run','Calculated with rules','wallet'),('Payslips','Shared with employees','doc'),('Accounts','Posted to ERP ledger','ledger')],
+  benefits=[('No more payroll spreadsheets','Attendance, leave and overtime flow into payroll automatically.'),('Clear records','Every employee document and change in one place.'),('Less HR admin','Self-service removes routine requests from the HR desk.')],
+  faqs=[('Can HRMS connect to our biometric devices?','Attendance can be brought in from supported biometric devices or imported files; we confirm your devices during scoping.'),('Does payroll post into accounts automatically?','Yes, when used with FlexiNex ERP the payroll journal posts to the ledger without re-entry.'),('Can we run different leave policies for different locations?','Yes. Policies, holidays and shifts can be set per location or employee group.')],
+  mini=dict(t='Attendance',s='Today',k=[('Present','452'),('On leave','18'),('Late','9')],rows=[('Production — Shift A','98%','g'),('Stores & Logistics','94%','g'),('Sales — Field','Pending sync','v'),('Admin & Accounts','100%','g')])),
+ dict(slug='crm', short='CRM', name='Customer Relationship Management', icon='crm', silk='indigo', shift='.3',
+  tag='Every lead followed up. Every quote tracked.',
+  intro='Capture every enquiry, schedule every follow-up and turn quotations into orders — with the full customer history in one view.',
+  features=[
+   ('Lead capture','Enquiries from website, phone, email and walk-ins in one list.','funnel'),
+   ('Follow-ups','Reminders and task lists so no lead goes cold.','bell'),
+   ('Quotations','Branded quotes that convert straight into sales orders.','invoice'),
+   ('Pipeline','Stage-wise view of every opportunity and its value.','chart'),
+   ('Customer 360°','Orders, invoices, payments and conversations together.','user'),
+   ('Targets','Sales targets and achievement by person and region.','target'),
+   ('Activity log','Calls, visits and meetings recorded against each account.','clock'),
+   ('Reports','Conversion, source and team performance reports.','grow')],
+  flow=[('Enquiry','Lead captured','funnel'),('Qualify','Assigned and contacted','user'),('Quotation','Sent and tracked','invoice'),('Order','Converted in ERP','cart'),('Repeat','Follow-up for next order','bell')],
+  benefits=[('No lost enquiries','Every lead has an owner and a next step.'),('Faster quoting','Prices and items come from ERP masters.'),('Manager visibility','See the full funnel without chasing updates.')],
+  faqs=[('Can CRM capture website enquiries?','Yes. Website forms can feed leads directly into CRM; we set this up during implementation.'),('Do quotations become sales orders?','Yes, with FlexiNex ERP an accepted quotation converts to a sales order in one step.'),('Can field sales use it?','Sales teams can log visits and follow-ups from their phones through the web interface.')],
+  mini=dict(t='Pipeline',s='This quarter',k=[('Leads','920'),('Qualified','341'),('Won','64')],rows=[('Website enquiry · Machinery','New','v'),('Follow-up · Textiles client','Today','o'),('Quotation sent · Pharma','Negotiation','v'),('Order won · Auto components','Won','g')])),
+ dict(slug='asset-management', short='Assets', name='Asset Management', icon='asset', silk='teal', shift='.8',
+  tag='Know where every asset is — and what it needs.',
+  intro='Track, assign, maintain and depreciate every asset across locations, from machines and vehicles to laptops and furniture.',
+  features=[
+   ('Asset register','Tag and classify every asset with location, owner and value.','tag'),
+   ('Issue & return','Assign assets to staff, departments or sites and track returns.','people'),
+   ('Maintenance','Preventive schedules, AMC contracts and breakdown logs.','wrench'),
+   ('Depreciation','Automatic depreciation by method, posted to the books.','ledger'),
+   ('Physical audit','Verification drives with tag scanning and variance reports.','scan'),
+   ('Alerts','Warranty, insurance and renewal reminders before they lapse.','bell'),
+   ('Transfers','Move assets between branches with approvals and history.','flow'),
+   ('Reports','Asset value, utilisation and maintenance cost reports.','chart')],
+  flow=[('Purchase','Asset added on receipt','cart'),('Tag','Registered and labelled','tag'),('Assign','Issued to user or site','user'),('Maintain','Service and AMC tracked','wrench'),('Depreciate','Posted to accounts','ledger')],
+  benefits=[('No missing assets','Every item has a location and a custodian.'),('Planned maintenance','Service before breakdown, with costs recorded.'),('Accurate books','Depreciation calculated and posted automatically.')],
+  faqs=[('Can we tag assets with barcodes or QR codes?','Yes. Assets can be labelled and looked up by tag during audits and transfers.'),('Does it calculate depreciation?','Yes, using the methods and rates you configure, and it posts to FlexiNex ERP accounts.'),('Can it track AMC contracts?','Yes. AMC and warranty dates are recorded with reminders before expiry.')],
+  mini=dict(t='Asset Register',s='All locations',k=[('Assets','3,180'),('Assigned','2,904'),('AMC due','17')],rows=[('CNC Machine · Plant 2','In service','v'),('Laptop · Accounts team','Assigned','g'),('Forklift · Warehouse 1','AMC due','o'),('Generator · HQ','Active','g')])),
+ dict(slug='enterprise-extensions', short='Extensions', name='Enterprise Extensions', icon='ext', silk='aurora', shift='.4',
+  tag='Built around your trade, not a template.',
+  intro='Custom modules, integrations and workflows that extend the FlexiNex platform for the way your business works.',
+  features=[
+   ('Custom modules','New screens and logic for processes unique to your trade.','gear'),
+   ('Integrations','Connect banks, government portals, e-commerce and other tools.','plug'),
+   ('Workflows','Multi-level approval chains with your own rules.','flow'),
+   ('Custom reports','Report and print formats exactly as your team uses them.','doc'),
+   ('Role-based access','Each user sees only the data they need.','shield'),
+   ('Dashboards','KPI views designed for owners, managers and teams.','chart'),
+   ('Data import','Bring in data from spreadsheets and older systems.','db'),
+   ('Scales with you','Add users, branches and modules as you grow.','grow')],
+  flow=[('Discover','We study your process','search'),('Scope','Agreed in writing','doc'),('Build','Developed on the core','gear'),('Test','Checked with your team','shield'),('Go live','Supported after launch','grow')],
+  benefits=[('Fits your process','Software adapts to you, not the other way round.'),('One platform','Extensions share the same data as every other module.'),('Room to grow','Add capability without changing systems.')],
+  faqs=[('Can you build a module that is specific to our industry?','Yes — that is what Enterprise Extensions are for. The scope is agreed before work starts.'),('Which systems can you integrate with?','We assess each integration during scoping; common examples are banks, government portals and e-commerce platforms.'),('Will extensions survive future updates?','Extensions are built on the FlexiNex core, so they keep working with the rest of the platform.')],
+  mini=dict(t='Workflows',s='Configured',k=[('Workflows','24'),('Integrations','6'),('Reports','58')],rows=[('PO above ₹5L → MD approval','Active','g'),('E-invoice portal sync','Active','g'),('Custom dispatch report','Draft','v'),('Bank reconciliation feed','Scheduled','o')])),
+]
+LABELS = {'erp':'ERP','hrms':'HRMS','crm':'CRM','asset-management':'Asset Management','enterprise-extensions':'Enterprise Extensions'}
+for p in PRODUCTS: p['url'] = f"products/{p['slug']}.html"; p['label'] = LABELS[p['slug']]
+
+U = lambda i: f'https://images.unsplash.com/{i}?auto=format&fit=crop&w=1000&q=75'
+PROJECTS = [
+ dict(tag='Manufacturing',ind='manufacturing',title='Multi-plant ERP rollout',desc='Production, inventory and accounts unified across plants with live stock visibility.',mods=['ERP','Inventory','Production'],img=U('photo-1565793298595-6a879b1d9492'),c='#2a2550',
+  challenge='Each plant kept its own stock and cost sheets, so consolidated numbers took days and rarely matched.',solution='A single ERP with plant-wise warehouses, BOM-based production and consolidated accounts updated in real time.'),
+ dict(tag='Distribution',ind='distribution',title='Order-to-cash, end to end',desc='Quotes, orders, dispatch and invoicing connected for a regional distribution network.',mods=['ERP','CRM'],img=U('photo-1586528116311-ad8dd3c8310d'),c='#1f3a3a',
+  challenge='Orders arrived by phone and WhatsApp, and dispatch and billing were handled in separate tools.',solution='CRM quotations converting to ERP sales orders, with dispatch tracking and automatic invoicing.'),
+ dict(tag='Construction',ind='construction',title='Site-wise job costing',desc='Material, labour and expenses tracked per site, with live cost against budget.',mods=['ERP','Assets'],img=U('photo-1541888946425-d81bb19240f5'),c='#4a2a1c',
+  challenge='Project costs were only known after the job was finished, making overruns hard to control.',solution='Site-wise stores, material issue and labour costing with budget-versus-actual dashboards for every project.'),
+ dict(tag='Services',ind='services',title='HRMS & payroll transformation',desc='Attendance, leave and payroll moved off spreadsheets and posted straight to the ledger.',mods=['HRMS','Payroll'],img=U('photo-1522071820081-009f0129c71c'),c='#2b2b3a',
+  challenge='Payroll was prepared manually every month from attendance registers and leave forms.',solution='Device-based attendance, online leave approvals and rule-based payroll posting to accounts.'),
+ dict(tag='Warehousing',ind='distribution',title='Multi-warehouse inventory',desc='Batch tracking, transfers and reorder levels across four warehouses.',mods=['ERP','Inventory'],img=U('photo-1553413077-190dd305871c'),c='#1c2a40',
+  challenge='Stock-outs and excess stock existed at the same time because warehouses could not see each other.',solution='Central inventory with batch tracking, inter-warehouse transfers and automatic reorder alerts.'),
+ dict(tag='Sales teams',ind='services',title='CRM for field sales',desc='Leads, visit reports and follow-ups in one view, with the full funnel for managers.',mods=['CRM'],img=U('photo-1556761175-5973dc0f32e7'),c='#3a2440',
+  challenge='Managers had no view of field activity and many enquiries were never followed up.',solution='Lead assignment, follow-up reminders, visit logging and stage-wise pipeline reports.'),
+ dict(tag='Enterprise',ind='manufacturing',title='Custom approvals & integrations',desc='Tailored approval chains and integrations, built as extensions on the core platform.',mods=['Extensions','ERP'],img=U('photo-1497366216548-37526070297c'),c='#202530',
+  challenge='Purchase approvals depended on email chains and data was re-typed into portals.',solution='Value-based approval workflows and integrations that push data to external portals automatically.'),
+ dict(tag='Institutions',ind='education',title='Connected HR & asset suite',desc='Staff records and campus asset registers on a single shared database.',mods=['HRMS','Assets'],img=U('photo-1600880292203-757bb62b4baf'),c='#2a2030',
+  challenge='Staff data and equipment registers were spread across campuses in different formats.',solution='Central HRMS with campus-wise asset registers, transfers and physical audit tools.'),
+]
+
+INDUSTRIES = [
+ dict(id='manufacturing',name='Manufacturing',icon='factory',short='Production planning, BOMs, quality and plant-wise costing.',
+  chal=['Stock and costing kept separately per plant','Production delays from material shortages','Month-end consolidation takes days'],
+  solv=['BOM-based production with material planning','Plant-wise warehouses with live stock','Consolidated accounts updated as you work'],mods=['erp','hrms','asset-management']),
+ dict(id='distribution',name='Trading & Distribution',icon='bag',short='Multi-warehouse stock, orders, dispatch and collections.',
+  chal=['Orders arrive through many channels','No single view of stock across warehouses','Collections tracked in spreadsheets'],
+  solv=['CRM quotations that convert to orders','Multi-warehouse inventory with transfers','Receivables ageing and follow-up reminders'],mods=['erp','crm']),
+ dict(id='construction',name='Construction & Projects',icon='build',short='Site-wise job costing, material tracking and contractor billing.',
+  chal=['Costs known only after the project ends','Material issued to sites is hard to track','Equipment moves between sites without records'],
+  solv=['Project-wise budgets and cost tracking','Site stores with material issue and returns','Asset transfers between sites with history'],mods=['erp','asset-management','hrms']),
+ dict(id='services',name='Professional Services',icon='brief',short='Projects, timesheets, billing and people in one place.',
+  chal=['Billing depends on manual timesheets','Leads and proposals tracked in email','Payroll prepared by hand'],
+  solv=['Client and project billing in ERP','CRM pipeline with follow-ups','HRMS attendance and payroll'],mods=['crm','hrms','erp']),
+ dict(id='retail',name='Multi-branch Retail',icon='store',short='Branch stock, transfers and asset registers across locations.',
+  chal=['Each branch works in isolation','Transfers between branches go unrecorded','Store equipment not tracked'],
+  solv=['Central item master with branch stock','Approved inter-branch transfers','Asset register per branch'],mods=['erp','asset-management']),
+ dict(id='education',name='Education & Institutions',icon='school',short='Staff records, payroll and campus asset management.',
+  chal=['Staff records spread across campuses','Payroll with many allowance rules','Lab and IT equipment hard to audit'],
+  solv=['Central HRMS with campus-wise access','Rule-based payroll','Asset register with physical audits'],mods=['hrms','asset-management','erp']),
+]
+
+WHY = [
+ ('Direct access','Speak to the people who build your system — no call-centre layers, no tickets lost in a queue.','people'),
+ ('Connected platform','ERP, HRMS, CRM and assets share one database — one version of the truth across every department.','link'),
+ ('Tailored to your trade','Your documents, approval chains and reports, configured around how you already operate.','tool'),
+ ('Start small, scale freely','Begin with one module and add more as you grow — without migrating to a new system.','grow')]
+
+STEPS = [
+ ('Scope','We agree the scope in writing before work begins, so there are no surprises later.'),
+ ('Customise','Modules are shaped around your processes, documents and approval flows.'),
+ ('Implement','Data migration, hands-on training and a carefully planned go-live for every team.'),
+ ('Support & improve','We stay close after go-live and refine the system with you, cycle after cycle.')]
+
+PRINCIPLES = [
+ ('Flexibility','Software that bends to your process — configured, extended and adjusted as you change.','tool'),
+ ('Customer focus','We stay close after go-live, because the real work starts when your team uses the system.','people'),
+ ('Clarity','Scope, timelines and responsibilities are agreed before any work starts.','search'),
+ ('Continuous improvement','Every cycle, we review how the system is used and make it better with you.','grow')]
+
+FAQ_HOME = [
+ ('Can we start with just one module?','Yes. Most clients start with the module they need most — often ERP or HRMS — and switch on others later. Every module shares the same database, so nothing has to be migrated again.'),
+ ('Do the modules really share data?','Yes. Payroll from HRMS posts into ERP accounts, CRM quotations become ERP sales orders, and assets depreciate straight into the books.'),
+ ('Can FlexiNex be customised for our industry?','Yes. Setup is tailored to your trade, and Enterprise Extensions cover processes that need custom modules, workflows or integrations.'),
+ ('What happens after go-live?','We stay close. Support and continuous improvement are part of how we work — you speak directly to the team that built your system.'),
+ ('How do we get started?','Book a demo. We will understand your process, show FlexiNex working on similar workflows, and agree the scope in writing before any work begins.')]
+
+DATA_JS = {
+ 'products':[dict(slug=p['slug'],short=p['short'],name=p['name'],intro=p['intro'],url=p['url'],features=[[f[0],f[1]] for f in p['features']],mini=dict(t=p['mini']['t'],s=p['mini']['s'],k=p['mini']['k'],rows=p['mini']['rows'])) for p in PRODUCTS],
+ 'projects':PROJECTS,
+ 'industries':[dict(id=i['id'],name=i['name']) for i in INDUSTRIES],
+}
+
+# ------------------------------------------------------------------ layout
+NAV = [('Products','products.html'),('Industries','industries.html'),('Projects','projects.html'),('About us','about.html'),('Contact','contact.html')]
+
+def btn(label, href, cls=''):
+    return f'<a href="{href}" class="btn {cls}"><span class="l">{label}</span><span class="a">{ic("arrow", sw="2.2")}</span></a>'
+
+def tlink(label, href):
+    return f'<a href="{href}" class="tlink">{label} {ic("right", sw="2")}</a>'
+
+def page(path, title, desc, body, current='', extra_head=''):
+    depth = path.count('/')
+    R = '../' * depth
+    fix = lambda s: s.replace('href="~/', f'href="{R}').replace('src="~/', f'src="{R}').replace("url('~/", f"url('{R}")
+    prod_links = ''.join(f'<a href="~/{p["url"]}"><span class="ic">{ic(p["icon"])}</span><span><b>{p["label"]}</b><span>{E(p["tag"])}</span></span></a>' for p in PRODUCTS)
+    ind_links = ''.join(f'<a href="~/industries.html#{i["id"]}"><span class="ic">{ic(i["icon"])}</span><span><b>{i["name"]}</b><span>{E(i["short"])}</span></span></a>' for i in INDUSTRIES[:4])
+    menu = ''
+    for label, href in NAV:
+        cur = ' cur' if current == href else ''
+        if label == 'Products':
+            menu += f'''<li><a href="~/{href}" class="{cur.strip()}">Products {ic("chev", sw="2")}</a>
+        <div class="mega"><div class="mega-list">{prod_links}</div>
+          <div class="mega-feat"><div><span class="eyebrow" style="color:#c9bdff">Platform</span><h4>One connected platform</h4><p>Every module shares the same data from day one. Start with one, add the rest as you grow.</p></div>{tlink("Compare all products","~/products.html")}</div></div></li>'''
+        elif label == 'Industries':
+            menu += f'<li><a href="~/{href}" class="{cur.strip()}">Industries {ic("chev", sw="2")}</a><div class="mega sm"><div class="mega-list">{ind_links}<a href="~/industries.html"><span class="ic">{ic("right")}</span><span><b>All industries</b><span>See how we fit your trade</span></span></a></div></div></li>'
+        else:
+            menu += f'<li><a href="~/{href}" class="{cur.strip()}">{label}</a></li>'
+    drawer = ''.join(f'<a class="big" href="~/{h}">{l} {ic("right", sw="1.6")}</a>' for l, h in NAV)
+    drawer_subs = ''.join(f'<a href="~/{p["url"]}">{p["short"]}</a>' for p in PRODUCTS)
+    footer_prod = ''.join(f'<li><a href="~/{p["url"]}">{p["name"] if p["slug"]!="erp" else "ERP"}</a></li>' for p in PRODUCTS)
+    footer_ind = ''.join(f'<li><a href="~/industries.html#{i["id"]}">{i["name"]}</a></li>' for i in INDUSTRIES[:5])
+    doc = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<meta name="theme-color" content="#eceef4">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:type" content="website">
+<link rel="icon" href="~/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="~/assets/css/style.css">
+{extra_head}
+</head>
+<body>
+<a href="#main" class="sr">Skip to content</a>
+<div class="veil" aria-hidden="true"><i></i><i></i>{LOGO('#fff','#a998ff')}</div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wide">
+    <a href="~/index.html" class="brand" aria-label="FlexiNex Technologies home">{LOGO()}<span><b>FLEXINEX</b><small>TECHNOLOGIES</small></span></a>
+    <nav aria-label="Main"><ul class="menu">{menu}</ul></nav>
+    <div class="nav-r">
+      {btn("Book a demo","~/contact.html","sm")}
+      <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" aria-label="Menu">
+  {drawer}
+  <div class="subs">{drawer_subs}</div>
+  <div style="margin-top:20px">{btn("Book a demo","~/contact.html")}</div>
+  <div class="dfoot"><span>{CONTACT["email"]}</span><span>{CONTACT["phone1"]} · {CONTACT["phone2"]}</span></div>
+</div>
+
+<main id="main">
+{body}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cta r">
+      <h3>Ready to see FlexiNex running on your processes?</h3>
+      <div class="btns">{btn("Book a demo","~/contact.html")}<a href="~/products.html" class="btn-o">Explore products</a></div>
+    </div>
+    <div class="fgrid">
+      <div><a href="~/index.html" class="brand">{LOGO()}<span><b>FLEXINEX</b><small>TECHNOLOGIES</small></span></a>
+        <p>Flexible Solutions. Smarter Technology. Connected ERP, HRMS, CRM and asset software for growing businesses.</p></div>
+      <div><h6>Products</h6><ul>{footer_prod}</ul></div>
+      <div><h6>Industries</h6><ul>{footer_ind}</ul></div>
+      <div><h6>Company</h6><ul><li><a href="~/about.html">About us</a></li><li><a href="~/projects.html">Projects</a></li><li><a href="~/about.html#process">How we work</a></li><li><a href="~/contact.html">Contact</a></li></ul></div>
+      <div><h6>Contact</h6><ul><li><a href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a></li><li><a href="tel:{CONTACT["tel1"]}">{CONTACT["phone1"]}</a></li><li><a href="tel:{CONTACT["tel2"]}">{CONTACT["phone2"]}</a></li><li><a href="~/contact.html#visit">Anna Nagar, Chennai</a></li></ul></div>
+    </div>
+    <div class="wordmark" aria-hidden="true">FLEXINEX</div>
+    <div class="fbot"><span>© <span data-year>2026</span> FlexiNex Technologies. All rights reserved.</span><a href="#main" class="to-top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script src="~/assets/js/config.js"></script>
+<script src="~/assets/js/data.js"></script>
+<script src="~/assets/vendor/lenis.min.js"></script>
+<script src="~/assets/js/main.js"></script>
+<script type="module" src="~/assets/js/scenes.js"></script>
+</body>
+</html>
+'''
+    out = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(fix(doc))
+
+# ------------------------------------------------------------------ shared blocks
+def page_hero(crumbs, eyebrow, title, lead, ctas, side='', silk='violet', shift='0', short=False):
+    cr = ' <span>/</span> '.join([f'<a href="{h}">{l}</a>' for l, h in crumbs[:-1]] + [f'<span aria-current="page">{crumbs[-1][0]}</span>'])
+    return f'''<div class="ph-wrap"><section class="ph{' short' if short else ''} on-dark" data-enter>
+  <canvas class="gl" data-silk="{silk}" data-shift="{shift}"></canvas>
+  <div class="inner">
+    <div>
+      <nav class="crumbs lift" aria-label="Breadcrumb">{cr}</nav>
+      <span class="eyebrow lift">{eyebrow}</span>
+      <h1 class="split" style="margin-top:1.1rem">{title}</h1>
+      <p class="lead lift">{lead}</p>
+      <div class="btns lift">{ctas}</div>
+    </div>
+    {f'<div class="ph-side lift">{side}</div>' if side else ''}
+  </div>
+</section></div>'''
+
+def faq_block(items, title='Questions, answered.', eyebrow='FAQ', dark=False):
+    qs = ''.join(f'<div class="qa{" open" if i==0 else ""}"><button aria-expanded="{"true" if i==0 else "false"}">{E(q)}<span class="pm"></span></button><div class="ans"><div><p>{E(a)}</p></div></div></div>' for i,(q,a) in enumerate(items))
+    return f'''<section class="sec{' dark' if dark else ''}"><div class="wrap faq">
+  <div><span class="eyebrow r">{eyebrow}</span><h2 class="h2 r">{title}</h2><p class="lead r">Can't find what you're looking for? <a href="~/contact.html" class="tlink">Ask the team {ic("right", sw="2")}</a></p></div>
+  <div class="faq-list r">{qs}</div></div></section>'''
+
+def cta_band(title='See FlexiNex running on your processes.', lead='A 30-minute walkthrough with the team that builds it. We map your workflow and show you exactly how it fits.', mods=''):
+    href = '~/contact.html' + (f'?modules={mods}' if mods else '')
+    return f'''<section class="sec-sm"><div class="cta-card r-clip">
+  <canvas class="gl" data-silk="violet" data-shift=".5"></canvas>
+  <div><span class="eyebrow" style="color:#c9bdff">Book a demo</span><h2>{title}</h2><p class="lead">{lead}</p></div>
+  <div class="side">{btn("Book a demo", href, "light")}<small>Or call {CONTACT["phone1"]} · {CONTACT["phone2"]}</small></div>
+</div></section>'''
+
+def steps_block(white=True):
+    st = ''.join(f'<div class="step r"><span class="n">{i+1:02d}</span><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(STEPS))
+    return f'''<section class="sec{' white' if white else ''}" id="process"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">How we work</span><h2 class="h2 r">From first conversation to go-live — and beyond.</h2></div><p class="lead r">A clear, four-step implementation. You always know what happens next and who is responsible.</p></div>
+  <div class="steps"><div class="track"><i></i></div>{st}</div></div></section>'''
+
+def why_block():
+    it = ''.join(f'<div class="wi r"><span class="n">{i+1:02d}</span><div><h3>{t}</h3><p>{d}</p></div><span class="ic">{ic(k)}</span></div>' for i,(t,d,k) in enumerate(WHY))
+    return f'''<section class="sec"><div class="wrap why">
+  <div class="why-l"><span class="eyebrow r">Why FlexiNex</span><h2 class="h2 r">Built with you, not just for you.</h2><p class="lead r">A focused Chennai team. You work directly with the people who design, build and support your system.</p><div class="r" style="margin-top:2rem">{btn("Talk to the team","~/contact.html","sm")}</div></div>
+  <div class="why-list">{it}</div></div></section>'''
+
+def proj_card(i, p, grid=False):
+    extra = f' data-ind="{p["ind"]}" data-mods="{",".join(m.lower() for m in p["mods"])}"' if grid else ''
+    return f'''<button class="pc" type="button" data-project="{i}"{extra} style="background-color:{p["c"]}" aria-label="Open project: {E(p["title"])}">
+  <span class="img" style="background-image:url('{p["img"]}')"></span>
+  <span class="top"><span class="tag">{p["tag"]}</span><span class="no">{i+1:02d}</span></span>
+  <span><h3>{p["title"]}</h3><p>{p["desc"]}</p><span class="mods">{''.join(f"<span>{m}</span>" for m in p["mods"])}</span></span>
+  <span class="go">{ic("right", sw="2.2")}</span></button>'''
+
+MODAL = f'''<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project details"><div class="bg"></div>
+  <div class="box"><button class="x" aria-label="Close">{ic("x", sw="2")}</button><div class="mimg"></div><div class="mbody"></div></div></div>'''
+
+# ------------------------------------------------------------------ HOME
+def home():
+    dash = f'''<div class="laptop" id="laptop"><div class="rise"><div class="bezel"><div class="screen" id="screen"><div class="screen-in" id="screenIn">
+  <div class="d-mac"><b>FlexiNex</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><div class="r"><span id="macDate">Mon Dec 14</span><span id="macTime">9:41 AM</span></div></div>
+  <div class="d-head"><div class="lg">{LOGO('#fff','#a998ff').replace('<svg','<svg width="26" height="20"')}FLEXINEX</div>Organization: <span class="d-sel">Your Company Pvt. Ltd.</span> Module: <span class="d-sel">ERP</span><div class="d-search">Search orders, items, employees…</div><div class="ic"><span>?</span><span class="d-av">FN</span></div></div>
+  <div class="d-body"><div class="d-rail"><span class="on"></span><span></span><span></span><span></span></div><div>
+    <div class="d-tabs"><span>Home</span><span class="on" data-v="0">Business Dashboard</span><span data-v="1">Sales Orders</span><span data-v="2">Payroll</span><span>Assets</span></div>
+    <div class="d-area">
+      <div class="d-filters"><label>Branch <em>Chennai — HQ ▾</em></label><label>Period <em>Apr 2026 – Mar 2027 ▾</em></label><label>Owner <em>Finance Team</em></label><label>Last sync <em>2 min ago</em></label><label>Currency <em>INR</em></label></div>
+      <div class="d-kpis">{''.join('<div class="d-k" data-k><small>—</small><div class="v">—</div><div class="sub">—</div></div>' for _ in range(6))}
+        <div class="d-k"><h6>Awaiting Approval</h6><div class="ln">Purchase orders <b>6</b></div><div class="ln">Leave requests <b>4</b></div><div class="ln">Expense claims <b>3</b></div><div class="ln">Asset transfers <b>2</b></div></div></div>
+      <div class="d-row">
+        <div class="d-p"><h6>Revenue vs Expenses <span>Monthly · ₹ Lakhs</span></h6>
+          <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="flex:1;width:100%"><g stroke="#f0f0f4"><line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="90" x2="600" y2="90"/><line x1="0" y1="140" x2="600" y2="140"/></g>
+          <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4f1df0" stop-opacity=".18"/><stop offset="1" stop-color="#4f1df0" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 150 C50 140 70 120 110 118 S170 130 210 104 S280 80 320 86 S400 64 440 58 S520 40 600 30 L600 200 L0 200Z" fill="url(#ga)"/>
+          <path class="d-line" d="M0 150 C50 140 70 120 110 118 S170 130 210 104 S280 80 320 86 S400 64 440 58 S520 40 600 30" fill="none" stroke="#4f1df0" stroke-width="2.5"/>
+          <path class="d-line" d="M0 170 C60 166 90 158 130 156 S200 150 240 140 S310 136 350 128 S430 122 470 112 S540 108 600 100" fill="none" stroke="#f0a684" stroke-width="2.5"/></svg></div>
+        <div class="d-p"><h6><span style="color:#1b1b24;font-weight:600;font-size:14px" id="dBarsT">Stock by warehouse</span><span>%</span></h6><div id="dBars"></div></div>
+        <div class="d-p"><h6>Recent activity <span>Today</span></h6><table class="d-tbl">
+          <tr><td>SO-2481 · Sales order</td><td><span class="st g">Dispatched</span></td></tr><tr><td>PO-1177 · Raw material</td><td><span class="st v">Approval</span></td></tr>
+          <tr><td>GRN-0932 · Stores</td><td><span class="st g">Posted</span></td></tr><tr><td>INV-5520 · Customer</td><td><span class="st o">Due today</span></td></tr><tr><td>LV-0211 · Leave</td><td><span class="st v">Review</span></td></tr></table></div>
+      </div></div></div></div></div></div></div></div></div>'''
+
+    facts = f'''<section class="sec-sm" style="padding-bottom:0"><div class="wrap"><div class="facts">
+  <div class="fact r"><span class="n" data-count="5">5</span><p><b>Connected modules</b>ERP, HRMS, CRM, Assets &amp; Extensions</p></div>
+  <div class="fact r"><span class="n" data-count="1">1</span><p><b>Shared database</b>One version of the truth</p></div>
+  <div class="fact r"><span class="ic">{ic("pin")}</span><p><b>Built in Chennai</b>Direct access to the team</p></div>
+  <div class="fact r"><span class="ic">{ic("grow")}</span><p><b>Start with one</b>Add modules as you grow</p></div>
+</div></div></section>'''
+
+    conn_mods = PRODUCTS[:4]
+    conn_items = ''.join(f'''<div class="conn-item" role="button" tabindex="0" aria-expanded="false"><span class="ic">{ic(p["icon"])}</span><div><h4>{p["label"]}</h4><p>{E(p["tag"])} <a href="{p["url"]}" class="tlink" style="font-size:.88rem">Explore</a></p></div><span class="ar">{ic("right", sw="2")}</span></div>''' for p in conn_mods)
+    labels = json.dumps(['ERP','HRMS','CRM','Asset Management'])
+    conn = f'''<section class="sec"><div class="wrap conn">
+  <div><span class="eyebrow r">One connected platform</span><h2 class="h2 r">Every department, one source of truth.</h2>
+    <p class="lead r">When finance, people, sales and assets share the same data, your team stops reconciling spreadsheets and starts running the business. Drag the model to explore how the modules connect.</p>
+    <div class="conn-list r">{conn_items}</div></div>
+  <div class="net r" data-network data-labels='{labels}'><span class="net-hint">{ic("link")} Drag to rotate · click a module</span></div>
+</div></section>'''
+
+    products = f'''<section class="sec paper" id="products"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">Products</span><h2 class="h2 r">Software that fits how your business already works.</h2></div>
+    <p class="lead r">Start with the module you need today. Switch on the rest as you grow — everything shares the same data from day one.</p></div>
+  <div class="ptabs r" id="ptabs" role="tablist" aria-label="Products"></div>
+  <div class="pstage r"><div class="pcopy" id="pcopy" role="tabpanel"></div><div class="pvis"><div class="mini" id="pmini"></div><div class="chip-float"><i></i>Synced across all modules</div></div></div>
+</div></section>'''
+
+    NEEDS = [('Accounts, GST & billing','Ledgers, invoices, receivables','erp'),('Stock & warehouses','Inventory, transfers, reorder','erp'),
+             ('Purchase & vendors','POs, GRN, approvals','erp'),('Attendance & payroll','Shifts, leave, salaries','hrms'),
+             ('Leads & follow-ups','Enquiries, quotes, pipeline','crm'),('Machines, IT & vehicles','Tracking, AMC, depreciation','asset-management'),
+             ('Custom approvals','Your own workflow rules','enterprise-extensions'),('Integrations','Banks, portals, other tools','enterprise-extensions')]
+    needs = ''.join(f'<button class="need" type="button" aria-pressed="false" data-mods="{m}"><span class="box">{ic("check", sw="3")}</span><span><b>{t}</b><span>{d}</span></span></button>' for t,d,m in NEEDS)
+    rmods = ''.join(f'<div class="rmod" data-m="{p["slug"]}"><span class="ic">{ic(p["icon"])}</span><b>{p["name"] if p["slug"]!="erp" else "ERP"}</b><em>Recommended</em></div>' for p in PRODUCTS)
+    builder = f'''<section class="sec"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">Build your stack</span><h2 class="h2 r">What does your team need to manage?</h2></div><p class="lead r">Select everything that applies. We'll show which modules cover it — then book a demo of exactly that.</p></div>
+  <div class="builder"><div class="needs r">{needs}</div>
+    <div class="result r"><span class="eyebrow" style="color:#c9bdff">Your FlexiNex setup</span><h3>Recommended modules</h3><div class="rmods">{rmods}</div><p class="note" id="rNote"></p>{btn("Request a demo","~/contact.html","light").replace('<a ','<a id="rGo" ')}</div></div>
+</div></section>'''
+
+    cards = ''.join(proj_card(i,p) for i,p in enumerate(PROJECTS))
+    hs = f'''<section class="hs dark" id="hs"><div class="hs-pin">
+  <div class="wrap hs-head"><div><span class="eyebrow">Selected projects</span><h2 class="h2">Implementations across industries.</h2></div>
+    <div class="hs-meta"><div class="hs-count"><b id="hsNow">01</b> / <span id="hsAll">{len(PROJECTS):02d}</span></div><div class="hs-bar" id="hsBar"><i></i></div>
+    <div class="hs-nav"><button class="circ" id="hsPrev" aria-label="Previous project">{ic("left", sw="2")}</button><button class="circ" id="hsNext" aria-label="Next project">{ic("right", sw="2")}</button></div></div></div>
+  <div class="hs-track" id="hsTrack">
+    <div class="pc intro"><h3>Every implementation is a custom fit.</h3><p style="color:rgba(255,255,255,.82);margin-top:.8rem">Scroll to see how FlexiNex connects ERP, HRMS, CRM and assets for different businesses. Click any project for details.</p><p class="sample" style="color:rgba(255,255,255,.6)">Sample projects — replace with real case studies.</p></div>
+    {cards}
+    <div class="pc end"><h3>Your project could be next.</h3><p>See every project, filter by industry and module.</p>{btn("View all projects","~/projects.html","sm")}</div>
+  </div></div></section>'''
+
+    inds = ''.join(f'<a href="~/industries.html#{i["id"]}" class="ind"><span class="ar">{ic("arrow", sw="2")}</span><span class="ic">{ic(i["icon"])}</span><h3>{i["name"]}</h3><p>{i["short"]}</p></a>' for i in INDUSTRIES)
+    industries = f'''<section class="sec paper"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">Industries</span><h2 class="h2 r">Configured for the way your industry runs.</h2></div><div class="r">{tlink("See all industries","~/industries.html")}</div></div>
+  <div class="ind-grid r">{inds}</div></div></section>'''
+
+    body = f'''<section class="hero-wrap" id="heroWrap"><div class="hero-card on-dark" data-enter>
+  <canvas class="gl" data-silk="violet"></canvas>
+  <div class="hero-copy" id="heroCopy">
+    <div class="mk lift">{LOGO('#fff','#a998ff')}</div>
+    <div class="eb lift">Connected ERP for growing businesses</div>
+    <h1 class="split">Flexible Solutions. Smarter Technology.</h1>
+    <p class="lift">ERP, HRMS, CRM and asset management — one connected platform, shaped around how your team works.</p>
+    <div class="btns lift" style="justify-content:center">{btn("Book a demo","~/contact.html")}<a href="#products" class="btn-o">Explore products</a></div>
+  </div>
+  {dash}
+</div></section>
+{facts}{conn}{products}{builder}{hs}{why_block()}{steps_block()}{industries}{faq_block(FAQ_HOME)}{cta_band()}{MODAL}
+<p class="wrap sample" style="margin-top:-30px;padding-bottom:20px">Dashboard figures, project cards and names shown on this page are illustrative samples.</p>'''
+    page('index.html','FlexiNex Technologies — ERP, HRMS, CRM & Asset Management','FlexiNex Technologies builds connected ERP, HRMS, CRM and Asset Management software for growing businesses. Based in Chennai, India.', body)
+
+# ------------------------------------------------------------------ PRODUCTS overview
+def products_page():
+    rows = ''.join(f'''<article class="prow r"><div><span class="num">{i+1:02d} / {len(PRODUCTS):02d}</span><h2>{p["name"]}</h2><p class="lead">{p["intro"]}</p>
+      <ul class="flist">{''.join(f"<li>{ic('check', sw='2.4')}{E(f[0])}</li>" for f in p["features"][:6])}</ul>
+      <div class="btns">{btn("Explore " + p["short"], "~/" + p["url"], "sm ink")}{tlink("Book a demo", "~/contact.html?modules=" + p["slug"])}</div></div>
+      <div class="pr-vis"><div class="mini" data-mini="{p["slug"]}"></div></div></article>''' for i,p in enumerate(PRODUCTS))
+    caps = [('Accounts & GST','erp'),('Inventory & warehouses','erp'),('Purchase & approvals','erp'),('Sales orders & invoicing','erp'),('Production & BOM','erp'),
+            ('Attendance & leave','hrms'),('Payroll','hrms'),('Employee self-service','hrms'),('Leads & follow-ups','crm'),('Quotations & pipeline','crm'),
+            ('Asset register & tagging','asset-management'),('AMC & maintenance','asset-management'),('Depreciation','asset-management'),('Custom workflows & integrations','enterprise-extensions')]
+    head = ''.join(f'<th>{p["short"]}</th>' for p in PRODUCTS)
+    trs = ''.join(f'<tr><td>{c}</td>' + ''.join(f'<td>{"<span class=yes>"+ic("check", sw="3")+"</span>" if m==p["slug"] else "<span class=no-dot></span>"}</td>' for p in PRODUCTS) + '</tr>' for c,m in caps)
+    body = page_hero([('Home','~/index.html'),('Products','')],'Products','One platform. Five connected modules.','Each module works on its own — and every module shares the same data. Start with what you need and switch on the rest when you are ready.',
+        btn('Book a demo','~/contact.html','light') + '<a href="#compare" class="btn-o">Compare modules</a>', side='<div class="mini" data-mini="erp"></div>') + f'''
+<section class="sec"><div class="wrap">{rows}</div></section>
+<section class="sec paper" id="compare"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">Compare</span><h2 class="h2 r">Which module handles what.</h2></div><p class="lead r">Every capability below lives on the same shared database, so data entered once is available everywhere.</p></div>
+  <div class="tbl-wrap r"><table class="ctbl"><thead><tr><th>Capability</th>{head}</tr></thead><tbody>{trs}</tbody></table></div>
+</div></section>
+{steps_block()}{cta_band()}'''
+    page('products.html','Products — FlexiNex ERP, HRMS, CRM & Asset Management','Explore FlexiNex products: ERP, HRMS, CRM, Asset Management and Enterprise Extensions — one connected platform.', body, current='products.html')
+
+# ------------------------------------------------------------------ PRODUCT detail
+def product_page(p):
+    i = PRODUCTS.index(p)
+    feats = ''.join(f'<div class="card spot r"><span class="ic">{ic(k)}</span><h3>{t}</h3><p>{d}</p></div>' for t,d,k in p['features'])
+    flow = ''.join(f'<div class="fl"><span class="b">{ic(k)}</span><h4>{t}</h4><p>{d}</p></div>' for t,d,k in p['flow'])
+    bens = ''.join(f'<div class="r"><span class="eyebrow">{j+1:02d}</span><h3 class="h3" style="margin:.9rem 0 .6rem">{t}</h3><p class="muted">{d}</p></div>' for j,(t,d) in enumerate(p['benefits']))
+    others = [q for q in PRODUCTS if q is not p]
+    rel = ''.join(f'<a href="~/{q["url"]}" class="card spot r"><span class="ic">{ic(q["icon"])}</span><h3>{q["name"] if q["slug"]!="erp" else "ERP"}</h3><p>{E(q["tag"])}</p><span class="tlink">Explore {ic("right", sw="2")}</span></a>' for q in others)
+    nxt = PRODUCTS[(i+1) % len(PRODUCTS)]
+    body = page_hero([('Home','~/index.html'),('Products','~/products.html'),(p['label'],'')],
+        f'{i+1:02d} — {p["label"]}', p['tag'], p['intro'],
+        btn(f'Book {"a" if p["short"]=="CRM" else "an"} {p["label"]} demo', f'~/contact.html?modules={p["slug"]}', 'light') + '<a href="#features" class="btn-o">See features</a>',
+        side=f'<div class="mini" data-mini="{p["slug"]}"></div>', silk=p['silk'], shift=p.get('shift','0')) + f'''
+<section class="sec"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">Why {p["short"]}</span><h2 class="h2 r">{p["name"]}, connected to everything else.</h2></div></div>
+  <div class="grid g3">{bens}</div></div></section>
+<section class="sec paper" id="features"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">Features</span><h2 class="h2 r">Everything your team needs, in one module.</h2></div><p class="lead r">Configured during implementation to match your documents, approvals and reports.</p></div>
+  <div class="grid g4">{feats}</div></div></section>
+<section class="sec dark"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">How it flows</span><h2 class="h2 r">One process, start to finish.</h2></div><p class="lead r">Each step updates the next automatically — no re-typing between departments.</p></div>
+  <div class="flow" style="--n:{len(p["flow"])}"><div class="fl-line"><i></i></div>{flow}</div></div></section>
+{faq_block(p["faqs"], title=f'{p["label"]} questions.')}
+<section class="sec paper"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">Works with</span><h2 class="h2 r">Better together.</h2></div><div class="r">{tlink("Next: " + nxt["name"], "~/" + nxt["url"])}</div></div>
+  <div class="grid g4">{rel}</div></div></section>
+{cta_band(title=f'See {p["label"]} working on your data.', mods=p["slug"])}
+<p class="wrap sample" style="margin-top:-30px;padding-bottom:20px">Figures shown in the preview are illustrative. Feature list to be confirmed against the current FlexiNex release.</p>'''
+    page(p['url'], f'{p["name"]} — FlexiNex Technologies', p['intro'], body, current='products.html')
+
+# ------------------------------------------------------------------ INDUSTRIES
+def industries_page():
+    nav = ''.join(f'<a href="#{i["id"]}"><i></i>{i["name"]}</a>' for i in INDUSTRIES)
+    names = {p['slug']:(p['name'] if p['slug']!='erp' else 'ERP') for p in PRODUCTS}
+    blocks = ''.join(f'''<article class="ind-block r" id="{i["id"]}">
+  <div class="hd"><span class="ic">{ic(i["icon"])}</span><div><h2>{i["name"]}</h2><p class="muted">{i["short"]}</p></div></div>
+  <div class="chal"><h4>Common challenges</h4><ul>{''.join(f"<li>{ic('x', sw='2.2')}{c}</li>" for c in i["chal"])}</ul></div>
+  <div class="solv"><h4>How FlexiNex helps</h4><ul>{''.join(f"<li>{ic('check', sw='2.4')}{s}</li>" for s in i["solv"])}</ul></div>
+  <div class="foot"><div><h4 style="margin-bottom:.6rem">Recommended modules</h4><div class="mchips">{''.join(f'<a href="~/products/{m}.html">{names[m]}</a>' for m in i["mods"])}</div></div>
+  {btn("Discuss your " + i["name"].split(" ")[0].lower() + " setup", "~/contact.html?industry=" + i["id"] + "&modules=" + ",".join(i["mods"]), "sm")}</div>
+</article>''' for i in INDUSTRIES)
+    body = page_hero([('Home','~/index.html'),('Industries','')],'Industries','Configured for the way your trade works.','Every implementation starts from your workflows, not a template. Here is how FlexiNex fits the industries we serve.',
+        btn('Book a demo','~/contact.html','light') + '<a href="#manufacturing" class="btn-o">Browse industries</a>', silk='indigo', short=True) + f'''
+<section class="sec"><div class="wrap ind-detail"><nav class="ind-nav" aria-label="Industries">{nav}</nav><div>{blocks}
+<p class="sample">Industry list and examples to be confirmed by FlexiNex.</p></div></div></section>
+{cta_band(title="Don't see your industry?", lead='FlexiNex is configured per trade. Tell us how your business runs and we will show you how it fits.')}'''
+    page('industries.html','Industries — FlexiNex Technologies','How FlexiNex ERP, HRMS, CRM and Asset Management fit manufacturing, distribution, construction, services, retail and education.', body, current='industries.html')
+
+# ------------------------------------------------------------------ PROJECTS
+def projects_page():
+    inds = [('all','All industries')] + [(i['id'], i['name']) for i in INDUSTRIES if any(p['ind']==i['id'] for p in PROJECTS)]
+    mods = [('all','All modules'),('erp','ERP'),('hrms','HRMS'),('crm','CRM'),('assets','Assets'),('extensions','Extensions')]
+    fb = ''.join(f'<button class="fchip" data-g="ind" data-v="{v}" aria-pressed="{"true" if v=="all" else "false"}">{l}</button>' for v,l in inds)
+    fm = ''.join(f'<button class="fchip" data-g="mod" data-v="{v}" aria-pressed="{"true" if v=="all" else "false"}">{l}</button>' for v,l in mods)
+    cards = ''.join(proj_card(i,p,True) for i,p in enumerate(PROJECTS))
+    body = page_hero([('Home','~/index.html'),('Projects','')],'Projects','Implementations across industries.','A selection of the ways FlexiNex connects ERP, HRMS, CRM and assets for growing businesses. Filter by industry or module, and open any project for details.',
+        btn('Discuss your project','~/contact.html','light'), silk='plum', shift='.3', short=True) + f'''
+<section class="sec"><div class="wrap">
+  <div id="filters" class="r"><div class="filters" role="group" aria-label="Filter by industry">{fb}</div>
+  <div class="filters" role="group" aria-label="Filter by module" style="margin-top:-20px">{fm}<span class="fcount" id="fcount" aria-live="polite"></span></div></div>
+  <div class="pgrid">{cards}</div>
+  <p class="sample">Sample projects — replace with real FlexiNex case studies and photos in tools/build.py.</p>
+</div></section>
+{cta_band(title='Your project could be next.')}{MODAL}'''
+    page('projects.html','Projects — FlexiNex Technologies','Selected FlexiNex implementations across manufacturing, distribution, construction, services and institutions.', body, current='projects.html')
+
+# ------------------------------------------------------------------ ABOUT
+def about_page():
+    pr = ''.join(f'<div class="card spot r"><span class="ic">{ic(k)}</span><h3>{t}</h3><p>{d}</p></div>' for t,d,k in PRINCIPLES)
+    body = page_hero([('Home','~/index.html'),('About us','')],'About FlexiNex','Flexible solutions. Smarter technology.','We are a Chennai team building connected ERP, HRMS, CRM and asset management software for growing businesses — and staying with our clients long after go-live.',
+        btn('Work with us','~/contact.html','light') + '<a href="#principles" class="btn-o">Our principles</a>', silk='aurora', shift='.6', short=True) + f'''
+<section class="sec"><div class="wrap"><span class="eyebrow r">Our story</span>
+  <p class="statement" data-words style="margin-top:1.6rem">Growing businesses outgrow spreadsheets long before they can afford rigid, one-size-fits-all software. We build connected systems that fit how each team actually works — and grow with it.</p></div></section>
+<section class="sec dark"><div class="wrap">
+  <span class="eyebrow r">What drives us</span>
+  <p class="quote r" style="margin-top:1.4rem">Software should <em>fit</em> the business — not force the business to fit the software.</p>
+  <div class="vmv">
+    <div class="r"><small>Vision</small><p>Connected software that fits how growing businesses work.</p></div>
+    <div class="r"><small>Mission</small><p>To customise, implement and support ERP, HRMS, CRM and asset systems that help teams run better every day.</p></div>
+    <div class="r"><small>Values</small><p>Clarity, focus and flexibility — and a commitment to improving alongside our clients, cycle after cycle.</p></div>
+  </div></div></section>
+<section class="sec" id="principles"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">Principles</span><h2 class="h2 r">Four principles behind every project.</h2></div></div>
+  <div class="grid g4">{pr}</div></div></section>
+{why_block()}{steps_block()}
+<section class="sec-sm" id="visit"><div class="wrap"><div class="office r">
+  <div class="oi"><span class="eyebrow">Visit us</span><h2 class="h3">Our Chennai office</h2>
+    <p class="muted">{CONTACT["address"]}</p>
+    <p><a href="mailto:{CONTACT["email"]}" class="tlink">{CONTACT["email"]}</a></p>
+    <p class="muted">{CONTACT["phone1"]} · {CONTACT["phone2"]}</p>
+    <div class="btns">{btn("Get directions","https://www.google.com/maps/search/?api=1&query=" + CONTACT["address"].replace(" ","+"),"sm ink").replace('<a ','<a target="_blank" rel="noopener" ')}</div></div>
+  <iframe title="FlexiNex office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={CONTACT['address'].replace(' ','+')}&z=15&output=embed"></iframe>
+</div></div></section>
+{cta_band()}'''
+    page('about.html','About us — FlexiNex Technologies','FlexiNex Technologies is a Chennai company building connected ERP, HRMS, CRM and asset management software for growing businesses.', body, current='about.html')
+
+# ------------------------------------------------------------------ CONTACT
+def contact_page():
+    mods = ''.join(f'<input type="checkbox" name="modules" id="m-{p["slug"]}" value="{p["slug"]}"><label for="m-{p["slug"]}">{p["name"] if p["slug"]!="erp" else "ERP"}</label>' for p in PRODUCTS)
+    inds = ''.join(f'<option value="{i["id"]}">{i["name"]}</option>' for i in INDUSTRIES)
+    body = page_hero([('Home','~/index.html'),('Contact','')],'Book a demo','Let’s see how FlexiNex fits your business.','Tell us a little about your team. We’ll get back to you shortly to schedule a walkthrough with the people who build the system.',
+        f'<a href="#form" class="btn-o">Fill the form</a><a href="tel:{CONTACT["tel1"]}" class="btn-o">{ic("phone")} {CONTACT["phone1"]}</a>', silk='violet', shift='.2', short=True) + f'''
+<section class="sec" id="form"><div class="wrap contact-grid">
+  <form class="form r" id="contactForm" novalidate>
+    <h2>Request your demo</h2>
+    <div class="fld"><input id="name" name="name" placeholder=" " autocomplete="name" required><label for="name">Full name *</label><div class="err"></div></div>
+    <div class="fld"><input id="company" name="company" placeholder=" " autocomplete="organization" required><label for="company">Company *</label><div class="err"></div></div>
+    <div class="fld"><input id="email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="email">Work email *</label><div class="err"></div></div>
+    <div class="fld"><input id="phone" name="phone" type="tel" placeholder=" " autocomplete="tel"><label for="phone">Phone</label><div class="err"></div></div>
+    <div class="fld"><select id="size" name="size"><option value="">Select</option><option>1–25</option><option>26–100</option><option>101–500</option><option>500+</option></select><label for="size">Team size</label></div>
+    <div class="fld"><select id="industry" name="industry"><option value="">Select</option>{inds}<option value="other">Other</option></select><label for="industry">Industry</label></div>
+    <div class="full"><div class="grp-t">Modules you're interested in</div><div class="chips">{mods}</div></div>
+    <div class="full"><div class="grp-t">Preferred way to reach you</div><div class="chips">
+      <input type="radio" name="pref" id="p-email" value="Email" checked><label for="p-email">Email</label>
+      <input type="radio" name="pref" id="p-phone" value="Phone call"><label for="p-phone">Phone call</label>
+      <input type="radio" name="pref" id="p-wa" value="WhatsApp"><label for="p-wa">WhatsApp</label></div></div>
+    <div class="fld full"><textarea id="message" name="message" placeholder=" "></textarea><label for="message">Tell us about your business and what you'd like to improve</label></div>
+    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <label class="full consent"><input type="checkbox" name="consent" checked> I agree to be contacted by FlexiNex about my enquiry.</label>
+    <div class="form-msg" id="formMsg" role="alert"></div>
+    <div class="full"><button class="submit" type="submit"><span class="spin"></span><span class="t">Send request</span></button></div>
+    <div class="done"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3>Thank you, <span id="doneName"></span>.</h3><p class="muted">Your request has reached the FlexiNex team. We'll be in touch shortly.</p>
+      <div class="btns" style="justify-content:center;margin-top:1.6rem">{btn("Back to home","~/index.html","sm ink")}{tlink("Explore products","~/products.html")}</div></div>
+  </form>
+  <aside class="side-cards">
+    <a class="scard r" href="mailto:{CONTACT["email"]}"><span class="ic">{ic("mail")}</span><span><small>Email</small><b>{CONTACT["email"]}</b></span></a>
+    <a class="scard r" href="tel:{CONTACT["tel1"]}"><span class="ic">{ic("phone")}</span><span><small>Sales enquiries</small><b>{CONTACT["phone1"]} · {CONTACT["phone2"]}</b></span></a>
+    <a class="scard r" href="#visit"><span class="ic">{ic("pin")}</span><span><small>Office</small><b>{CONTACT["address"]}</b></span></a>
+    <div class="scard dk r"><span class="eyebrow" style="color:#c9bdff">What happens next</span>
+      <ol><li>We review your request and get back to you.</li><li>A short call to understand your process.</li><li>A tailored demo with the team that builds FlexiNex.</li><li>A written scope before any work begins.</li></ol></div>
+  </aside>
+</div></section>
+<section class="sec-sm" id="visit"><div class="wrap"><div class="office r">
+  <div class="oi"><span class="eyebrow">Visit us</span><h2 class="h3">FlexiNex Technologies, Chennai</h2><p class="muted">{CONTACT["address"]}</p>
+    <div class="btns">{btn("Get directions","https://www.google.com/maps/search/?api=1&query=" + CONTACT["address"].replace(" ","+"),"sm ink").replace('<a ','<a target="_blank" rel="noopener" ')}<button class="btn-o" data-copy="{CONTACT["address"]}" type="button">Copy address</button></div></div>
+  <iframe title="FlexiNex office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={CONTACT['address'].replace(' ','+')}&z=15&output=embed"></iframe>
+</div></div></section>
+{faq_block(FAQ_HOME[:3]+[FAQ_HOME[4]], title='Before you book.')}'''
+    page('contact.html','Contact & book a demo — FlexiNex Technologies','Book a demo of FlexiNex ERP, HRMS, CRM or Asset Management. Call 70922 03304 or email sales@flexinextechnologies.com.', body, current='contact.html')
+
+def notfound():
+    body = f'''<section class="nf"><div><div class="big">404</div><h1 class="h2" style="margin-inline:auto">This page took a different route.</h1><p class="lead" style="margin:0 auto 2rem">The page you're looking for doesn't exist or has moved.</p>
+    <div class="btns" style="justify-content:center">{btn("Back to home","~/index.html")}<a href="~/products.html" class="btn-o">Explore products</a></div></div></section>'''
+    page('404.html','Page not found — FlexiNex Technologies','Page not found.', body)
+
+# ------------------------------------------------------------------ run
+if __name__ == '__main__':
+    os.makedirs(os.path.join(ROOT,'assets','js'), exist_ok=True)
+    with open(os.path.join(ROOT,'assets','js','data.js'),'w',encoding='utf-8') as f:
+        f.write('/* Generated by tools/build.py — edit content there, then re-run the build. */\nwindow.FX = ' + json.dumps(DATA_JS, ensure_ascii=False, indent=1) + ';\n')
+    with open(os.path.join(ROOT,'assets','img','favicon.svg'),'w') as f:
+        f.write(LOGO().replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'))
+    home(); products_page(); [product_page(p) for p in PRODUCTS]; industries_page(); projects_page(); about_page(); contact_page(); notfound()
+    print('Built', 7 + len(PRODUCTS), 'pages')

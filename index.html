@@ -2,898 +2,175 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlexiNex Technologies — ERP, HRMS, CRM &amp; Asset Management</title>
-<meta name="description" content="FlexiNex Technologies builds connected ERP, HRMS, CRM and Asset Management software for growing businesses. Chennai, India.">
+<meta name="description" content="FlexiNex Technologies builds connected ERP, HRMS, CRM and Asset Management software for growing businesses. Based in Chennai, India.">
+<meta name="theme-color" content="#eceef4">
+<meta property="og:title" content="FlexiNex Technologies — ERP, HRMS, CRM &amp; Asset Management">
+<meta property="og:description" content="FlexiNex Technologies builds connected ERP, HRMS, CRM and Asset Management software for growing businesses. Based in Chennai, India.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --page:#e8e9f1;         /* light lavender-grey page */
-  --paper:#f6f6fa;
-  --white:#ffffff;
-  --ink:#0b0b12;          /* near-black */
-  --ink-2:#14141d;
-  --text:#16161f;
-  --muted:#5e6072;
-  --muted-2:#8b8da0;
-  --line:#d9dae5;
-  --line-dark:rgba(255,255,255,.1);
-  --violet:#4f1df0;       /* primary */
-  --violet-2:#3a10c4;
-  --violet-soft:#ecebff;
-  --peach:#f0b69c;
-  --green:#18a46b;
-  --red:#e0484f;
-  --display:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --ease:cubic-bezier(.22,.8,.24,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--page);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px;line-height:1.55}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-.wrap{width:min(1320px,90vw);margin:0 auto}
-h1,h2,h3,h4{font-family:var(--display);font-weight:400;letter-spacing:-.02em;line-height:1.08}
+<link rel="stylesheet" href="assets/css/style.css">
 
-/* ---------------- buttons ---------------- */
-.cta-pill{display:inline-flex;align-items:stretch;gap:3px;border-radius:999px;cursor:pointer}
-.cta-pill .label{background:var(--violet);color:#fff;padding:0 1.9rem;height:58px;display:flex;align-items:center;border-radius:999px;font-family:var(--display);font-size:1.15rem;transition:background .3s}
-.cta-pill .arrow{background:var(--violet);color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;transition:background .3s,transform .45s var(--ease)}
-.cta-pill .arrow svg{width:20px;height:20px}
-.cta-pill:hover .label,.cta-pill:hover .arrow{background:var(--violet-2)}
-.cta-pill:hover .arrow{transform:rotate(45deg)}
-.cta-pill.sm .label{height:46px;padding:0 1.35rem;font-size:1rem}
-.cta-pill.sm .arrow{width:46px;height:46px}
-.cta-pill.sm .arrow svg{width:16px;height:16px}
-.link-arrow{display:inline-flex;align-items:center;gap:.5rem;font-weight:500;color:var(--violet);border-bottom:1px solid transparent;transition:border-color .25s}
-.link-arrow:hover{border-color:currentColor}
-
-/* ---------------- nav ---------------- */
-.nav{position:fixed;inset:0 0 auto;z-index:60;height:88px;display:flex;align-items:center;transition:background .35s,box-shadow .35s,height .35s}
-.nav.scrolled{background:rgba(232,233,241,.86);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 var(--line);height:74px}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;width:min(1400px,94vw)}
-.brand{display:flex;align-items:center;gap:.75rem}
-.brand svg{height:38px;width:auto}
-.brand .wm{display:flex;flex-direction:column;line-height:1}
-.brand .wm b{font-family:var(--display);font-weight:500;font-size:1.55rem;letter-spacing:.06em}
-.brand .wm small{font-size:.6rem;letter-spacing:.22em;margin-top:.3rem;color:var(--text)}
-.menu{display:flex;align-items:center;gap:.2rem;list-style:none}
-.menu > li{position:relative}
-.menu > li > a{display:flex;align-items:center;gap:.35rem;padding:.6rem .95rem;font-family:var(--display);font-size:1.06rem;color:var(--text);border-radius:10px;transition:background .2s}
-.menu > li > a:hover{background:rgba(11,11,18,.05)}
-.menu .chev{width:13px;height:13px;transition:transform .3s}
-.menu li:hover .chev{transform:rotate(180deg)}
-.drop{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);background:#fff;border-radius:18px;box-shadow:0 30px 60px -20px rgba(20,16,60,.25),0 0 0 1px rgba(11,11,18,.05);padding:.6rem;min-width:320px;opacity:0;visibility:hidden;transition:opacity .25s,transform .3s var(--ease),visibility .25s}
-.drop::before{content:"";position:absolute;inset:-14px 0 auto;height:14px}
-.menu li:hover .drop{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.drop a{display:flex;gap:.85rem;padding:.8rem .9rem;border-radius:12px;transition:background .2s}
-.drop a:hover{background:var(--paper)}
-.drop .di{width:38px;height:38px;border-radius:10px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;flex:none}
-.drop .di svg{width:18px;height:18px}
-.drop b{display:block;font-weight:600;font-size:.94rem}
-.drop span{font-size:.82rem;color:var(--muted)}
-.nav-right{display:flex;align-items:center;gap:1rem}
-.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center}
-.mobile{display:none}
-
-/* ---------------- HERO ---------------- */
-.hero-wrap{position:relative;height:190vh;padding-top:96px}
-.hero-card{position:sticky;top:96px;margin:0 auto;width:min(1400px,94vw);height:calc(100vh - 116px);min-height:640px;border-radius:30px;overflow:hidden;isolation:isolate;
-  background:radial-gradient(90% 70% at 50% 38%,#3d14d8 0%,#22097e 34%,#0a0614 68%,#030306 100%);}
-#silk{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero-vignette{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,3,6,.35) 0%,transparent 30%,transparent 70%,rgba(3,3,6,.25) 100%)}
-.hero-copy{position:relative;text-align:center;color:#fff;padding-top:clamp(70px,11vh,130px);will-change:transform,opacity}
-.hero-copy .mark{width:58px;height:auto;margin:0 auto 1.6rem;opacity:0;animation:fadeUp 1s var(--ease) .1s forwards}
-.hero-copy .eyebrow{font-family:var(--display);font-size:clamp(1.05rem,1.5vw,1.45rem);font-weight:400;opacity:0;animation:fadeUp 1s var(--ease) .2s forwards}
-.hero-copy h1{font-size:clamp(2.7rem,6.4vw,6rem);font-weight:400;letter-spacing:-.025em;margin:1.4rem auto 1.3rem;max-width:18ch;line-height:1.02}
-.hero-copy h1 .w{display:inline-block;opacity:0;transform:translateY(28px);filter:blur(6px);animation:wordIn 1.1s var(--ease) forwards}
-.hero-copy p{font-family:var(--display);font-weight:300;font-size:clamp(1.05rem,1.55vw,1.5rem);color:rgba(255,255,255,.9);max-width:880px;margin:0 auto 2.4rem;padding:0 1rem;opacity:0;animation:fadeUp 1s var(--ease) .75s forwards}
-.hero-copy .cta-pill{opacity:0;animation:fadeUp 1s var(--ease) .9s forwards}
-@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes wordIn{to{opacity:1;transform:none;filter:none}}
-
-/* laptop */
-.laptop{position:absolute;left:50%;bottom:0;width:min(1180px,78%);transform:translate(-50%,70%) scale(.92);transform-origin:50% 100%;will-change:transform}
-.laptop-in{opacity:0;animation:laptopIn 1.6s var(--ease) .6s forwards}
-@keyframes laptopIn{from{opacity:0;translate:0 80px}to{opacity:1;translate:0 0}}
-.bezel{background:#111114;border-radius:26px 26px 0 0;padding:14px 14px 0;box-shadow:0 0 0 1.5px #2b2b31 inset,0 -30px 80px -30px rgba(80,40,255,.5),0 50px 100px rgba(0,0,0,.55);position:relative}
-.bezel::before{content:"";position:absolute;top:5px;left:50%;width:6px;height:6px;border-radius:50%;background:#26262c;transform:translateX(-50%)}
-.screen{border-radius:12px 12px 0 0;overflow:hidden;background:#f3f4f8;position:relative}
-.screen-inner{width:1440px;transform-origin:0 0;font-family:var(--body);color:#1b1b24}
-
-/* dashboard (inside laptop, designed at 1440px) */
-.mac{height:40px;background:#0e0e12;color:#e9e9ee;display:flex;align-items:center;gap:26px;padding:0 26px;font-size:15px}
-.mac b{font-weight:600}
-.mac .r{margin-left:auto;display:flex;gap:22px;align-items:center;color:#d8d8de}
-.app-head{height:64px;background:#141418;display:flex;align-items:center;gap:22px;padding:0 26px;color:#c9c9d3;font-size:14px;border-top:1px solid #23232a}
-.app-head .lg{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--display);font-size:19px;letter-spacing:.08em;margin-right:18px}
-.sel{display:inline-flex;align-items:center;gap:8px;background:#23232b;color:#fff;padding:8px 14px;border-radius:999px;font-size:13.5px}
-.sel::after{content:"";width:6px;height:6px;border-right:1.5px solid #aaa;border-bottom:1.5px solid #aaa;transform:rotate(45deg) translateY(-2px)}
-.search{margin-left:28px;width:390px;height:38px;background:#e8e8ee;border-radius:999px;color:#8a8a96;display:flex;align-items:center;padding:0 18px;font-size:13.5px}
-.app-head .icons{margin-left:auto;display:flex;align-items:center;gap:20px}
-.av{width:38px;height:38px;border-radius:50%;background:#2a2a33;display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px}
-.app-body{display:grid;grid-template-columns:68px 1fr}
-.rail{background:#141418;display:flex;flex-direction:column;align-items:center;gap:30px;padding-top:24px;min-height:760px}
-.rail i{width:20px;height:2px;background:#8c8c98;border-radius:2px;box-shadow:0 6px 0 #8c8c98,0 -6px 0 #8c8c98}
-.rail span{width:18px;height:18px;border:1.5px solid #8c8c98;border-radius:5px}
-.tabsbar{height:62px;background:#2a2a31;display:flex;align-items:center;gap:8px;padding:0 24px;color:#e2e2ea;font-size:13.5px}
-.tabsbar span{padding:8px 16px;border-radius:999px;display:flex;gap:12px;align-items:center}
-.tabsbar span::after{content:"×";color:#9a9aa6}
-.tabsbar span.on{background:var(--violet);color:#fff}
-.tabsbar span.on::after{color:#d6ccff}
-.canvas-area{padding:22px 24px;display:flex;flex-direction:column;gap:16px}
-.filters{background:#fff;border-radius:14px;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.filters label{display:flex;align-items:center;gap:10px}
-.filters em{font-style:normal;font-weight:400;background:#f2f2f6;padding:6px 12px;border-radius:7px;color:#3a3a46}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr) 1.45fr;gap:14px}
-.k{background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.k small{font-size:13px;color:#555562;display:block}
-.k .v{font-family:var(--display);font-size:26px;margin-top:6px;color:#4f1df0;font-variant-numeric:tabular-nums}
-.k .v.neg{color:#e0484f}
-.k .v.ink{color:#1b1b24}
-.k .sub{font-size:12px;color:#8b8b98;margin-top:12px;padding-top:10px;border-top:1px solid #eeeef3}
-.k.appr h6{font-family:var(--display);font-weight:400;font-size:19px;margin-bottom:10px}
-.k.appr .opts{display:flex;gap:18px;font-size:12.5px;font-weight:600;margin-bottom:10px}
-.k.appr .opts span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--violet);margin-right:6px}
-.k.appr .opts span:first-child::before{background:var(--violet)}
-.k.appr .ln{display:flex;justify-content:space-between;font-size:12.5px;color:#555;padding:7px 0;border-top:1px solid #f0f0f4}
-.k.appr .ln b{color:var(--violet)}
-.row2{display:grid;grid-template-columns:1.6fr 1fr 1.15fr;gap:14px}
-.panel-c{background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.04);height:300px;display:flex;flex-direction:column}
-.panel-c h6{font-size:14px;font-weight:600;display:flex;justify-content:space-between;margin-bottom:12px}
-.panel-c h6 span{font-weight:400;color:#8b8b98;font-size:12.5px}
-.legend{display:flex;gap:16px;font-size:12px;color:#666;margin-bottom:8px}
-.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.tbl{font-size:12.5px;width:100%;border-collapse:collapse}
-.tbl td{padding:9px 0;border-bottom:1px solid #f0f0f4}
-.tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.st{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px}
-.st.g{background:#e6f6ee;color:var(--green)}.st.v{background:var(--violet-soft);color:var(--violet)}.st.o{background:#fdf0e6;color:#c76a1c}
-.hbars{display:flex;flex-direction:column;gap:13px;margin-top:6px}
-.hb{font-size:12.5px;color:#444}
-.hb div{display:flex;justify-content:space-between;margin-bottom:5px}
-.hb span.t{display:block;height:8px;border-radius:5px;background:#f0f0f5;overflow:hidden}
-.hb span.t i{display:block;height:100%;border-radius:5px;background:var(--violet);width:0;transition:width 1.6s var(--ease)}
-
-/* ---------------- generic sections ---------------- */
-.sec{padding:140px 0}
-.eyebrow-s{font-family:var(--display);font-size:.95rem;letter-spacing:.04em;color:var(--violet);display:inline-flex;align-items:center;gap:.6rem}
-.eyebrow-s::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.h2{font-size:clamp(2.3rem,4.6vw,4.1rem);margin:1.1rem 0 1.3rem;max-width:20ch}
-.lead{font-size:1.12rem;color:var(--muted);max-width:56ch;line-height:1.7}
-.dark{background:var(--ink);color:#f2f2f6}
-.dark .lead{color:#a3a4b6}
-.dark .eyebrow-s{color:#a998ff}
-.r{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
-.r.in{opacity:1;transform:none}
-
-/* intro statement */
-.statement{padding:150px 0 110px}
-.statement p.big{font-family:var(--display);font-weight:300;font-size:clamp(1.8rem,3.4vw,3.15rem);line-height:1.25;letter-spacing:-.015em;max-width:24ch;color:var(--text)}
-.statement p.big .word{opacity:.16;transition:opacity .35s}
-.statement p.big .word.lit{opacity:1}
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);margin-top:90px;border-top:1px solid var(--line)}
-.pillar{padding:34px 30px 10px 0;border-right:1px solid var(--line);margin-right:30px}
-.pillar:last-child{border-right:0;margin-right:0}
-.pillar .n{font-family:var(--display);color:var(--muted-2);font-size:.95rem}
-.pillar h3{font-size:1.9rem;margin:1.4rem 0 .7rem}
-.pillar p{color:var(--muted);font-size:.98rem}
-.pillar a{margin-top:1.4rem}
-
-/* product tabs (light, white card) */
-.products{background:var(--paper)}
-.prod-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
-.ptabs{display:flex;gap:.4rem;background:#fff;padding:.4rem;border-radius:999px;margin:3.4rem 0 1.6rem;width:max-content;max-width:100%;overflow-x:auto;box-shadow:0 0 0 1px var(--line)}
-.ptab{border:0;background:transparent;padding:.75rem 1.35rem;border-radius:999px;font-size:.96rem;font-weight:500;color:var(--muted);cursor:pointer;transition:background .3s,color .3s;white-space:nowrap}
-.ptab:hover{color:var(--text)}
-.ptab.on{background:var(--ink);color:#fff}
-.pstage{background:#fff;border-radius:28px;box-shadow:0 0 0 1px var(--line);display:grid;grid-template-columns:1fr 1.25fr;min-height:540px;overflow:hidden}
-.pcopy{padding:56px 52px;display:flex;flex-direction:column}
-.pcopy h3{font-size:2.6rem;margin-bottom:1rem}
-.pcopy > p{color:var(--muted);font-size:1.05rem;max-width:42ch}
-.flist{list-style:none;margin:2rem 0;display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.6rem}
-.flist li{display:flex;gap:.7rem;font-size:.96rem;align-items:flex-start}
-.flist li svg{width:18px;height:18px;color:var(--violet);flex:none;margin-top:3px}
-.pcopy .cta-pill{margin-top:auto;align-self:flex-start}
-.pvisual{background:linear-gradient(160deg,#ecebff 0%,#f6f3f0 100%);position:relative;padding:48px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pvisual::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(79,29,240,.12);right:-160px;top:-160px}
-.pvisual::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(79,29,240,.12);right:-70px;top:-70px}
-.mini{position:relative;z-index:1;width:100%;max-width:520px;background:#fff;border-radius:18px;box-shadow:0 40px 80px -30px rgba(40,20,120,.3),0 0 0 1px rgba(11,11,18,.04);padding:22px;transition:opacity .4s,transform .5s var(--ease)}
-.mini.swap{opacity:0;transform:translateY(14px)}
-.mini header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.mini header b{font-family:var(--display);font-weight:500;font-size:1.15rem}
-.mini header span{font-size:.78rem;color:var(--muted)}
-.mini .mk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.mini .mk div{background:var(--paper);border-radius:12px;padding:12px}
-.mini .mk small{font-size:.72rem;color:var(--muted)}
-.mini .mk b{display:block;font-family:var(--display);font-weight:500;font-size:1.25rem;color:var(--violet);margin-top:2px}
-.mini table{width:100%;border-collapse:collapse;font-size:.84rem}
-.mini td{padding:10px 0;border-top:1px solid #f0f0f4}
-.mini td:last-child{text-align:right}
-.mini-float{position:absolute;z-index:2;left:30px;bottom:34px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:.82rem;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -10px rgba(0,0,0,.35);animation:bob 6s ease-in-out infinite}
-.mini-float i{width:8px;height:8px;border-radius:50%;background:#3ad18a;box-shadow:0 0 0 4px rgba(58,209,138,.2)}
-@keyframes bob{50%{transform:translateY(-8px)}}
-
-/* ---------------- PROJECTS horizontal ---------------- */
-.projects{position:relative}
-.h-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
-.h-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:46px}
-.h-head .h2{margin-bottom:0;font-size:clamp(2.2rem,3.8vw,3.4rem)}
-.h-meta{display:flex;align-items:center;gap:22px;flex:none;color:#cfd0dc}
-.h-count{font-family:var(--display);font-size:1rem;font-variant-numeric:tabular-nums}
-.h-count b{font-weight:400;font-size:2.4rem;color:#fff}
-.h-bar{width:200px;height:2px;background:rgba(255,255,255,.14)}
-.h-bar span{display:block;height:100%;width:0;background:#fff}
-.h-nav{display:flex;gap:8px}
-.h-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .25s,border-color .25s}
-.h-nav button:hover{background:#fff;color:var(--ink)}
-.h-nav svg{width:18px;height:18px}
-.h-track{display:flex;gap:24px;padding-left:5vw;will-change:transform}
-.pc{flex:none;width:min(430px,80vw);height:min(560px,64vh);border-radius:24px;overflow:hidden;position:relative;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:28px;cursor:pointer;background-color:#1a1a24;background-size:cover;background-position:center}
-.pc .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.2s var(--ease);z-index:0}
-.pc:hover .img{transform:scale(1.06)}
-.pc::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(5,5,10,.25) 0%,rgba(5,5,10,0) 30%,rgba(5,5,10,.35) 55%,rgba(5,5,10,.9) 100%)}
-.pc > *:not(.img){position:relative;z-index:1}
-.pc .top{display:flex;justify-content:space-between;align-items:center}
-.pc .tag{font-size:.78rem;padding:.42rem .85rem;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2)}
-.pc .no{font-family:var(--display);font-size:.95rem;opacity:.8}
-.pc h3{font-size:1.85rem;margin-bottom:.6rem}
-.pc p{font-size:.93rem;color:rgba(255,255,255,.78);max-width:34ch}
-.pc .mods{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}
-.pc .mods span{font-size:.74rem;padding:.3rem .65rem;border-radius:7px;border:1px solid rgba(255,255,255,.25)}
-.pc .go{position:absolute;right:26px;bottom:26px;width:50px;height:50px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transform:scale(.6);opacity:0;transition:transform .45s var(--ease),opacity .3s}
-.pc:hover .go{transform:scale(1);opacity:1}
-.pc .go svg{width:18px;height:18px;transform:rotate(-45deg)}
-.pc .note{font-size:.7rem;color:rgba(255,255,255,.5);margin-top:.8rem}
-.pc.intro{background:var(--violet);justify-content:flex-end}
-.pc.intro::after{display:none}
-.pc.intro h3{font-size:2.3rem}
-.pc.end{background:#fff;color:var(--ink);justify-content:center;gap:1.2rem}
-.pc.end::after{display:none}
-.pc.end h3{font-size:2.1rem}
-.pc.end p{color:var(--muted)}
-
-/* ---------------- WHY (editorial) ---------------- */
-.why{display:grid;grid-template-columns:.9fr 1.1fr;gap:6rem;align-items:start}
-.why-left{position:sticky;top:130px}
-.why-list{border-top:1px solid var(--line)}
-.why-item{display:grid;grid-template-columns:70px 1fr auto;gap:1.6rem;padding:38px 0;border-bottom:1px solid var(--line);align-items:start;transition:padding .4s var(--ease)}
-.why-item:hover{padding-left:12px}
-.why-item .n{font-family:var(--display);color:var(--violet);font-size:1.05rem;padding-top:.4rem}
-.why-item h3{font-size:1.85rem;margin-bottom:.6rem}
-.why-item p{color:var(--muted);max-width:48ch}
-.why-item .ic{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--text);transition:background .35s,color .35s,border-color .35s}
-.why-item:hover .ic{background:var(--violet);border-color:var(--violet);color:#fff}
-.why-item .ic svg{width:20px;height:20px}
-
-/* ---------------- PROCESS ---------------- */
-.process{background:var(--white)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:70px;counter-reset:s}
-.step{background:var(--paper);border-radius:22px;padding:32px 28px 36px;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;transition:background .45s,color .45s,transform .45s var(--ease)}
-.step:hover{background:var(--ink);color:#fff;transform:translateY(-6px)}
-.step:hover p{color:#a3a4b6}
-.step .n{font-family:var(--display);font-size:4.2rem;line-height:1;color:var(--violet);font-weight:300}
-.step h3{font-size:1.6rem;margin:auto 0 .6rem}
-.step p{color:var(--muted);font-size:.96rem;transition:color .45s}
-
-/* ---------------- INDUSTRIES ---------------- */
-.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-top:64px}
-.ind{background:var(--page);padding:36px 32px;display:flex;flex-direction:column;gap:1rem;min-height:220px;position:relative;transition:background .35s}
-.ind:hover{background:#fff}
-.ind .ic{width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--violet);box-shadow:0 0 0 1px var(--line)}
-.ind .ic svg{width:21px;height:21px}
-.ind h3{font-size:1.45rem;margin-top:auto}
-.ind p{color:var(--muted);font-size:.93rem}
-.ind .ar{position:absolute;top:32px;right:30px;opacity:0;transform:translate(-6px,6px);transition:opacity .3s,transform .4s var(--ease);color:var(--violet)}
-.ind:hover .ar{opacity:1;transform:none}
-
-/* ---------------- ABOUT (dark) ---------------- */
-.about{padding:150px 0}
-.about q{display:block;font-family:var(--display);font-weight:300;font-size:clamp(2rem,3.8vw,3.4rem);line-height:1.18;max-width:22ch;quotes:none;letter-spacing:-.015em}
-.about q em{font-style:normal;color:#b4a6ff}
-.vmv{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:90px;border-top:1px solid var(--line-dark)}
-.vmv div{padding:36px 36px 0 0}
-.vmv div + div{padding-left:36px;border-left:1px solid var(--line-dark)}
-.vmv small{font-family:var(--display);font-size:.95rem;color:#a998ff;letter-spacing:.04em}
-.vmv p{margin-top:1rem;color:#c9cad8;font-size:1.05rem;line-height:1.7}
-.principles{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:3.4rem}
-.principles span{padding:.75rem 1.25rem;border-radius:999px;border:1px solid var(--line-dark);font-size:.95rem;color:#e5e5ee;transition:background .3s,color .3s}
-.principles span:hover{background:#fff;color:var(--ink)}
-
-/* ---------------- CTA card ---------------- */
-.cta-sec{padding:40px 0 120px}
-.cta-card{position:relative;border-radius:30px;overflow:hidden;isolation:isolate;width:min(1400px,94vw);margin:0 auto;color:#fff;
-  background:radial-gradient(80% 90% at 20% 20%,#3d14d8 0%,#1e0870 40%,#06040e 80%);display:grid;grid-template-columns:1fr 1fr;gap:4rem;padding:clamp(40px,6vw,90px)}
-#silk2{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.75}
-.cta-card h2{font-size:clamp(2.4rem,4.4vw,4rem);margin:1rem 0 1.2rem}
-.cta-card .lead{color:rgba(255,255,255,.78)}
-.cinfo{margin-top:2.6rem;display:flex;flex-direction:column;gap:1.1rem}
-.cinfo a,.cinfo div{display:flex;gap:.9rem;color:rgba(255,255,255,.88);font-size:1rem}
-.cinfo svg{width:20px;height:20px;flex:none;margin-top:2px;opacity:.8}
-.cinfo a:hover{color:#fff}
-form{background:#fff;color:var(--text);border-radius:22px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px 16px;align-self:start;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
-form h4{grid-column:1/-1;font-size:1.5rem;margin-bottom:.2rem}
-form .full{grid-column:1/-1}
-.fld{position:relative}
-.fld input,.fld textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:1.35rem .95rem .55rem;font:inherit;font-size:.96rem;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
-.fld textarea{min-height:110px;resize:vertical}
-.fld label{position:absolute;left:.95rem;top:.95rem;color:var(--muted-2);font-size:.95rem;pointer-events:none;transition:all .2s var(--ease)}
-.fld input:focus,.fld textarea:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(79,29,240,.1)}
-.fld input:focus + label,.fld input:not(:placeholder-shown) + label,.fld textarea:focus + label,.fld textarea:not(:placeholder-shown) + label{top:.45rem;font-size:.72rem;color:var(--violet)}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.chips input{display:none}
-.chips label{padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);font-size:.86rem;cursor:pointer;transition:all .2s;user-select:none}
-.chips input:checked + label{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chips-title{font-size:.82rem;color:var(--muted);margin-bottom:.6rem}
-form .submit{width:100%;height:56px;border-radius:999px;border:0;background:var(--violet);color:#fff;font-family:var(--display);font-size:1.08rem;cursor:pointer;transition:background .3s}
-form .submit:hover{background:var(--violet-2)}
-.ok{display:none;grid-column:1/-1;text-align:center;color:var(--green);font-weight:500}
-
-/* ---------------- FOOTER ---------------- */
-footer{padding:20px 0 40px}
-.fgrid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:3rem;padding-bottom:70px;border-bottom:1px solid var(--line)}
-.fgrid p{color:var(--muted);margin-top:1.3rem;max-width:34ch}
-.fgrid h6{font-family:var(--display);font-weight:500;font-size:1rem;margin-bottom:1.2rem}
-.fgrid ul{list-style:none;display:flex;flex-direction:column;gap:.75rem}
-.fgrid ul a{color:var(--muted);transition:color .2s}
-.fgrid ul a:hover{color:var(--violet)}
-.fbot{display:flex;justify-content:space-between;align-items:center;padding-top:28px;color:var(--muted);font-size:.9rem}
-.fbot a{display:inline-flex;align-items:center;gap:.4rem}
-.fbot a:hover{color:var(--violet)}
-
-/* ---------------- responsive ---------------- */
-@media (max-width:1180px){
-  .menu{display:none}
-  .burger{display:grid}
-  .mobile{position:fixed;inset:74px 3vw auto;background:#fff;border-radius:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.25);padding:12px;z-index:59;flex-direction:column}
-  .mobile.open{display:flex}
-  .mobile a{padding:14px 16px;border-radius:12px;font-family:var(--display);font-size:1.1rem}
-  .mobile a:hover{background:var(--paper)}
-  .pstage{grid-template-columns:1fr}
-  .why{grid-template-columns:1fr;gap:3rem}
-  .why-left{position:static}
-  .steps{grid-template-columns:1fr 1fr}
-  .cta-card{grid-template-columns:1fr}
-  .pillars{grid-template-columns:1fr 1fr}
-  .pillar:nth-child(2){border-right:0;margin-right:0}
-}
-@media (max-width:860px){
-  .nav-right .cta-pill{display:none}
-  .hero-wrap{height:auto}
-  .hero-card{position:relative;top:0;height:auto;min-height:0;padding-bottom:0}
-  .laptop{position:relative;left:auto;transform:none!important;width:94%;margin:50px auto 0}
-  .hero-copy{transform:none!important;opacity:1!important}
-  .ind-grid{grid-template-columns:1fr 1fr}
-  .vmv{grid-template-columns:1fr}
-  .vmv div + div{padding-left:0;border-left:0;border-top:1px solid var(--line-dark);margin-top:30px}
-  .projects{height:auto!important}
-  .h-pin{position:relative;height:auto;padding:110px 0}
-  .h-head{flex-direction:column;align-items:flex-start}
-  .h-nav{display:none}
-  .h-track{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 5vw 10px;transform:none!important;scrollbar-width:none}
-  .h-track::-webkit-scrollbar{display:none}
-  .pc{scroll-snap-align:start;height:500px}
-  .fgrid{grid-template-columns:1fr 1fr}
-  .flist{grid-template-columns:1fr}
-  .pcopy{padding:38px 28px}
-  .pvisual{padding:30px 20px 80px}
-}
-@media (max-width:560px){
-  .pillars,.steps,.ind-grid,.fgrid{grid-template-columns:1fr}
-  .pillar{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:30px}
-  form{grid-template-columns:1fr;padding:24px}
-  .why-item{grid-template-columns:44px 1fr}
-  .why-item .ic{display:none}
-  .fbot{flex-direction:column;gap:1rem}
-  .sec{padding:100px 0}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
-  .r{opacity:1;transform:none}
-}
-</style>
 </head>
 <body>
+<a href="#main" class="sr">Skip to content</a>
+<div class="veil" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 52 40" fill="none" aria-hidden="true"><rect x="0" y="22" width="16" height="16" rx="8" fill="#fff"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="#fff"/><path d="M30 20h14l-4 8H26z" fill="#a998ff"/></svg></div>
+<div class="progress" aria-hidden="true"></div>
 
-<!-- ================= NAV ================= -->
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="brand" aria-label="FlexiNex Technologies">
-      <svg viewBox="0 0 52 40" fill="none"><rect x="0" y="22" width="16" height="16" rx="8" fill="#0b0b12"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="#0b0b12"/><path d="M30 20h14l-4 8H26z" fill="#4f1df0"/></svg>
-      <span class="wm"><b>FLEXINEX</b><small>TECHNOLOGIES</small></span>
-    </a>
-    <ul class="menu">
-      <li><a href="#products">Products <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="drop">
-          <a href="#products" data-tab="0"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><b>ERP</b><span>Finance, inventory, purchase &amp; sales</span></span></a>
-          <a href="#products" data-tab="1"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><b>HRMS</b><span>Attendance, leave &amp; payroll</span></span></a>
-          <a href="#products" data-tab="2"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></span><span><b>CRM</b><span>Leads, follow-ups &amp; quotations</span></span></a>
-          <a href="#products" data-tab="3"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg></span><span><b>Asset Management</b><span>Track, maintain &amp; depreciate</span></span></a>
-          <a href="#products" data-tab="4"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/></svg></span><span><b>Enterprise Extensions</b><span>Custom modules &amp; integrations</span></span></a>
-        </div>
-      </li>
-      <li><a href="#industries">Who we serve <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="drop" style="min-width:280px">
-          <a href="#industries"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg></span><span><b>Manufacturing</b><span>Production &amp; costing</span></span></a>
-          <a href="#industries"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h18l-2 11H5zM8 9V6a4 4 0 0 1 8 0v3"/></svg></span><span><b>Trading &amp; Distribution</b><span>Stock, orders, dispatch</span></span></a>
-          <a href="#industries"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg></span><span><b>Construction &amp; Projects</b><span>Site-wise job costing</span></span></a>
-        </div>
-      </li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#about">About us</a></li>
-      <li><a href="#process">How we do it</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-right">
-      <a href="#contact" class="cta-pill sm"><span class="label">Book a demo</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-      <button class="burger" id="burger" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
+<header class="nav">
+  <div class="wide">
+    <a href="index.html" class="brand" aria-label="FlexiNex Technologies home"><svg viewBox="0 0 52 40" fill="none" aria-hidden="true"><rect x="0" y="22" width="16" height="16" rx="8" fill="#0b0b12"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="#0b0b12"/><path d="M30 20h14l-4 8H26z" fill="#4f1df0"/></svg><span><b>FLEXINEX</b><small>TECHNOLOGIES</small></span></a>
+    <nav aria-label="Main"><ul class="menu"><li><a href="products.html" class="">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="mega"><div class="mega-list"><a href="products/erp.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><span><b>ERP</b><span>Run the whole business on one ledger.</span></span></a><a href="products/hrms.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><b>HRMS</b><span>People, attendance and payroll — connected.</span></span></a><a href="products/crm.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></span><span><b>CRM</b><span>Every lead followed up. Every quote tracked.</span></span></a><a href="products/asset-management.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><span><b>Asset Management</b><span>Know where every asset is — and what it needs.</span></span></a><a href="products/enterprise-extensions.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4a2 2 0 1 0 4 0V3h2v18H3V3h2v4a2 2 0 1 0 4 0z"/></svg></span><span><b>Enterprise Extensions</b><span>Built around your trade, not a template.</span></span></a></div>
+          <div class="mega-feat"><div><span class="eyebrow" style="color:#c9bdff">Platform</span><h4>One connected platform</h4><p>Every module shares the same data from day one. Start with one, add the rest as you grow.</p></div><a href="products.html" class="tlink">Compare all products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></li><li><a href="industries.html" class="">Industries <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega sm"><div class="mega-list"><a href="industries.html#manufacturing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg></span><span><b>Manufacturing</b><span>Production planning, BOMs, quality and plant-wise costing.</span></span></a><a href="industries.html#distribution"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2 11H5zM8 9V6a4 4 0 0 1 8 0v3"/></svg></span><span><b>Trading & Distribution</b><span>Multi-warehouse stock, orders, dispatch and collections.</span></span></a><a href="industries.html#construction"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg></span><span><b>Construction & Projects</b><span>Site-wise job costing, material tracking and contractor billing.</span></span></a><a href="industries.html#services"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg></span><span><b>Professional Services</b><span>Projects, timesheets, billing and people in one place.</span></span></a><a href="industries.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span><b>All industries</b><span>See how we fit your trade</span></span></a></div></div></li><li><a href="projects.html" class="">Projects</a></li><li><a href="about.html" class="">About us</a></li><li><a href="contact.html" class="">Contact</a></li></ul></nav>
+    <div class="nav-r">
+      <a href="contact.html" class="btn sm"><span class="l">Book a demo</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
     </div>
   </div>
 </header>
-<nav class="mobile" id="mobile">
-  <a href="#products">Products</a><a href="#industries">Who we serve</a><a href="#projects">Projects</a><a href="#about">About us</a><a href="#process">How we do it</a><a href="#contact">Book a demo</a>
-</nav>
+<div class="drawer" aria-label="Menu">
+  <a class="big" href="products.html">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="big" href="industries.html">Industries <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="big" href="projects.html">Projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="big" href="about.html">About us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="big" href="contact.html">Contact <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="subs"><a href="products/erp.html">ERP</a><a href="products/hrms.html">HRMS</a><a href="products/crm.html">CRM</a><a href="products/asset-management.html">Assets</a><a href="products/enterprise-extensions.html">Extensions</a></div>
+  <div style="margin-top:20px"><a href="contact.html" class="btn "><span class="l">Book a demo</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+  <div class="dfoot"><span>sales@flexinextechnologies.com</span><span>70922 03304 · 98403 36165</span></div>
+</div>
 
-<!-- ================= HERO ================= -->
-<section class="hero-wrap" id="top">
-  <div class="hero-card" id="heroCard">
-    <canvas id="silk"></canvas>
-    <div class="hero-vignette"></div>
-
-    <div class="hero-copy" id="heroCopy">
-      <svg class="mark" viewBox="0 0 52 40" fill="none"><rect x="0" y="22" width="16" height="16" rx="8" fill="#fff"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="#fff"/><path d="M30 20h14l-4 8H26z" fill="#a998ff"/></svg>
-      <div class="eyebrow">Connected ERP for growing businesses</div>
-      <h1 id="heroTitle">Flexible Solutions. Smarter Technology.</h1>
-      <p>ERP, HRMS, CRM and asset management — one connected platform, shaped around how your team works.</p>
-      <a href="#contact" class="cta-pill"><span class="label">Book a demo</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-    </div>
-
-    <div class="laptop" id="laptop">
-      <div class="laptop-in">
-        <div class="bezel">
-          <div class="screen" id="screen">
-            <div class="screen-inner" id="screenInner">
-              <div class="mac"><b>FlexiNex</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span>
-                <div class="r"><span>▭</span><span>⌕</span><span id="macDate">Mon Dec 14</span><span id="macTime">9:41 AM</span></div></div>
-              <div class="app-head">
-                <div class="lg"><svg width="26" height="20" viewBox="0 0 52 40"><rect x="0" y="22" width="16" height="16" rx="8" fill="#fff"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="#fff"/></svg>FLEXINEX</div>
-                Organization: <span class="sel">Your Company Pvt. Ltd.</span>
-                Module: <span class="sel">ERP</span>
-                <div class="search">Search orders, items, employees…</div>
-                <div class="icons"><span>?</span><span>🔔︎</span><span class="av">FN</span></div>
-              </div>
-              <div class="app-body">
-                <div class="rail"><i></i><span></span><span></span><span></span></div>
-                <div>
-                  <div class="tabsbar"><span>Home</span><span class="on">Business Dashboard</span><span>Sales Orders</span><span>Purchase</span><span>Payroll</span><span>Assets</span></div>
-                  <div class="canvas-area">
-                    <div class="filters">
-                      <label>Branch <em>Chennai — HQ ▾</em></label>
-                      <label>Period <em>Apr 2026 – Mar 2027 ▾</em></label>
-                      <label>Owner <em>Finance Team</em></label>
-                      <label>Last sync <em>2 min ago</em></label>
-                      <label>Currency <em>INR</em></label>
-                    </div>
-                    <div class="kpis">
-                      <div class="k"><small>Revenue (YTD)</small><div class="v" data-count="4.82" data-pre="₹" data-suf=" Cr">₹0</div><div class="sub">vs target 92%</div></div>
-                      <div class="k"><small>Gross Margin</small><div class="v ink" data-count="31.4" data-suf="%">0%</div><div class="sub">+2.1 pts</div></div>
-                      <div class="k"><small>Receivables</small><div class="v" data-count="86.2" data-pre="₹" data-suf=" L">₹0</div><div class="sub">42 invoices</div></div>
-                      <div class="k"><small>Overdue</small><div class="v neg" data-count="12.7" data-pre="₹" data-suf=" L">₹0</div><div class="sub">9 customers</div></div>
-                      <div class="k"><small>Inventory Value</small><div class="v" data-count="2.41" data-pre="₹" data-suf=" Cr">₹0</div><div class="sub">3 warehouses</div></div>
-                      <div class="k"><small>Payroll (Nov)</small><div class="v ink" data-count="38.6" data-pre="₹" data-suf=" L">₹0</div><div class="sub">486 employees</div></div>
-                      <div class="k appr"><h6>Awaiting Approval</h6><div class="opts"><span>All</span><span>Me</span><span>Others</span></div>
-                        <div class="ln">Purchase orders <b>6</b></div><div class="ln">Leave requests <b>4</b></div><div class="ln">Expense claims <b>3</b></div></div>
-                    </div>
-                    <div class="row2">
-                      <div class="panel-c"><h6>Revenue vs Expenses <span>Monthly · ₹ Lakhs</span></h6>
-                        <div class="legend"><span><i style="background:#4f1df0"></i>Revenue</span><span><i style="background:#f0a684"></i>Expenses</span></div>
-                        <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="flex:1;width:100%">
-                          <g stroke="#f0f0f4"><line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="90" x2="600" y2="90"/><line x1="0" y1="140" x2="600" y2="140"/><line x1="0" y1="190" x2="600" y2="190"/></g>
-                          <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4f1df0" stop-opacity=".18"/><stop offset="1" stop-color="#4f1df0" stop-opacity="0"/></linearGradient></defs>
-                          <path class="draw" d="M0 150 C50 140 70 120 110 118 S170 130 210 104 S280 80 320 86 S400 64 440 58 S520 40 600 30 L600 200 L0 200Z" fill="url(#ga)"/>
-                          <path class="draw line" d="M0 150 C50 140 70 120 110 118 S170 130 210 104 S280 80 320 86 S400 64 440 58 S520 40 600 30" fill="none" stroke="#4f1df0" stroke-width="2.5"/>
-                          <path class="draw line" d="M0 170 C60 166 90 158 130 156 S200 150 240 140 S310 136 350 128 S430 122 470 112 S540 108 600 100" fill="none" stroke="#f0a684" stroke-width="2.5" stroke-dasharray="0"/>
-                        </svg>
-                      </div>
-                      <div class="panel-c"><h6>Stock by warehouse <span>% capacity</span></h6>
-                        <div class="hbars">
-                          <div class="hb"><div><span>Chennai — Ambattur</span><span>78%</span></div><span class="t"><i data-w="78%"></i></span></div>
-                          <div class="hb"><div><span>Sriperumbudur</span><span>64%</span></div><span class="t"><i data-w="64%"></i></span></div>
-                          <div class="hb"><div><span>Coimbatore</span><span>51%</span></div><span class="t"><i data-w="51%"></i></span></div>
-                          <div class="hb"><div><span>Bengaluru</span><span>36%</span></div><span class="t"><i data-w="36%"></i></span></div>
-                        </div>
-                      </div>
-                      <div class="panel-c"><h6>Recent activity <span>Today</span></h6>
-                        <table class="tbl">
-                          <tr><td>SO-2481 · Sales order</td><td><span class="st g">Dispatched</span></td></tr>
-                          <tr><td>PO-1177 · Raw material</td><td><span class="st v">Approval</span></td></tr>
-                          <tr><td>GRN-0932 · Stores</td><td><span class="st g">Posted</span></td></tr>
-                          <tr><td>INV-5520 · Customer</td><td><span class="st o">Due today</span></td></tr>
-                          <tr><td>LV-0211 · Leave</td><td><span class="st v">Review</span></td></tr>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<main id="main">
+<section class="hero-wrap" id="heroWrap"><div class="hero-card on-dark" data-enter>
+  <canvas class="gl" data-silk="violet"></canvas>
+  <div class="hero-copy" id="heroCopy">
+    <div class="mk lift"><svg viewBox="0 0 52 40" fill="none" aria-hidden="true"><rect x="0" y="22" width="16" height="16" rx="8" fill="#fff"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="#fff"/><path d="M30 20h14l-4 8H26z" fill="#a998ff"/></svg></div>
+    <div class="eb lift">Connected ERP for growing businesses</div>
+    <h1 class="split">Flexible Solutions. Smarter Technology.</h1>
+    <p class="lift">ERP, HRMS, CRM and asset management — one connected platform, shaped around how your team works.</p>
+    <div class="btns lift" style="justify-content:center"><a href="contact.html" class="btn "><span class="l">Book a demo</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a href="#products" class="btn-o">Explore products</a></div>
   </div>
-</section>
+  <div class="laptop" id="laptop"><div class="rise"><div class="bezel"><div class="screen" id="screen"><div class="screen-in" id="screenIn">
+  <div class="d-mac"><b>FlexiNex</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><div class="r"><span id="macDate">Mon Dec 14</span><span id="macTime">9:41 AM</span></div></div>
+  <div class="d-head"><div class="lg"><svg width="26" height="20" viewBox="0 0 52 40" fill="none" aria-hidden="true"><rect x="0" y="22" width="16" height="16" rx="8" fill="#fff"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="#fff"/><path d="M30 20h14l-4 8H26z" fill="#a998ff"/></svg>FLEXINEX</div>Organization: <span class="d-sel">Your Company Pvt. Ltd.</span> Module: <span class="d-sel">ERP</span><div class="d-search">Search orders, items, employees…</div><div class="ic"><span>?</span><span class="d-av">FN</span></div></div>
+  <div class="d-body"><div class="d-rail"><span class="on"></span><span></span><span></span><span></span></div><div>
+    <div class="d-tabs"><span>Home</span><span class="on" data-v="0">Business Dashboard</span><span data-v="1">Sales Orders</span><span data-v="2">Payroll</span><span>Assets</span></div>
+    <div class="d-area">
+      <div class="d-filters"><label>Branch <em>Chennai — HQ ▾</em></label><label>Period <em>Apr 2026 – Mar 2027 ▾</em></label><label>Owner <em>Finance Team</em></label><label>Last sync <em>2 min ago</em></label><label>Currency <em>INR</em></label></div>
+      <div class="d-kpis"><div class="d-k" data-k><small>—</small><div class="v">—</div><div class="sub">—</div></div><div class="d-k" data-k><small>—</small><div class="v">—</div><div class="sub">—</div></div><div class="d-k" data-k><small>—</small><div class="v">—</div><div class="sub">—</div></div><div class="d-k" data-k><small>—</small><div class="v">—</div><div class="sub">—</div></div><div class="d-k" data-k><small>—</small><div class="v">—</div><div class="sub">—</div></div><div class="d-k" data-k><small>—</small><div class="v">—</div><div class="sub">—</div></div>
+        <div class="d-k"><h6>Awaiting Approval</h6><div class="ln">Purchase orders <b>6</b></div><div class="ln">Leave requests <b>4</b></div><div class="ln">Expense claims <b>3</b></div><div class="ln">Asset transfers <b>2</b></div></div></div>
+      <div class="d-row">
+        <div class="d-p"><h6>Revenue vs Expenses <span>Monthly · ₹ Lakhs</span></h6>
+          <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="flex:1;width:100%"><g stroke="#f0f0f4"><line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="90" x2="600" y2="90"/><line x1="0" y1="140" x2="600" y2="140"/></g>
+          <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4f1df0" stop-opacity=".18"/><stop offset="1" stop-color="#4f1df0" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 150 C50 140 70 120 110 118 S170 130 210 104 S280 80 320 86 S400 64 440 58 S520 40 600 30 L600 200 L0 200Z" fill="url(#ga)"/>
+          <path class="d-line" d="M0 150 C50 140 70 120 110 118 S170 130 210 104 S280 80 320 86 S400 64 440 58 S520 40 600 30" fill="none" stroke="#4f1df0" stroke-width="2.5"/>
+          <path class="d-line" d="M0 170 C60 166 90 158 130 156 S200 150 240 140 S310 136 350 128 S430 122 470 112 S540 108 600 100" fill="none" stroke="#f0a684" stroke-width="2.5"/></svg></div>
+        <div class="d-p"><h6><span style="color:#1b1b24;font-weight:600;font-size:14px" id="dBarsT">Stock by warehouse</span><span>%</span></h6><div id="dBars"></div></div>
+        <div class="d-p"><h6>Recent activity <span>Today</span></h6><table class="d-tbl">
+          <tr><td>SO-2481 · Sales order</td><td><span class="st g">Dispatched</span></td></tr><tr><td>PO-1177 · Raw material</td><td><span class="st v">Approval</span></td></tr>
+          <tr><td>GRN-0932 · Stores</td><td><span class="st g">Posted</span></td></tr><tr><td>INV-5520 · Customer</td><td><span class="st o">Due today</span></td></tr><tr><td>LV-0211 · Leave</td><td><span class="st v">Review</span></td></tr></table></div>
+      </div></div></div></div></div></div></div></div></div>
+</div></section>
+<section class="sec-sm" style="padding-bottom:0"><div class="wrap"><div class="facts">
+  <div class="fact r"><span class="n" data-count="5">5</span><p><b>Connected modules</b>ERP, HRMS, CRM, Assets &amp; Extensions</p></div>
+  <div class="fact r"><span class="n" data-count="1">1</span><p><b>Shared database</b>One version of the truth</p></div>
+  <div class="fact r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><p><b>Built in Chennai</b>Direct access to the team</p></div>
+  <div class="fact r"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-3M10 16V9M14 16v-5M18 16V5"/></svg></span><p><b>Start with one</b>Add modules as you grow</p></div>
+</div></div></section><section class="sec"><div class="wrap conn">
+  <div><span class="eyebrow r">One connected platform</span><h2 class="h2 r">Every department, one source of truth.</h2>
+    <p class="lead r">When finance, people, sales and assets share the same data, your team stops reconciling spreadsheets and starts running the business. Drag the model to explore how the modules connect.</p>
+    <div class="conn-list r"><div class="conn-item" role="button" tabindex="0" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><div><h4>ERP</h4><p>Run the whole business on one ledger. <a href="products/erp.html" class="tlink" style="font-size:.88rem">Explore</a></p></div><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div class="conn-item" role="button" tabindex="0" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><div><h4>HRMS</h4><p>People, attendance and payroll — connected. <a href="products/hrms.html" class="tlink" style="font-size:.88rem">Explore</a></p></div><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div class="conn-item" role="button" tabindex="0" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></span><div><h4>CRM</h4><p>Every lead followed up. Every quote tracked. <a href="products/crm.html" class="tlink" style="font-size:.88rem">Explore</a></p></div><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div class="conn-item" role="button" tabindex="0" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><div><h4>Asset Management</h4><p>Know where every asset is — and what it needs. <a href="products/asset-management.html" class="tlink" style="font-size:.88rem">Explore</a></p></div><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></div>
+  <div class="net r" data-network data-labels='["ERP", "HRMS", "CRM", "Asset Management"]'><span class="net-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11 16.7 6M7.3 13l9.4 5"/></svg> Drag to rotate · click a module</span></div>
+</div></section><section class="sec paper" id="products"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">Products</span><h2 class="h2 r">Software that fits how your business already works.</h2></div>
+    <p class="lead r">Start with the module you need today. Switch on the rest as you grow — everything shares the same data from day one.</p></div>
+  <div class="ptabs r" id="ptabs" role="tablist" aria-label="Products"></div>
+  <div class="pstage r"><div class="pcopy" id="pcopy" role="tabpanel"></div><div class="pvis"><div class="mini" id="pmini"></div><div class="chip-float"><i></i>Synced across all modules</div></div></div>
+</div></section><section class="sec"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">Build your stack</span><h2 class="h2 r">What does your team need to manage?</h2></div><p class="lead r">Select everything that applies. We'll show which modules cover it — then book a demo of exactly that.</p></div>
+  <div class="builder"><div class="needs r"><button class="need" type="button" aria-pressed="false" data-mods="erp"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Accounts, GST & billing</b><span>Ledgers, invoices, receivables</span></span></button><button class="need" type="button" aria-pressed="false" data-mods="erp"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Stock & warehouses</b><span>Inventory, transfers, reorder</span></span></button><button class="need" type="button" aria-pressed="false" data-mods="erp"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Purchase & vendors</b><span>POs, GRN, approvals</span></span></button><button class="need" type="button" aria-pressed="false" data-mods="hrms"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Attendance & payroll</b><span>Shifts, leave, salaries</span></span></button><button class="need" type="button" aria-pressed="false" data-mods="crm"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Leads & follow-ups</b><span>Enquiries, quotes, pipeline</span></span></button><button class="need" type="button" aria-pressed="false" data-mods="asset-management"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Machines, IT & vehicles</b><span>Tracking, AMC, depreciation</span></span></button><button class="need" type="button" aria-pressed="false" data-mods="enterprise-extensions"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Custom approvals</b><span>Your own workflow rules</span></span></button><button class="need" type="button" aria-pressed="false" data-mods="enterprise-extensions"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Integrations</b><span>Banks, portals, other tools</span></span></button></div>
+    <div class="result r"><span class="eyebrow" style="color:#c9bdff">Your FlexiNex setup</span><h3>Recommended modules</h3><div class="rmods"><div class="rmod" data-m="erp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span><b>ERP</b><em>Recommended</em></div><div class="rmod" data-m="hrms"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><b>Human Resource Management</b><em>Recommended</em></div><div class="rmod" data-m="crm"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></span><b>Customer Relationship Management</b><em>Recommended</em></div><div class="rmod" data-m="asset-management"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg></span><b>Asset Management</b><em>Recommended</em></div><div class="rmod" data-m="enterprise-extensions"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4a2 2 0 1 0 4 0V3h2v18H3V3h2v4a2 2 0 1 0 4 0z"/></svg></span><b>Enterprise Extensions</b><em>Recommended</em></div></div><p class="note" id="rNote"></p><a id="rGo" href="contact.html" class="btn light"><span class="l">Request a demo</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div></div>
+</div></section><section class="hs dark" id="hs"><div class="hs-pin">
+  <div class="wrap hs-head"><div><span class="eyebrow">Selected projects</span><h2 class="h2">Implementations across industries.</h2></div>
+    <div class="hs-meta"><div class="hs-count"><b id="hsNow">01</b> / <span id="hsAll">08</span></div><div class="hs-bar" id="hsBar"><i></i></div>
+    <div class="hs-nav"><button class="circ" id="hsPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="circ" id="hsNext" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div>
+  <div class="hs-track" id="hsTrack">
+    <div class="pc intro"><h3>Every implementation is a custom fit.</h3><p style="color:rgba(255,255,255,.82);margin-top:.8rem">Scroll to see how FlexiNex connects ERP, HRMS, CRM and assets for different businesses. Click any project for details.</p><p class="sample" style="color:rgba(255,255,255,.6)">Sample projects — replace with real case studies.</p></div>
+    <button class="pc" type="button" data-project="0" style="background-color:#2a2550" aria-label="Open project: Multi-plant ERP rollout">
+  <span class="img" style="background-image:url('https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1000&q=75')"></span>
+  <span class="top"><span class="tag">Manufacturing</span><span class="no">01</span></span>
+  <span><h3>Multi-plant ERP rollout</h3><p>Production, inventory and accounts unified across plants with live stock visibility.</p><span class="mods"><span>ERP</span><span>Inventory</span><span>Production</span></span></span>
+  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="pc" type="button" data-project="1" style="background-color:#1f3a3a" aria-label="Open project: Order-to-cash, end to end">
+  <span class="img" style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=75')"></span>
+  <span class="top"><span class="tag">Distribution</span><span class="no">02</span></span>
+  <span><h3>Order-to-cash, end to end</h3><p>Quotes, orders, dispatch and invoicing connected for a regional distribution network.</p><span class="mods"><span>ERP</span><span>CRM</span></span></span>
+  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="pc" type="button" data-project="2" style="background-color:#4a2a1c" aria-label="Open project: Site-wise job costing">
+  <span class="img" style="background-image:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=75')"></span>
+  <span class="top"><span class="tag">Construction</span><span class="no">03</span></span>
+  <span><h3>Site-wise job costing</h3><p>Material, labour and expenses tracked per site, with live cost against budget.</p><span class="mods"><span>ERP</span><span>Assets</span></span></span>
+  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="pc" type="button" data-project="3" style="background-color:#2b2b3a" aria-label="Open project: HRMS &amp; payroll transformation">
+  <span class="img" style="background-image:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=75')"></span>
+  <span class="top"><span class="tag">Services</span><span class="no">04</span></span>
+  <span><h3>HRMS & payroll transformation</h3><p>Attendance, leave and payroll moved off spreadsheets and posted straight to the ledger.</p><span class="mods"><span>HRMS</span><span>Payroll</span></span></span>
+  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="pc" type="button" data-project="4" style="background-color:#1c2a40" aria-label="Open project: Multi-warehouse inventory">
+  <span class="img" style="background-image:url('https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1000&q=75')"></span>
+  <span class="top"><span class="tag">Warehousing</span><span class="no">05</span></span>
+  <span><h3>Multi-warehouse inventory</h3><p>Batch tracking, transfers and reorder levels across four warehouses.</p><span class="mods"><span>ERP</span><span>Inventory</span></span></span>
+  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="pc" type="button" data-project="5" style="background-color:#3a2440" aria-label="Open project: CRM for field sales">
+  <span class="img" style="background-image:url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=75')"></span>
+  <span class="top"><span class="tag">Sales teams</span><span class="no">06</span></span>
+  <span><h3>CRM for field sales</h3><p>Leads, visit reports and follow-ups in one view, with the full funnel for managers.</p><span class="mods"><span>CRM</span></span></span>
+  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="pc" type="button" data-project="6" style="background-color:#202530" aria-label="Open project: Custom approvals &amp; integrations">
+  <span class="img" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=75')"></span>
+  <span class="top"><span class="tag">Enterprise</span><span class="no">07</span></span>
+  <span><h3>Custom approvals & integrations</h3><p>Tailored approval chains and integrations, built as extensions on the core platform.</p><span class="mods"><span>Extensions</span><span>ERP</span></span></span>
+  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button class="pc" type="button" data-project="7" style="background-color:#2a2030" aria-label="Open project: Connected HR &amp; asset suite">
+  <span class="img" style="background-image:url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=75')"></span>
+  <span class="top"><span class="tag">Institutions</span><span class="no">08</span></span>
+  <span><h3>Connected HR & asset suite</h3><p>Staff records and campus asset registers on a single shared database.</p><span class="mods"><span>HRMS</span><span>Assets</span></span></span>
+  <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <div class="pc end"><h3>Your project could be next.</h3><p>See every project, filter by industry and module.</p><a href="projects.html" class="btn sm"><span class="l">View all projects</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+  </div></div></section><section class="sec"><div class="wrap why">
+  <div class="why-l"><span class="eyebrow r">Why FlexiNex</span><h2 class="h2 r">Built with you, not just for you.</h2><p class="lead r">A focused Chennai team. You work directly with the people who design, build and support your system.</p><div class="r" style="margin-top:2rem"><a href="contact.html" class="btn sm"><span class="l">Talk to the team</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div></div>
+  <div class="why-list"><div class="wi r"><span class="n">01</span><div><h3>Direct access</h3><p>Speak to the people who build your system — no call-centre layers, no tickets lost in a queue.</p></div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg></span></div><div class="wi r"><span class="n">02</span><div><h3>Connected platform</h3><p>ERP, HRMS, CRM and assets share one database — one version of the truth across every department.</p></div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11 16.7 6M7.3 13l9.4 5"/></svg></span></div><div class="wi r"><span class="n">03</span><div><h3>Tailored to your trade</h3><p>Your documents, approval chains and reports, configured around how you already operate.</p></div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.6-.4-.4-2.6z"/></svg></span></div><div class="wi r"><span class="n">04</span><div><h3>Start small, scale freely</h3><p>Begin with one module and add more as you grow — without migrating to a new system.</p></div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-3M10 16V9M14 16v-5M18 16V5"/></svg></span></div></div></div></section><section class="sec white" id="process"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">How we work</span><h2 class="h2 r">From first conversation to go-live — and beyond.</h2></div><p class="lead r">A clear, four-step implementation. You always know what happens next and who is responsible.</p></div>
+  <div class="steps"><div class="track"><i></i></div><div class="step r"><span class="n">01</span><h3>Scope</h3><p>We agree the scope in writing before work begins, so there are no surprises later.</p></div><div class="step r"><span class="n">02</span><h3>Customise</h3><p>Modules are shaped around your processes, documents and approval flows.</p></div><div class="step r"><span class="n">03</span><h3>Implement</h3><p>Data migration, hands-on training and a carefully planned go-live for every team.</p></div><div class="step r"><span class="n">04</span><h3>Support & improve</h3><p>We stay close after go-live and refine the system with you, cycle after cycle.</p></div></div></div></section><section class="sec paper"><div class="wrap">
+  <div class="head-row"><div><span class="eyebrow r">Industries</span><h2 class="h2 r">Configured for the way your industry runs.</h2></div><div class="r"><a href="industries.html" class="tlink">See all industries <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+  <div class="ind-grid r"><a href="industries.html#manufacturing" class="ind"><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg></span><h3>Manufacturing</h3><p>Production planning, BOMs, quality and plant-wise costing.</p></a><a href="industries.html#distribution" class="ind"><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2 11H5zM8 9V6a4 4 0 0 1 8 0v3"/></svg></span><h3>Trading & Distribution</h3><p>Multi-warehouse stock, orders, dispatch and collections.</p></a><a href="industries.html#construction" class="ind"><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg></span><h3>Construction & Projects</h3><p>Site-wise job costing, material tracking and contractor billing.</p></a><a href="industries.html#services" class="ind"><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg></span><h3>Professional Services</h3><p>Projects, timesheets, billing and people in one place.</p></a><a href="industries.html#retail" class="ind"><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 4h18l-1 6H4z"/></svg></span><h3>Multi-branch Retail</h3><p>Branch stock, transfers and asset registers across locations.</p></a><a href="industries.html#education" class="ind"><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c2 2 10 2 12 0v-5"/></svg></span><h3>Education & Institutions</h3><p>Staff records, payroll and campus asset management.</p></a></div></div></section><section class="sec"><div class="wrap faq">
+  <div><span class="eyebrow r">FAQ</span><h2 class="h2 r">Questions, answered.</h2><p class="lead r">Can't find what you're looking for? <a href="contact.html" class="tlink">Ask the team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
+  <div class="faq-list r"><div class="qa open"><button aria-expanded="true">Can we start with just one module?<span class="pm"></span></button><div class="ans"><div><p>Yes. Most clients start with the module they need most — often ERP or HRMS — and switch on others later. Every module shares the same database, so nothing has to be migrated again.</p></div></div></div><div class="qa"><button aria-expanded="false">Do the modules really share data?<span class="pm"></span></button><div class="ans"><div><p>Yes. Payroll from HRMS posts into ERP accounts, CRM quotations become ERP sales orders, and assets depreciate straight into the books.</p></div></div></div><div class="qa"><button aria-expanded="false">Can FlexiNex be customised for our industry?<span class="pm"></span></button><div class="ans"><div><p>Yes. Setup is tailored to your trade, and Enterprise Extensions cover processes that need custom modules, workflows or integrations.</p></div></div></div><div class="qa"><button aria-expanded="false">What happens after go-live?<span class="pm"></span></button><div class="ans"><div><p>We stay close. Support and continuous improvement are part of how we work — you speak directly to the team that built your system.</p></div></div></div><div class="qa"><button aria-expanded="false">How do we get started?<span class="pm"></span></button><div class="ans"><div><p>Book a demo. We will understand your process, show FlexiNex working on similar workflows, and agree the scope in writing before any work begins.</p></div></div></div></div></div></section><section class="sec-sm"><div class="cta-card r-clip">
+  <canvas class="gl" data-silk="violet" data-shift=".5"></canvas>
+  <div><span class="eyebrow" style="color:#c9bdff">Book a demo</span><h2>See FlexiNex running on your processes.</h2><p class="lead">A 30-minute walkthrough with the team that builds it. We map your workflow and show you exactly how it fits.</p></div>
+  <div class="side"><a href="contact.html" class="btn light"><span class="l">Book a demo</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><small>Or call 70922 03304 · 98403 36165</small></div>
+</div></section><div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project details"><div class="bg"></div>
+  <div class="box"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="mimg"></div><div class="mbody"></div></div></div>
+<p class="wrap sample" style="margin-top:-30px;padding-bottom:20px">Dashboard figures, project cards and names shown on this page are illustrative samples.</p>
+</main>
 
-<!-- ================= STATEMENT (light) ================= -->
-<section class="statement">
-  <div class="wrap">
-    <span class="eyebrow-s r">Why one connected platform</span>
-    <p class="big" id="statement" style="margin-top:1.6rem">When finance, people, sales and assets share the same data, your team stops reconciling spreadsheets and starts running the business.</p>
-
-    <div class="pillars">
-      <div class="pillar r"><div class="n">01</div><h3>ERP</h3><p>Finance, inventory, purchase, sales and production on one ledger.</p><a href="#products" class="link-arrow" data-tab="0">Explore ERP →</a></div>
-      <div class="pillar r"><div class="n">02</div><h3>HRMS</h3><p>Attendance, leave and payroll that post straight into accounts.</p><a href="#products" class="link-arrow" data-tab="1">Explore HRMS →</a></div>
-      <div class="pillar r"><div class="n">03</div><h3>CRM</h3><p>Every lead, follow-up and quotation in one shared view.</p><a href="#products" class="link-arrow" data-tab="2">Explore CRM →</a></div>
-      <div class="pillar r"><div class="n">04</div><h3>Asset Management</h3><p>Know where every asset is, who has it and when it's due for service.</p><a href="#products" class="link-arrow" data-tab="3">Explore Assets →</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PRODUCTS (light paper) ================= -->
-<section class="sec products" id="products">
-  <div class="wrap">
-    <div class="prod-head">
-      <div><span class="eyebrow-s r">Products</span><h2 class="h2 r">Software that fits how your business already works.</h2></div>
-      <p class="lead r">Start with the module you need today. Switch on the rest as you grow — everything shares the same data from day one.</p>
-    </div>
-    <div class="ptabs r" id="ptabs"></div>
-    <div class="pstage r">
-      <div class="pcopy" id="pcopy"></div>
-      <div class="pvisual"><div class="mini" id="mini"></div><div class="mini-float"><i></i>Synced across all modules</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PROJECTS (dark, horizontal) ================= -->
-<section class="projects dark" id="projects">
-  <div class="h-pin">
-    <div class="wrap h-head">
-      <div><span class="eyebrow-s">Selected projects</span><h2 class="h2">Implementations across industries.</h2></div>
-      <div class="h-meta">
-        <div class="h-count"><b id="hNow">01</b> / <span id="hAll">08</span></div>
-        <div class="h-bar"><span id="hBar"></span></div>
-        <div class="h-nav"><button id="hPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button id="hNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button></div>
-      </div>
-    </div>
-    <div class="h-track" id="hTrack"></div>
-  </div>
-</section>
-
-<!-- ================= WHY (light, editorial) ================= -->
-<section class="sec" id="why">
-  <div class="wrap why">
-    <div class="why-left">
-      <span class="eyebrow-s r">Why FlexiNex</span>
-      <h2 class="h2 r">Built with you, not just for you.</h2>
-      <p class="lead r">We're a focused Chennai team. You work directly with the people who design, build and support your system.</p>
-      <div style="margin-top:2.2rem" class="r"><a href="#contact" class="cta-pill sm"><span class="label">Talk to the team</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-    </div>
-    <div class="why-list">
-      <div class="why-item r"><span class="n">01</span><div><h3>Direct access</h3><p>Speak to the people who build your system. No call-centre layers, no tickets lost in a queue.</p></div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.6 3.5 5.2"/></svg></span></div>
-      <div class="why-item r"><span class="n">02</span><div><h3>Connected platform</h3><p>ERP, HRMS, CRM and assets share one database — one version of the truth across every department.</p></div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11 16.7 6M7.3 13l9.4 5"/></svg></span></div>
-      <div class="why-item r"><span class="n">03</span><div><h3>Tailored to your trade</h3><p>Your documents, your approval chains, your reports. Configured around how you already operate.</p></div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.6-.4-.4-2.6z"/></svg></span></div>
-      <div class="why-item r"><span class="n">04</span><div><h3>Start small, scale freely</h3><p>Begin with a single module and add more as the business grows — without migrating to a new system.</p></div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M6 16v-3M10 16V9M14 16v-5M18 16V5"/></svg></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PROCESS (white) ================= -->
-<section class="sec process" id="process">
-  <div class="wrap">
-    <span class="eyebrow-s r">How we do it</span>
-    <h2 class="h2 r">From first conversation to go-live — and beyond.</h2>
-    <div class="steps">
-      <div class="step r"><span class="n">01</span><h3>Scope</h3><p>We agree the scope in writing before work begins, so there are no surprises later.</p></div>
-      <div class="step r"><span class="n">02</span><h3>Customise</h3><p>Modules are shaped around your processes, documents and approval flows.</p></div>
-      <div class="step r"><span class="n">03</span><h3>Implement</h3><p>Data migration, hands-on training and a carefully planned go-live for every team.</p></div>
-      <div class="step r"><span class="n">04</span><h3>Support &amp; improve</h3><p>We stay close after go-live and refine the system with you, cycle after cycle.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= INDUSTRIES (light) ================= -->
-<section class="sec" id="industries">
-  <div class="wrap">
-    <div class="prod-head">
-      <div><span class="eyebrow-s r">Who we serve</span><h2 class="h2 r">Configured for the way your industry runs.</h2></div>
-      <p class="lead r">Every implementation starts from your workflows, not a template.</p>
-    </div>
-    <div class="ind-grid r">
-      <a href="#contact" class="ind"><span class="ar">↗</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20h20M4 20V10l5 3V10l5 3V6l6 4v10"/></svg></span><h3>Manufacturing</h3><p>Production planning, BOMs, quality and plant-wise costing.</p></a>
-      <a href="#contact" class="ind"><span class="ar">↗</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h18l-2 11H5zM8 9V6a4 4 0 0 1 8 0v3"/></svg></span><h3>Trading &amp; Distribution</h3><p>Multi-warehouse stock, orders, dispatch and collections.</p></a>
-      <a href="#contact" class="ind"><span class="ar">↗</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg></span><h3>Construction &amp; Projects</h3><p>Site-wise job costing, material tracking and contractor billing.</p></a>
-      <a href="#contact" class="ind"><span class="ar">↗</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><h3>Professional Services</h3><p>Projects, timesheets, billing and people in one place.</p></a>
-      <a href="#contact" class="ind"><span class="ar">↗</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Multi-branch Retail</h3><p>Branch stock, transfers and asset registers across locations.</p></a>
-      <a href="#contact" class="ind"><span class="ar">↗</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5l8 4 8-4v14l-8 4z"/></svg></span><h3>Education &amp; Institutions</h3><p>Staff records, payroll and campus asset management.</p></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ABOUT (dark) ================= -->
-<section class="about dark" id="about">
-  <div class="wrap">
-    <span class="eyebrow-s r">About FlexiNex</span>
-    <q class="r" style="margin-top:1.6rem">We build connected software that <em>fits</em> how growing businesses actually work — and we stay with you long after go-live.</q>
-    <div class="vmv">
-      <div class="r"><small>Vision</small><p>Connected software that fits how growing businesses work.</p></div>
-      <div class="r"><small>Mission</small><p>To customise, implement and support ERP, HRMS, CRM and asset systems that help teams run better every day.</p></div>
-      <div class="r"><small>Values</small><p>Clarity, focus and flexibility — and a commitment to improving alongside our clients, cycle after cycle.</p></div>
-    </div>
-    <div class="principles r"><span>Flexibility</span><span>Customer focus</span><span>Clarity</span><span>Continuous improvement</span></div>
-  </div>
-</section>
-
-<!-- ================= CTA / CONTACT ================= -->
-<section class="cta-sec" id="contact" style="padding-top:120px">
-  <div class="cta-card r">
-    <canvas id="silk2"></canvas>
-    <div>
-      <span class="eyebrow-s" style="color:#c9bdff">Book a demo</span>
-      <h2>See FlexiNex running on your processes.</h2>
-      <p class="lead">A 30-minute walkthrough with the team that builds it. We'll map your workflow and show you exactly how it fits.</p>
-      <div class="cinfo">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Plot No. 1051, I Block, 35th Street, Anna Nagar 18th Main Road, Chennai – 600040</div>
-        <a href="mailto:sales@flexinextechnologies.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>sales@flexinextechnologies.com</a>
-        <a href="tel:+917092203304"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>70922 03304 &nbsp;·&nbsp; 98403 36165</a>
-      </div>
-    </div>
-    <form id="form" novalidate>
-      <h4>Request your demo</h4>
-      <div class="fld"><input id="f1" placeholder=" " required><label for="f1">Full name</label></div>
-      <div class="fld"><input id="f2" placeholder=" "><label for="f2">Company</label></div>
-      <div class="fld"><input id="f3" type="email" placeholder=" " required><label for="f3">Work email</label></div>
-      <div class="fld"><input id="f4" type="tel" placeholder=" "><label for="f4">Phone</label></div>
-      <div class="full"><div class="chips-title">I'm interested in</div>
-        <div class="chips">
-          <input type="checkbox" id="c1" checked><label for="c1">ERP</label>
-          <input type="checkbox" id="c2"><label for="c2">HRMS</label>
-          <input type="checkbox" id="c3"><label for="c3">CRM</label>
-          <input type="checkbox" id="c4"><label for="c4">Asset Management</label>
-          <input type="checkbox" id="c5"><label for="c5">Enterprise Extensions</label>
-        </div></div>
-      <div class="fld full"><textarea id="f5" placeholder=" "></textarea><label for="f5">Tell us about your business (optional)</label></div>
-      <div class="full"><button class="submit" type="submit">Request a demo</button></div>
-      <div class="ok" id="ok">Thank you — the FlexiNex team will be in touch shortly.</div>
-    </form>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
 <footer>
   <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <a href="#top" class="brand"><svg viewBox="0 0 52 40" fill="none" style="height:34px"><rect x="0" y="22" width="16" height="16" rx="8" fill="#0b0b12"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="#0b0b12"/><path d="M30 20h14l-4 8H26z" fill="#4f1df0"/></svg><span class="wm"><b style="font-size:1.35rem">FLEXINEX</b><small>TECHNOLOGIES</small></span></a>
-        <p>Flexible Solutions. Smarter Technology. Connected ERP, HRMS, CRM and asset software for growing businesses.</p>
-      </div>
-      <div><h6>Products</h6><ul><li><a href="#products">ERP</a></li><li><a href="#products">HRMS</a></li><li><a href="#products">CRM</a></li><li><a href="#products">Asset Management</a></li><li><a href="#products">Enterprise Extensions</a></li></ul></div>
-      <div><h6>Company</h6><ul><li><a href="#about">About us</a></li><li><a href="#projects">Projects</a></li><li><a href="#industries">Who we serve</a></li><li><a href="#process">How we do it</a></li></ul></div>
-      <div><h6>Contact</h6><ul><li><a href="mailto:sales@flexinextechnologies.com">sales@flexinextechnologies.com</a></li><li><a href="tel:+917092203304">70922 03304</a></li><li><a href="tel:+919840336165">98403 36165</a></li><li><a href="#contact">Anna Nagar, Chennai</a></li></ul></div>
+    <div class="foot-cta r">
+      <h3>Ready to see FlexiNex running on your processes?</h3>
+      <div class="btns"><a href="contact.html" class="btn "><span class="l">Book a demo</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a href="products.html" class="btn-o">Explore products</a></div>
     </div>
-    <div class="fbot"><span>© 2026 FlexiNex Technologies. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+    <div class="fgrid">
+      <div><a href="index.html" class="brand"><svg viewBox="0 0 52 40" fill="none" aria-hidden="true"><rect x="0" y="22" width="16" height="16" rx="8" fill="#0b0b12"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="#0b0b12"/><path d="M30 20h14l-4 8H26z" fill="#4f1df0"/></svg><span><b>FLEXINEX</b><small>TECHNOLOGIES</small></span></a>
+        <p>Flexible Solutions. Smarter Technology. Connected ERP, HRMS, CRM and asset software for growing businesses.</p></div>
+      <div><h6>Products</h6><ul><li><a href="products/erp.html">ERP</a></li><li><a href="products/hrms.html">Human Resource Management</a></li><li><a href="products/crm.html">Customer Relationship Management</a></li><li><a href="products/asset-management.html">Asset Management</a></li><li><a href="products/enterprise-extensions.html">Enterprise Extensions</a></li></ul></div>
+      <div><h6>Industries</h6><ul><li><a href="industries.html#manufacturing">Manufacturing</a></li><li><a href="industries.html#distribution">Trading & Distribution</a></li><li><a href="industries.html#construction">Construction & Projects</a></li><li><a href="industries.html#services">Professional Services</a></li><li><a href="industries.html#retail">Multi-branch Retail</a></li></ul></div>
+      <div><h6>Company</h6><ul><li><a href="about.html">About us</a></li><li><a href="projects.html">Projects</a></li><li><a href="about.html#process">How we work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h6>Contact</h6><ul><li><a href="mailto:sales@flexinextechnologies.com">sales@flexinextechnologies.com</a></li><li><a href="tel:+917092203304">70922 03304</a></li><li><a href="tel:+919840336165">98403 36165</a></li><li><a href="contact.html#visit">Anna Nagar, Chennai</a></li></ul></div>
+    </div>
+    <div class="wordmark" aria-hidden="true">FLEXINEX</div>
+    <div class="fbot"><span>© <span data-year>2026</span> FlexiNex Technologies. All rights reserved.</span><a href="#main" class="to-top">Back to top ↑</a></div>
   </div>
 </footer>
 
-<script>
-/* =========================================================
-   CONTENT — edit here
-   ========================================================= */
-// Project photos are free Unsplash images used as placeholders.
-// Replace img/title/desc with real FlexiNex case studies and photos.
-const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=75`;
-const PROJECTS = [
-  {tag:"Manufacturing", title:"Multi-plant ERP rollout", desc:"Production, inventory and accounts unified across plants with live stock visibility.", mods:["ERP","Inventory","Production"], img:U("photo-1565793298595-6a879b1d9492"), c:"#2a2550"},
-  {tag:"Distribution", title:"Order-to-cash, end to end", desc:"Quotes, orders, dispatch and invoicing connected for a regional distribution network.", mods:["ERP","CRM"], img:U("photo-1586528116311-ad8dd3c8310d"), c:"#1f3a3a"},
-  {tag:"Construction", title:"Site-wise job costing", desc:"Material, labour and expenses tracked per site, with live cost against budget.", mods:["ERP","Assets"], img:U("photo-1541888946425-d81bb19240f5"), c:"#4a2a1c"},
-  {tag:"Services", title:"HRMS & payroll transformation", desc:"Attendance, leave and payroll moved off spreadsheets and posted straight to the ledger.", mods:["HRMS","Payroll"], img:U("photo-1522071820081-009f0129c71c"), c:"#2b2b3a"},
-  {tag:"Warehousing", title:"Multi-warehouse inventory", desc:"Batch tracking, transfers and reorder levels across four warehouses.", mods:["ERP","Inventory"], img:U("photo-1553413077-190dd305871c"), c:"#1c2a40"},
-  {tag:"Sales teams", title:"CRM for field sales", desc:"Leads, visit reports and follow-ups in one view, with the full funnel for managers.", mods:["CRM","Mobile"], img:U("photo-1556761175-5973dc0f32e7"), c:"#3a2440"},
-  {tag:"Enterprise", title:"Custom approvals & integrations", desc:"Tailored approval chains and integrations, built as extensions on the core platform.", mods:["Extensions","API"], img:U("photo-1497366216548-37526070297c"), c:"#202530"},
-  {tag:"Institutions", title:"Connected HR & asset suite", desc:"Staff records and campus asset registers on a single shared database.", mods:["HRMS","Assets"], img:U("photo-1600880292203-757bb62b4baf"), c:"#2a2030"}
-];
-
-const PRODUCTS = [
-  {name:"ERP", title:"Enterprise Resource Planning", desc:"Run finance, inventory, purchase, sales and production from one connected system.",
-   feats:["Finance & accounts, GST-ready","Multi-location inventory","Purchase, indents & GRN","Quotes, orders & invoicing","Production & BOM costing","Role-based dashboards"],
-   mini:{t:"Sales Orders",s:"This week",k:[["Orders","148"],["Value","₹62.4 L"],["Dispatched","91%"]],rows:[["SO-2481 · Kumar Traders","Dispatched","g"],["SO-2480 · Apex Industries","Packing","v"],["SO-2479 · Sri Balaji Agencies","Invoice due","o"],["SO-2478 · Nova Retail","Dispatched","g"]]}},
-  {name:"HRMS", title:"Human Resource Management", desc:"Hire-to-retire people management with attendance, leave and payroll built in.",
-   feats:["Employee master & documents","Biometric attendance","Leave policies & approvals","Statutory-ready payroll","Onboarding checklists","Employee self-service"],
-   mini:{t:"Attendance",s:"Today",k:[["Present","452"],["On leave","18"],["Late","9"]],rows:[["Production — Shift A","98%","g"],["Stores & Logistics","94%","g"],["Sales — Field","Pending sync","v"],["Admin & Accounts","100%","g"]]}},
-  {name:"CRM", title:"Customer Relationship Management", desc:"Capture every lead, schedule every follow-up and turn quotations into orders faster.",
-   feats:["Lead capture from all channels","Automatic follow-up reminders","Quotation → sales order","Stage-wise pipeline","Customer 360° history","Targets & activity reports"],
-   mini:{t:"Pipeline",s:"This quarter",k:[["Leads","920"],["Qualified","341"],["Won","64"]],rows:[["Website enquiry · Machinery","New","v"],["Follow-up · Textiles client","Today","o"],["Quotation sent · Pharma","Negotiation","v"],["Order won · Auto components","Won","g"]]}},
-  {name:"Asset Management", title:"Asset Management", desc:"Know where every asset is, who has it, and when it needs service.",
-   feats:["Tagged asset register","Issue & return tracking","AMC & service schedules","Automatic depreciation","Physical verification","Warranty & renewal alerts"],
-   mini:{t:"Asset Register",s:"All locations",k:[["Assets","3,180"],["Assigned","2,904"],["AMC due","17"]],rows:[["CNC Machine · Plant 2","In service","v"],["Laptop · Accounts team","Assigned","g"],["Forklift · Warehouse 1","AMC due","o"],["Generator · HQ","Active","g"]]}},
-  {name:"Enterprise Extensions", title:"Enterprise Extensions", desc:"Custom modules, integrations and workflows tailored to your trade.",
-   feats:["Custom modules for your trade","Bank & portal integrations","Multi-level approval workflows","Custom report formats","Role-based access control","Scales as you grow"],
-   mini:{t:"Workflows",s:"Configured",k:[["Workflows","24"],["Integrations","6"],["Reports","58"]],rows:[["PO above ₹5L → MD approval","Active","g"],["E-invoice portal sync","Active","g"],["Custom dispatch report","Draft","v"],["Bank reconciliation feed","Scheduled","o"]]}}
-];
-
-/* =========================================================
-   NAV
-   ========================================================= */
-const nav=document.getElementById('nav');
-const onNav=()=>nav.classList.toggle('scrolled',scrollY>20);
-addEventListener('scroll',onNav,{passive:true});onNav();
-const mob=document.getElementById('mobile');
-document.getElementById('burger').onclick=()=>mob.classList.toggle('open');
-mob.querySelectorAll('a').forEach(a=>a.onclick=()=>mob.classList.remove('open'));
-
-/* =========================================================
-   SILK — flowing ribbon lines on canvas
-   ========================================================= */
-function Silk(canvas, cfg){
-  const ctx=canvas.getContext('2d');let W,H,dpr,run=true,t0=performance.now();
-  function size(){dpr=Math.min(devicePixelRatio||1,1.6);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-  size();addEventListener('resize',size);
-  const ribbons=cfg.ribbons;
-  function frame(now){
-    if(!run){requestAnimationFrame(frame);return}
-    const t=(now-t0)/1000*cfg.speed;
-    ctx.clearRect(0,0,W,H);
-    ctx.globalCompositeOperation='lighter';
-    for(const r of ribbons){
-      const g=ctx.createLinearGradient(0,0,W,0);
-      r.colors.forEach((c,i)=>g.addColorStop(i/(r.colors.length-1),c));
-      const Y=(x,k)=>{const u=x/W;return (r.y0 + r.slope*u + Math.pow(u,2)*r.curve)*H
-            + Math.sin(u*r.f1*6.28 + t*r.s1 + k*r.tw)*r.a1*H*(0.6+k*.6)
-            + Math.sin(u*r.f2*6.28 - t*r.s2 + k*2.2)*r.a2*H
-            + (k-.5)*r.spread*H*(0.4+u*.9)};
-      // soft fabric body
-      ctx.globalAlpha=r.body||.16;ctx.fillStyle=g;ctx.beginPath();
-      for(let x=-40;x<=W+40;x+=24){x<0?ctx.moveTo(x,Y(x,0)):ctx.lineTo(x,Y(x,0))}
-      for(let x=W+40;x>=-40;x-=24){ctx.lineTo(x,Y(x,1))}
-      ctx.closePath();ctx.fill();
-      ctx.strokeStyle=g;ctx.lineWidth=r.lw||1;
-      for(let i=0;i<r.n;i++){
-        const k=i/(r.n-1), bell=Math.exp(-Math.pow((k-.55)/.28,2));
-        ctx.globalAlpha=(r.alpha||.22)*(.25+bell);
-        ctx.beginPath();
-        for(let x=-40;x<=W+40;x+=16){
-          const u=x/W;
-          const y=(r.y0 + r.slope*u + Math.pow(u,2)*r.curve)*H
-            + Math.sin(u*r.f1*6.28 + t*r.s1 + k*r.tw)*r.a1*H*(0.6+k*.6)
-            + Math.sin(u*r.f2*6.28 - t*r.s2 + k*2.2)*r.a2*H
-            + (k-.5)*r.spread*H*(0.4+u*.9);
-          x<0?ctx.moveTo(x,y):ctx.lineTo(x,y);
-        }
-        ctx.stroke();
-      }
-    }
-    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-    requestAnimationFrame(frame);
-  }
-  new IntersectionObserver(([e])=>run=e.isIntersecting).observe(canvas);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){cfg.speed=0}
-  requestAnimationFrame(frame);
-}
-const silkColors=['rgba(70,40,255,0)','#5b3cff','#9d8bff','#f2b69a','#c9a0ff','#5b3cff'];
-Silk(document.getElementById('silk'),{speed:.32,ribbons:[
-  {n:110,y0:1.02,slope:-.7,curve:.12,f1:.75,f2:1.5,a1:.1,a2:.035,s1:.9,s2:.6,tw:3.4,spread:.4,colors:silkColors,alpha:.42,body:.18,lw:1.1},
-  {n:80,y0:.74,slope:.3,curve:.1,f1:1.05,f2:2.1,a1:.07,a2:.03,s1:.7,s2:.9,tw:2.6,spread:.24,colors:['rgba(70,40,255,0)','#6a4bff','#f0b69c','#8a74ff','rgba(70,40,255,0)'],alpha:.34,body:.12}
-]});
-Silk(document.getElementById('silk2'),{speed:.25,ribbons:[
-  {n:90,y0:1,slope:-.55,curve:.06,f1:.9,f2:1.8,a1:.09,a2:.03,s1:.8,s2:.5,tw:3,spread:.34,colors:silkColors,alpha:.3,body:.14}
-]});
-
-/* =========================================================
-   HERO — word reveal, laptop scaling, scroll choreography
-   ========================================================= */
-const title=document.getElementById('heroTitle');
-title.innerHTML=title.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${.3+i*.09}s">${w}</span>`).join(' ');
-
-const screenEl=document.getElementById('screen'),inner=document.getElementById('screenInner');
-function fitScreen(){const s=screenEl.clientWidth/1440;inner.style.transform=`scale(${s})`;screenEl.style.height=(880*s)+'px'}
-addEventListener('resize',fitScreen);fitScreen();
-
-const d=new Date();document.getElementById('macDate').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-document.getElementById('macTime').textContent=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-
-const heroWrap=document.querySelector('.hero-wrap'),heroCopy=document.getElementById('heroCopy'),laptop=document.getElementById('laptop');
-let dashPlayed=false;
-function heroScroll(){
-  if(innerWidth<=860){return}
-  const max=heroWrap.offsetHeight-innerHeight;
-  const p=Math.min(1,Math.max(0,scrollY/max));
-  const e=1-Math.pow(1-p,3);
-  heroCopy.style.transform=`translateY(${-e*120}px)`;
-  heroCopy.style.opacity=1-Math.min(1,p*1.8);
-  const ty=70-e*72, sc=.92+e*.1;
-  laptop.style.transform=`translate(-50%,${ty}%) scale(${sc})`;
-  if(p>.25&&!dashPlayed){dashPlayed=true;playDash()}
-}
-addEventListener('scroll',heroScroll,{passive:true});heroScroll();
-
-function countUp(el){const to=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'',dec=(el.dataset.count.split('.')[1]||'').length;const st=performance.now();
-  (function f(n){const k=Math.min(1,(n-st)/1400),v=to*(1-Math.pow(1-k,3));el.textContent=pre+v.toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)})(st)}
-function playDash(){
-  document.querySelectorAll('.k .v[data-count]').forEach(countUp);
-  document.querySelectorAll('.hb i').forEach(i=>i.style.width=i.dataset.w);
-  document.querySelectorAll('.draw.line').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 2s cubic-bezier(.22,.8,.24,1)';p.style.strokeDashoffset=0});
-}
-// play early on load too (so it's alive in the first view)
-setTimeout(()=>{if(!dashPlayed){dashPlayed=true;playDash()}},1700);
-
-/* =========================================================
-   STATEMENT — word-by-word light-up on scroll
-   ========================================================= */
-const st=document.getElementById('statement');
-st.innerHTML=st.textContent.split(' ').map(w=>`<span class="word">${w}</span>`).join(' ');
-const words=[...st.querySelectorAll('.word')];
-function lightWords(){const r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));
-  const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n))}
-addEventListener('scroll',lightWords,{passive:true});lightWords();
-
-/* =========================================================
-   PRODUCTS — tabs
-   ========================================================= */
-const ptabs=document.getElementById('ptabs'),pcopy=document.getElementById('pcopy'),mini=document.getElementById('mini');
-const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>';
-PRODUCTS.forEach((p,i)=>{const b=document.createElement('button');b.className='ptab';b.textContent=p.name;b.onclick=()=>setProduct(i);ptabs.appendChild(b)});
-function setProduct(i){
-  const p=PRODUCTS[i];
-  [...ptabs.children].forEach((b,j)=>b.classList.toggle('on',i===j));
-  pcopy.innerHTML=`<span class="eyebrow-s">${String(i+1).padStart(2,'0')} — ${p.name}</span><h3 style="margin-top:1rem">${p.title}</h3><p>${p.desc}</p>
-    <ul class="flist">${p.feats.map(f=>`<li>${check}${f}</li>`).join('')}</ul>
-    <a href="#contact" class="cta-pill sm"><span class="label">See ${p.name} in action</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>`;
-  mini.classList.add('swap');
-  setTimeout(()=>{const m=p.mini;
-    mini.innerHTML=`<header><b>${m.t}</b><span>${m.s}</span></header>
-      <div class="mk">${m.k.map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div>
-      <table>${m.rows.map(r=>`<tr><td>${r[0]}</td><td><span class="st ${r[2]}">${r[1]}</span></td></tr>`).join('')}</table>`;
-    mini.classList.remove('swap')},220);
-}
-setProduct(0);
-document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>setProduct(+a.dataset.tab)));
-
-/* =========================================================
-   PROJECTS — horizontal scroll driven by vertical scroll
-   ========================================================= */
-const track=document.getElementById('hTrack'),projSec=document.getElementById('projects');
-const arrowSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-track.innerHTML=`<article class="pc intro"><h3>Every implementation is a custom fit.</h3><p style="color:rgba(255,255,255,.8);margin-top:.8rem">Scroll to see how FlexiNex connects ERP, HRMS, CRM and assets for different businesses.</p></article>`+
-  PROJECTS.map((p,i)=>`<article class="pc" style="background-color:${p.c}">
-    <div class="img" style="background-image:url('${p.img}')"></div>
-    <div class="top"><span class="tag">${p.tag}</span><span class="no">${String(i+1).padStart(2,'0')}</span></div>
-    <div><h3>${p.title}</h3><p>${p.desc}</p><div class="mods">${p.mods.map(m=>`<span>${m}</span>`).join('')}</div><div class="note">Sample — replace with case study</div></div>
-    <span class="go">${arrowSvg}</span></article>`).join('')+
-  `<article class="pc end"><h3>Your project could be next.</h3><p>Tell us how your business runs — we'll show you how FlexiNex fits.</p><a href="#contact" class="cta-pill sm"><span class="label">Start a conversation</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></article>`;
-document.getElementById('hAll').textContent=String(PROJECTS.length).padStart(2,'0');
-const hBar=document.getElementById('hBar'),hNow=document.getElementById('hNow');
-let maxX=0;
-function sizeH(){if(innerWidth<=860){projSec.style.height='';return}
-  maxX=track.scrollWidth-innerWidth+innerWidth*.05;projSec.style.height=(maxX+innerHeight)+'px';onH()}
-function setMeta(p){hBar.style.width=(p*100)+'%';hNow.textContent=String(Math.min(PROJECTS.length,Math.max(1,Math.round(p*(PROJECTS.length-1))+1))).padStart(2,'0')}
-function onH(){if(innerWidth<=860)return;const r=projSec.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(projSec.offsetHeight-innerHeight)));
-  track.style.transform=`translate3d(${-p*maxX}px,0,0)`;setMeta(p)}
-function stepH(dir){const span=projSec.offsetHeight-innerHeight;const cardW=track.children[1].offsetWidth+24;const delta=dir*cardW/maxX*span;
-  scrollTo({top:scrollY+delta,behavior:'smooth'})}
-document.getElementById('hPrev').onclick=()=>stepH(-1);document.getElementById('hNext').onclick=()=>stepH(1);
-track.addEventListener('scroll',()=>{if(innerWidth>860)return;setMeta(track.scrollLeft/((track.scrollWidth-track.clientWidth)||1))},{passive:true});
-addEventListener('scroll',onH,{passive:true});addEventListener('resize',sizeH);addEventListener('load',sizeH);sizeH();
-
-/* =========================================================
-   REVEALS + FORM
-   ========================================================= */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.r').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('r'));el.style.transitionDelay=(sib.indexOf(el)%4)*90+'ms';io.observe(el)});
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
-  if(!f.f1.value.trim()||!/\S+@\S+\.\S+/.test(f.f3.value)){(!f.f1.value.trim()?f.f1:f.f3).focus();return}
-  document.getElementById('ok').style.display='block';f.reset()});
-</script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script type="module" src="assets/js/scenes.js"></script>
 </body>
 </html>
