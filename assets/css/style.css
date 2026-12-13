@@ -718,3 +718,18 @@ a.scard:hover{transform:translateX(4px)}
   .r,.lift,.split .w{opacity:1!important;transform:none!important;filter:none!important}
   .r-clip{clip-path:none}
 }
+
+/* ---------- three.js motion layers ---------- */
+.glass-hero{position:relative;height:clamp(260px,30vw,360px);margin:-30px 0 -70px;z-index:1;pointer-events:none}
+.glass-hero canvas,.ph-art canvas,.pt-gl canvas,.wave-gl canvas{display:block;width:100%!important;height:100%!important}
+.ph-side .mini{position:relative;z-index:2}
+.ph-art{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(440px,38%);aspect-ratio:1/1;pointer-events:none;z-index:0}
+.ph .inner{position:relative;z-index:1}
+.pt-host{position:relative;overflow:hidden;isolation:isolate}
+.pt-gl{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.9}
+.hs-pin{isolation:isolate}
+.hs-pin .pt-gl{z-index:-1}
+.foot-wave{position:relative;height:clamp(180px,22vw,300px);margin-top:10px;overflow:hidden}
+.wave-gl{position:absolute;inset:0}
+.foot-wave .wordmark{position:absolute;left:0;right:0;bottom:-.06em;text-align:center;pointer-events:none;-webkit-text-stroke:1px rgba(79,29,240,.25)}
+@media (max-width:860px){.ph-art{display:none}.glass-hero{height:240px;margin:-10px 0 -50px}}

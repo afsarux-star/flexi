@@ -320,7 +320,7 @@ def page(path, title, desc, body, current='', extra_head=''):
       <div><h6>Company</h6><ul><li><a href="~/about.html">About us</a></li><li><a href="~/projects.html">Projects</a></li><li><a href="~/about.html#process">How we work</a></li><li><a href="~/contact.html">Contact</a></li></ul></div>
       <div><h6>Contact</h6><ul><li><a href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a></li><li><a href="tel:{CONTACT["tel1"]}">{CONTACT["phone1"]}</a></li><li><a href="tel:{CONTACT["tel2"]}">{CONTACT["phone2"]}</a></li><li><a href="~/contact.html#visit">Anna Nagar, Chennai</a></li></ul></div>
     </div>
-    <div class="wordmark" aria-hidden="true">FLEXINEX</div>
+    <div class="foot-wave" aria-hidden="true"><div class="wave-gl" data-wave></div><div class="wordmark">FLEXINEX</div></div>
     <div class="fbot"><span>© <span data-year>2026</span> FlexiNex Technologies. All rights reserved.</span><a href="#main" class="to-top">Back to top ↑</a></div>
   </div>
 </footer>
@@ -339,10 +339,11 @@ def page(path, title, desc, body, current='', extra_head=''):
         f.write(fix(doc))
 
 # ------------------------------------------------------------------ shared blocks
-def page_hero(crumbs, eyebrow, title, lead, ctas, side='', silk='violet', shift='0', short=False):
+def page_hero(crumbs, eyebrow, title, lead, ctas, side='', silk='violet', shift='0', short=False, art=''):
     cr = ' <span>/</span> '.join([f'<a href="{h}">{l}</a>' for l, h in crumbs[:-1]] + [f'<span aria-current="page">{crumbs[-1][0]}</span>'])
     return f'''<div class="ph-wrap"><section class="ph{' short' if short else ''} on-dark" data-enter>
   <canvas class="gl" data-silk="{silk}" data-shift="{shift}"></canvas>
+  {f'<div class="ph-art" data-glass="{art}" aria-hidden="true"></div>' if art else ''}
   <div class="inner">
     <div>
       <nav class="crumbs lift" aria-label="Breadcrumb">{cr}</nav>
@@ -453,7 +454,7 @@ def home():
 </div></section>'''
 
     cards = ''.join(proj_card(i,p) for i,p in enumerate(PROJECTS))
-    hs = f'''<section class="hs dark" id="hs"><div class="hs-pin">
+    hs = f'''<section class="hs dark" id="hs"><div class="hs-pin"><div class="pt-gl" data-particles data-size="3.2" aria-hidden="true"></div>
   <div class="wrap hs-head"><div><span class="eyebrow">Selected projects</span><h2 class="h2">Implementations across industries.</h2></div>
     <div class="hs-meta"><div class="hs-count"><b id="hsNow">01</b> / <span id="hsAll">{len(PROJECTS):02d}</span></div><div class="hs-bar" id="hsBar"><i></i></div>
     <div class="hs-nav"><button class="circ" id="hsPrev" aria-label="Previous project">{ic("left", sw="2")}</button><button class="circ" id="hsNext" aria-label="Next project">{ic("right", sw="2")}</button></div></div></div>
@@ -495,7 +496,7 @@ def products_page():
     head = ''.join(f'<th>{p["short"]}</th>' for p in PRODUCTS)
     trs = ''.join(f'<tr><td>{c}</td>' + ''.join(f'<td>{"<span class=yes>"+ic("check", sw="3")+"</span>" if m==p["slug"] else "<span class=no-dot></span>"}</td>' for p in PRODUCTS) + '</tr>' for c,m in caps)
     body = page_hero([('Home','~/index.html'),('Products','')],'Products','One platform. Five connected modules.','Each module works on its own — and every module shares the same data. Start with what you need and switch on the rest when you are ready.',
-        btn('Book a demo','~/contact.html','light') + '<a href="#compare" class="btn-o">Compare modules</a>', side='<div class="mini" data-mini="erp"></div>') + f'''
+        btn('Book a demo','~/contact.html','light') + '<a href="#compare" class="btn-o">Compare modules</a>', side='<div class="glass-hero" data-glass="platform" aria-hidden="true"></div><div class="mini" data-mini="erp"></div>') + f'''
 <section class="sec"><div class="wrap">{rows}</div></section>
 <section class="sec paper" id="compare"><div class="wrap">
   <div class="head-row"><div><span class="eyebrow r">Compare</span><h2 class="h2 r">Which module handles what.</h2></div><p class="lead r">Every capability below lives on the same shared database, so data entered once is available everywhere.</p></div>
@@ -516,14 +517,14 @@ def product_page(p):
     body = page_hero([('Home','~/index.html'),('Products','~/products.html'),(p['label'],'')],
         f'{i+1:02d} — {p["label"]}', p['tag'], p['intro'],
         btn(f'Book {"a" if p["short"]=="CRM" else "an"} {p["label"]} demo', f'~/contact.html?modules={p["slug"]}', 'light') + '<a href="#features" class="btn-o">See features</a>',
-        side=f'<div class="mini" data-mini="{p["slug"]}"></div>', silk=p['silk'], shift=p.get('shift','0')) + f'''
+        side=f'<div class="glass-hero" data-glass="{p["slug"]}" aria-hidden="true"></div><div class="mini" data-mini="{p["slug"]}"></div>', silk=p['silk'], shift=p.get('shift','0')) + f'''
 <section class="sec"><div class="wrap">
   <div class="head-row"><div><span class="eyebrow r">Why {p["short"]}</span><h2 class="h2 r">{p["name"]}, connected to everything else.</h2></div></div>
   <div class="grid g3">{bens}</div></div></section>
 <section class="sec paper" id="features"><div class="wrap">
   <div class="head-row"><div><span class="eyebrow r">Features</span><h2 class="h2 r">Everything your team needs, in one module.</h2></div><p class="lead r">Configured during implementation to match your documents, approvals and reports.</p></div>
   <div class="grid g4">{feats}</div></div></section>
-<section class="sec dark"><div class="wrap">
+<section class="sec dark pt-host"><div class="pt-gl" data-particles data-size="2" aria-hidden="true"></div><div class="wrap">
   <div class="head-row"><div><span class="eyebrow r">How it flows</span><h2 class="h2 r">One process, start to finish.</h2></div><p class="lead r">Each step updates the next automatically — no re-typing between departments.</p></div>
   <div class="flow" style="--n:{len(p["flow"])}"><div class="fl-line"><i></i></div>{flow}</div></div></section>
 {faq_block(p["faqs"], title=f'{p["label"]} questions.')}
@@ -546,7 +547,7 @@ def industries_page():
   {btn("Discuss your " + i["name"].split(" ")[0].lower() + " setup", "~/contact.html?industry=" + i["id"] + "&modules=" + ",".join(i["mods"]), "sm")}</div>
 </article>''' for i in INDUSTRIES)
     body = page_hero([('Home','~/index.html'),('Industries','')],'Industries','Configured for the way your trade works.','Every implementation starts from your workflows, not a template. Here is how FlexiNex fits the industries we serve.',
-        btn('Book a demo','~/contact.html','light') + '<a href="#manufacturing" class="btn-o">Browse industries</a>', silk='indigo', short=True) + f'''
+        btn('Book a demo','~/contact.html','light') + '<a href="#manufacturing" class="btn-o">Browse industries</a>', silk='indigo', short=True, art='asset-management') + f'''
 <section class="sec"><div class="wrap ind-detail"><nav class="ind-nav" aria-label="Industries">{nav}</nav><div>{blocks}
 <p class="sample">Industry list and examples to be confirmed by FlexiNex.</p></div></div></section>
 {cta_band(title="Don't see your industry?", lead='FlexiNex is configured per trade. Tell us how your business runs and we will show you how it fits.')}'''
@@ -560,7 +561,7 @@ def projects_page():
     fm = ''.join(f'<button class="fchip" data-g="mod" data-v="{v}" aria-pressed="{"true" if v=="all" else "false"}">{l}</button>' for v,l in mods)
     cards = ''.join(proj_card(i,p,True) for i,p in enumerate(PROJECTS))
     body = page_hero([('Home','~/index.html'),('Projects','')],'Projects','Implementations across industries.','A selection of the ways FlexiNex connects ERP, HRMS, CRM and assets for growing businesses. Filter by industry or module, and open any project for details.',
-        btn('Discuss your project','~/contact.html','light'), silk='plum', shift='.3', short=True) + f'''
+        btn('Discuss your project','~/contact.html','light'), silk='plum', shift='.3', short=True, art='crm') + f'''
 <section class="sec"><div class="wrap">
   <div id="filters" class="r"><div class="filters" role="group" aria-label="Filter by industry">{fb}</div>
   <div class="filters" role="group" aria-label="Filter by module" style="margin-top:-20px">{fm}<span class="fcount" id="fcount" aria-live="polite"></span></div></div>
@@ -574,10 +575,10 @@ def projects_page():
 def about_page():
     pr = ''.join(f'<div class="card spot r"><span class="ic">{ic(k)}</span><h3>{t}</h3><p>{d}</p></div>' for t,d,k in PRINCIPLES)
     body = page_hero([('Home','~/index.html'),('About us','')],'About FlexiNex','Flexible solutions. Smarter technology.','We are a Chennai team building connected ERP, HRMS, CRM and asset management software for growing businesses — and staying with our clients long after go-live.',
-        btn('Work with us','~/contact.html','light') + '<a href="#principles" class="btn-o">Our principles</a>', silk='aurora', shift='.6', short=True) + f'''
+        btn('Work with us','~/contact.html','light') + '<a href="#principles" class="btn-o">Our principles</a>', silk='aurora', shift='.6', short=True, art='platform') + f'''
 <section class="sec"><div class="wrap"><span class="eyebrow r">Our story</span>
   <p class="statement" data-words style="margin-top:1.6rem">Growing businesses outgrow spreadsheets long before they can afford rigid, one-size-fits-all software. We build connected systems that fit how each team actually works — and grow with it.</p></div></section>
-<section class="sec dark"><div class="wrap">
+<section class="sec dark pt-host"><div class="pt-gl" data-particles data-size="2" aria-hidden="true"></div><div class="wrap">
   <span class="eyebrow r">What drives us</span>
   <p class="quote r" style="margin-top:1.4rem">Software should <em>fit</em> the business — not force the business to fit the software.</p>
   <div class="vmv">
@@ -605,7 +606,7 @@ def contact_page():
     mods = ''.join(f'<input type="checkbox" name="modules" id="m-{p["slug"]}" value="{p["slug"]}"><label for="m-{p["slug"]}">{p["name"] if p["slug"]!="erp" else "ERP"}</label>' for p in PRODUCTS)
     inds = ''.join(f'<option value="{i["id"]}">{i["name"]}</option>' for i in INDUSTRIES)
     body = page_hero([('Home','~/index.html'),('Contact','')],'Book a demo','Let’s see how FlexiNex fits your business.','Tell us a little about your team. We’ll get back to you shortly to schedule a walkthrough with the people who build the system.',
-        f'<a href="#form" class="btn-o">Fill the form</a><a href="tel:{CONTACT["tel1"]}" class="btn-o">{ic("phone")} {CONTACT["phone1"]}</a>', silk='violet', shift='.2', short=True) + f'''
+        f'<a href="#form" class="btn-o">Fill the form</a><a href="tel:{CONTACT["tel1"]}" class="btn-o">{ic("phone")} {CONTACT["phone1"]}</a>', silk='violet', shift='.2', short=True, art='hrms') + f'''
 <section class="sec" id="form"><div class="wrap contact-grid">
   <form class="form r" id="contactForm" novalidate>
     <h2>Request your demo</h2>
