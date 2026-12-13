@@ -275,13 +275,32 @@ h1,h2,h3,h4,h5{font-family:var(--display);font-weight:400;letter-spacing:-.022em
 .conn-item.on .ic{background:var(--violet);color:#fff;box-shadow:none}
 .conn-item.on p{max-height:80px;opacity:1;margin-top:.3rem}
 .conn-item.on .ar{opacity:1;transform:none}
-.net{position:relative;aspect-ratio:1/1;max-height:680px;width:100%;border-radius:32px;background:radial-gradient(circle at 50% 50%,#ffffff 0%,#f1f0fb 55%,#e6e5f4 100%);box-shadow:0 0 0 1px var(--line) inset;overflow:hidden;cursor:grab}
+.net{position:relative;aspect-ratio:1/1;max-height:700px;touch-action:pan-y;width:100%;border-radius:32px;background:radial-gradient(circle at 50% 50%,#ffffff 0%,#f1f0fb 55%,#e6e5f4 100%);box-shadow:0 0 0 1px var(--line) inset;overflow:hidden;cursor:grab}
 .net:active{cursor:grabbing}
 .net canvas{width:100%!important;height:100%!important}
 .net-label{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:.45rem .9rem;font-size:.85rem;font-weight:600;box-shadow:0 10px 30px -10px rgba(30,20,90,.35),0 0 0 1px rgba(11,11,18,.06);white-space:nowrap;transition:background .3s,color .3s;will-change:transform}
 .net-label.on{background:var(--violet);color:#fff}
 .net-label.core{background:var(--ink);color:#fff;font-family:var(--display);font-weight:500;letter-spacing:.06em}
-.net-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:.8rem;color:var(--muted);display:flex;gap:.5rem;align-items:center;white-space:nowrap;background:rgba(255,255,255,.7);padding:.4rem .8rem;border-radius:999px;backdrop-filter:blur(6px)}
+.net-label{top:0}
+.net-label.core{background:transparent;box-shadow:none;color:var(--ink);font-family:var(--body);font-weight:500;letter-spacing:0;font-size:.78rem;padding:0}
+.net-label.core b{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:.38rem .8rem;font-weight:600}
+.net-pk-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.net-pkt{position:absolute;left:0;top:0;transform:translate(-50%,-50%);background:rgba(11,11,18,.86);color:#fff;font-size:.74rem;font-weight:500;padding:.32rem .65rem;border-radius:8px;white-space:nowrap;backdrop-filter:blur(6px);box-shadow:0 8px 20px -8px rgba(20,10,80,.5);will-change:transform,opacity}
+.net-pkt::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#a998ff;margin-right:.45rem;vertical-align:1px;box-shadow:0 0 0 3px rgba(169,152,255,.25)}
+.net-feed{position:absolute;bottom:16px;left:16px;width:min(260px,calc(100% - 32px));background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border-radius:16px;padding:12px 14px;box-shadow:0 0 0 1px rgba(11,11,18,.06),0 20px 40px -24px rgba(20,10,80,.35);pointer-events:none;z-index:5}
+.nf-h{display:flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+.nf-h i{width:7px;height:7px;border-radius:50%;background:#14a06a;box-shadow:0 0 0 0 rgba(20,160,106,.5);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 7px rgba(20,160,106,0)}100%{box-shadow:0 0 0 0 rgba(20,160,106,0)}}
+.net-feed ul{list-style:none;display:grid;gap:2px}
+.net-feed li{display:grid;grid-template-columns:1fr auto;gap:0 .6rem;padding:6px 0;border-top:1px solid rgba(11,11,18,.06);font-size:.76rem;animation:feedIn .5s cubic-bezier(.22,.8,.24,1)}
+.net-feed li:first-child{border-top:0}
+.net-feed li b{font-weight:600;color:var(--violet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.net-feed li span{grid-column:1/-1;color:var(--text)}
+.net-feed li em{grid-row:1;grid-column:2;font-style:normal;color:var(--muted-2);font-size:.7rem;font-variant-numeric:tabular-nums}
+.net-feed li:nth-child(n+3){opacity:.55}
+@keyframes feedIn{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:560px){.net{aspect-ratio:4/5}.net-pkt{display:none}.net-feed{left:12px;right:12px;bottom:12px;width:auto;padding:8px 12px}.net-feed li:nth-child(n+2){display:none}.net .net-hint{display:none}}
+.net-hint{position:absolute;top:16px;right:16px;font-size:.8rem;color:var(--muted);display:flex;gap:.5rem;align-items:center;white-space:nowrap;background:rgba(255,255,255,.7);padding:.4rem .8rem;border-radius:999px;backdrop-filter:blur(6px)}
 .net-hint svg{width:15px;height:15px}
 
 /* ---------- product tabs ---------- */
