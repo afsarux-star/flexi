@@ -421,7 +421,8 @@ window.FX = {
    "img": "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1000&q=75",
    "c": "#2a2550",
    "challenge": "Each plant kept its own stock and cost sheets, so consolidated numbers took days and rarely matched.",
-   "solution": "A single ERP with plant-wise warehouses, BOM-based production and consolidated accounts updated in real time."
+   "solution": "A single ERP with plant-wise warehouses, BOM-based production and consolidated accounts updated in real time.",
+   "art": "assets/img/art/project-1.svg"
   },
   {
    "tag": "Distribution",
@@ -435,7 +436,8 @@ window.FX = {
    "img": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=75",
    "c": "#1f3a3a",
    "challenge": "Orders arrived by phone and WhatsApp, and dispatch and billing were handled in separate tools.",
-   "solution": "CRM quotations converting to ERP sales orders, with dispatch tracking and automatic invoicing."
+   "solution": "CRM quotations converting to ERP sales orders, with dispatch tracking and automatic invoicing.",
+   "art": "assets/img/art/project-2.svg"
   },
   {
    "tag": "Construction",
@@ -449,7 +451,8 @@ window.FX = {
    "img": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=75",
    "c": "#4a2a1c",
    "challenge": "Project costs were only known after the job was finished, making overruns hard to control.",
-   "solution": "Site-wise stores, material issue and labour costing with budget-versus-actual dashboards for every project."
+   "solution": "Site-wise stores, material issue and labour costing with budget-versus-actual dashboards for every project.",
+   "art": "assets/img/art/project-3.svg"
   },
   {
    "tag": "Services",
@@ -463,7 +466,8 @@ window.FX = {
    "img": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=75",
    "c": "#2b2b3a",
    "challenge": "Payroll was prepared manually every month from attendance registers and leave forms.",
-   "solution": "Device-based attendance, online leave approvals and rule-based payroll posting to accounts."
+   "solution": "Device-based attendance, online leave approvals and rule-based payroll posting to accounts.",
+   "art": "assets/img/art/project-4.svg"
   },
   {
    "tag": "Warehousing",
@@ -477,7 +481,8 @@ window.FX = {
    "img": "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1000&q=75",
    "c": "#1c2a40",
    "challenge": "Stock-outs and excess stock existed at the same time because warehouses could not see each other.",
-   "solution": "Central inventory with batch tracking, inter-warehouse transfers and automatic reorder alerts."
+   "solution": "Central inventory with batch tracking, inter-warehouse transfers and automatic reorder alerts.",
+   "art": "assets/img/art/project-5.svg"
   },
   {
    "tag": "Sales teams",
@@ -490,7 +495,8 @@ window.FX = {
    "img": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=75",
    "c": "#3a2440",
    "challenge": "Managers had no view of field activity and many enquiries were never followed up.",
-   "solution": "Lead assignment, follow-up reminders, visit logging and stage-wise pipeline reports."
+   "solution": "Lead assignment, follow-up reminders, visit logging and stage-wise pipeline reports.",
+   "art": "assets/img/art/project-6.svg"
   },
   {
    "tag": "Enterprise",
@@ -504,7 +510,8 @@ window.FX = {
    "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=75",
    "c": "#202530",
    "challenge": "Purchase approvals depended on email chains and data was re-typed into portals.",
-   "solution": "Value-based approval workflows and integrations that push data to external portals automatically."
+   "solution": "Value-based approval workflows and integrations that push data to external portals automatically.",
+   "art": "assets/img/art/project-7.svg"
   },
   {
    "tag": "Institutions",
@@ -518,7 +525,8 @@ window.FX = {
    "img": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=75",
    "c": "#2a2030",
    "challenge": "Staff data and equipment registers were spread across campuses in different formats.",
-   "solution": "Central HRMS with campus-wise asset registers, transfers and physical audit tools."
+   "solution": "Central HRMS with campus-wise asset registers, transfers and physical audit tools.",
+   "art": "assets/img/art/project-8.svg"
   }
  ],
  "industries": [

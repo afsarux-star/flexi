@@ -177,6 +177,8 @@ PROJECTS = [
   challenge='Staff data and equipment registers were spread across campuses in different formats.',solution='Central HRMS with campus-wise asset registers, transfers and physical audit tools.'),
 ]
 
+for n, pr in enumerate(PROJECTS): pr['art'] = f'assets/img/art/project-{n+1}.svg'
+
 INDUSTRIES = [
  dict(id='manufacturing',name='Manufacturing',icon='factory',short='Production planning, BOMs, quality and plant-wise costing.',
   chal=['Stock and costing kept separately per plant','Production delays from material shortages','Month-end consolidation takes days'],
@@ -265,6 +267,7 @@ def page(path, title, desc, body, current='', extra_head=''):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
+<meta name="claude:search" content="A corporate website for an ERP software company with a violet silk-ribbon banner, product pages for ERP, HRMS, CRM and asset management, an interactive 3D module model, sideways-scrolling project cards and a demo request form. It resembles a modern B2B SaaS marketing site.">
 <meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="#eceef4">
 <meta property="og:title" content="{E(title)}">
@@ -381,7 +384,7 @@ def why_block():
 def proj_card(i, p, grid=False):
     extra = f' data-ind="{p["ind"]}" data-mods="{",".join(m.lower() for m in p["mods"])}"' if grid else ''
     return f'''<button class="pc" type="button" data-project="{i}"{extra} style="background-color:{p["c"]}" aria-label="Open project: {E(p["title"])}">
-  <span class="img" style="background-image:url('{p["img"]}')"></span>
+  <span class="img" style="background-image:url('{p["img"]}'),url('~/{p["art"]}')"></span>
   <span class="top"><span class="tag">{p["tag"]}</span><span class="no">{i+1:02d}</span></span>
   <span><h3>{p["title"]}</h3><p>{p["desc"]}</p><span class="mods">{''.join(f"<span>{m}</span>" for m in p["mods"])}</span></span>
   <span class="go">{ic("right", sw="2.2")}</span></button>'''
@@ -455,7 +458,7 @@ def home():
     <div class="hs-meta"><div class="hs-count"><b id="hsNow">01</b> / <span id="hsAll">{len(PROJECTS):02d}</span></div><div class="hs-bar" id="hsBar"><i></i></div>
     <div class="hs-nav"><button class="circ" id="hsPrev" aria-label="Previous project">{ic("left", sw="2")}</button><button class="circ" id="hsNext" aria-label="Next project">{ic("right", sw="2")}</button></div></div></div>
   <div class="hs-track" id="hsTrack">
-    <div class="pc intro"><h3>Every implementation is a custom fit.</h3><p style="color:rgba(255,255,255,.82);margin-top:.8rem">Scroll to see how FlexiNex connects ERP, HRMS, CRM and assets for different businesses. Click any project for details.</p><p class="sample" style="color:rgba(255,255,255,.6)">Sample projects — replace with real case studies.</p></div>
+    <div class="pc intro" style="background:#4f1df0 url('~/assets/img/art/intro.svg') center top/cover no-repeat"><h3>Every implementation is a custom fit.</h3><p style="color:rgba(255,255,255,.82);margin-top:.8rem">Scroll to see how FlexiNex connects ERP, HRMS, CRM and assets for different businesses. Click any project for details.</p><p class="sample" style="color:rgba(255,255,255,.6)">Sample projects — replace with real case studies.</p></div>
     {cards}
     <div class="pc end"><h3>Your project could be next.</h3><p>See every project, filter by industry and module.</p>{btn("View all projects","~/projects.html","sm")}</div>
   </div></div></section>'''

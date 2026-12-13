@@ -265,7 +265,7 @@ $$('.qa button').forEach(b => b.addEventListener('click', () => {
 const modal = $('#modal');
 function openProject(i) {
   const p = FX.projects[i]; if (!p || !modal) return;
-  $('.mimg', modal).style.backgroundImage = `url('${p.img}')`;
+  $('.mimg', modal).style.backgroundImage = `url('${p.img}'),url('${p.art}')`;
   $('.mimg', modal).style.backgroundColor = p.c;
   $('.mbody', modal).innerHTML = `<span class="eyebrow">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p class="muted">${esc(p.desc)}</p>
     <h5>The challenge</h5><p>${esc(p.challenge)}</p><h5>What we delivered</h5><p>${esc(p.solution)}</p>
