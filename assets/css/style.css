@@ -3,8 +3,8 @@
    Light pages with dark feature bands. Fonts: Outfit + Inter.
    ========================================================= */
 :root{
-  --page:#eceef4;
-  --paper:#f6f6fa;
+  --page:#ffffff;
+  --paper:#f7f7fa;
   --white:#fff;
   --ink:#0b0b12;
   --ink-2:#15151f;
@@ -275,7 +275,7 @@ h1,h2,h3,h4,h5{font-family:var(--display);font-weight:400;letter-spacing:-.022em
 .conn-item.on .ic{background:var(--violet);color:#fff;box-shadow:none}
 .conn-item.on p{max-height:80px;opacity:1;margin-top:.3rem}
 .conn-item.on .ar{opacity:1;transform:none}
-.net{position:relative;aspect-ratio:1/1;max-height:700px;touch-action:pan-y;width:100%;border-radius:32px;background:radial-gradient(70% 60% at 50% 42%,#ffffff 0%,#f6f3ff 50%,#ece8fb 100%);box-shadow:0 0 0 1px var(--line) inset;overflow:hidden;cursor:grab}
+.net{position:relative;aspect-ratio:1/1;max-height:700px;touch-action:pan-y;width:100%;border-radius:32px;background:radial-gradient(70% 60% at 50% 42%,#ffffff 0%,#fbfaff 55%,#f3f1fc 100%);box-shadow:0 0 0 1px var(--line) inset;overflow:hidden;cursor:grab}
 .net:active{cursor:grabbing}
 .net canvas{width:100%!important;height:100%!important}
 .net-label{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:.45rem .9rem;font-size:.85rem;font-weight:600;box-shadow:0 10px 30px -10px rgba(30,20,90,.35),0 0 0 1px rgba(11,11,18,.06);white-space:nowrap;transition:background .3s,color .3s;will-change:transform}
@@ -475,7 +475,7 @@ h1,h2,h3,h4,h5{font-family:var(--display);font-weight:400;letter-spacing:-.022em
 /* industries */
 .ind-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
 .ind{background:var(--page);padding:34px 30px;display:flex;flex-direction:column;gap:.9rem;min-height:230px;position:relative;transition:background .35s}
-.ind:hover{background:#fff}
+.ind:hover{background:var(--paper)}
 .ind .ic{width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--violet);box-shadow:0 0 0 1px var(--line)}
 .ind .ic svg{width:21px;height:21px}
 .ind h3{font-size:1.4rem;margin-top:auto}

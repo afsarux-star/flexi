@@ -269,7 +269,7 @@ def page(path, title, desc, body, current='', extra_head=''):
 <title>{E(title)}</title>
 <meta name="claude:search" content="A corporate website for an ERP software company with a violet silk-ribbon banner, product pages for ERP, HRMS, CRM and asset management, an interactive 3D module model, sideways-scrolling project cards and a demo request form. It resembles a modern B2B SaaS marketing site.">
 <meta name="description" content="{E(desc)}">
-<meta name="theme-color" content="#eceef4">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:type" content="website">
