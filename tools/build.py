@@ -430,7 +430,7 @@ def home():
   <div><span class="eyebrow r">One connected platform</span><h2 class="h2 r">Every department, one source of truth.</h2>
     <p class="lead r">When finance, people, sales and assets share the same data, your team stops reconciling spreadsheets and starts running the business. Drag the model to explore how the modules connect.</p>
     <div class="conn-list r">{conn_items}</div></div>
-  <div class="net r" data-network data-labels='{labels}'><span class="net-hint">{ic("link")} Drag to rotate · click a module</span></div>
+  <div class="net-wrap r"><div class="net" data-network data-labels='{labels}'><span class="net-hint">{ic("link")} Drag to rotate · click a module</span></div></div>
 </div></section>'''
 
     products = f'''<section class="sec paper" id="products"><div class="wrap">

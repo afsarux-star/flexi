@@ -305,19 +305,19 @@ export function initNetwork(el) {
     objs[from].pulse = 1;
   }
 
-  /* feed */
+  /* feed — one full-width row below the scene, latest event only */
   const feed = document.createElement('div'); feed.className = 'net-feed';
-  feed.innerHTML = '<div class="nf-h"><i></i>Live sync · shared database</div><ul></ul>';
-  feed.style.display = 'none';
-  el.appendChild(feed);
-  const feedList = feed.querySelector('ul');
+  feed.innerHTML = '<span class="nf-h"><i></i>Live sync</span><div class="nf-row"><span class="nf-wait">Waiting for the next update…</span></div>';
+  el.after(feed);
+  const row = feed.querySelector('.nf-row');
   function log(p) {
-    feed.style.display = '';
-    const li = document.createElement('li'); li.innerHTML = '<b></b><span></span><em></em>';
-    li.querySelector('b').textContent = `${ALL[p.from]} → ${ALL[p.to]}`;
-    li.querySelector('span').textContent = p.cap;
-    li.querySelector('em').textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    feedList.prepend(li); while (feedList.children.length > 2) feedList.lastChild.remove();
+    const it = document.createElement('div'); it.className = 'nf-item';
+    it.innerHTML = '<b></b><span></span><em></em>';
+    it.querySelector('b').textContent = `${ALL[p.from]} → ${ALL[p.to]}`;
+    it.querySelector('span').textContent = p.cap;
+    it.querySelector('em').textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    [...row.children].forEach(c => { c.classList.add('out'); setTimeout(() => c.remove(), 450); });
+    row.appendChild(it);
   }
 
   /* labels */
