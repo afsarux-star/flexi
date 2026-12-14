@@ -766,3 +766,25 @@ a.scard:hover{transform:translateX(4px)}
 @media (max-width:600px){.ind-caps{grid-template-columns:1fr}}
 
 @media (max-width:1200px){.needs{grid-template-rows:none}}
+
+/* ---------- custom cursor (desktop pointer only) ---------- */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:400;border-radius:50%;opacity:0;transition:opacity .3s}
+.cur-on .cur-dot,.cur-on .cur-ring{opacity:1}
+.cur-dot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--violet);transition:opacity .3s,background .3s,transform .2s}
+.cur-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:1.5px solid rgba(79,70,229,.45);display:grid;place-items:center;
+  transition:opacity .3s,width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),background .35s,border-color .35s,backdrop-filter .35s}
+.cur-ring span{font-family:var(--display);font-size:.74rem;letter-spacing:.04em;color:#fff;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease);white-space:nowrap}
+.cur-hover .cur-ring{width:62px;height:62px;margin:-31px 0 0 -31px;background:rgba(79,70,229,.1);border-color:rgba(79,70,229,.6)}
+.cur-hover .cur-dot{transform:scale(0)}
+.cur-label .cur-ring{width:78px;height:78px;margin:-39px 0 0 -39px;background:var(--violet);border-color:var(--violet)}
+.cur-label .cur-ring span{opacity:1;transform:none}
+.cur-label .cur-dot{transform:scale(0)}
+.cur-dark .cur-dot{background:#fff}
+.cur-dark .cur-ring{border-color:rgba(255,255,255,.55)}
+.cur-dark.cur-hover .cur-ring{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.8)}
+.cur-dark.cur-label .cur-ring{background:#fff;border-color:#fff}
+.cur-dark.cur-label .cur-ring span{color:var(--ink)}
+.cur-text .cur-dot,.cur-text .cur-ring{opacity:0!important}
+.cur-down .cur-ring{width:30px;height:30px;margin:-15px 0 0 -15px}
+.cur-down.cur-hover .cur-ring,.cur-down.cur-label .cur-ring{width:50px;height:50px;margin:-25px 0 0 -25px}
+@media (pointer:fine){html.cur-ready,html.cur-ready *{cursor:none!important}html.cur-ready input,html.cur-ready textarea,html.cur-ready select,html.cur-ready [contenteditable]{cursor:text!important}}

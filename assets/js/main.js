@@ -98,6 +98,44 @@ if (matchMedia('(pointer:fine)').matches && !reduce) {
 }
 $$('.card.spot').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); }));
 
+/* ---------- custom cursor (fine pointers, no reduced motion) ---------- */
+if (matchMedia('(pointer:fine)').matches && !reduce) {
+  const root = document.documentElement, body = document.body;
+  const dot = document.createElement('div'); dot.className = 'cur-dot';
+  const ring = document.createElement('div'); ring.className = 'cur-ring'; ring.innerHTML = '<span></span>';
+  body.append(dot, ring); root.classList.add('cur-ready');
+  const label = ring.firstChild;
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  const HOVER = 'a,button,[role="button"],label[for],.need,.conn-item,.fchip,.ptab,summary';
+  const DARK = '.dark,.on-dark,.hero-card,.ph,.cta-card,.hs,.mega-feat,.result,.pc,.step:hover,.veil';
+  const LABEL = (el) => el.closest('[data-cursor]')?.dataset.cursor
+    || (el.closest('.pc[data-project],button.pc') ? 'View' : '')
+    || (el.closest('.net,[data-network]') ? 'Drag' : '')
+    || (el.closest('.mega-list a,.prow .btn,.ind,.card[href],a.card') ? 'Open' : '');
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY; body.classList.add('cur-on');
+    const t = e.target;
+    const txt = t.closest('input,textarea,select,[contenteditable]');
+    const lb = txt ? '' : LABEL(t);
+    body.classList.toggle('cur-text', !!txt);
+    body.classList.toggle('cur-label', !!lb);
+    body.classList.toggle('cur-hover', !lb && !txt && !!t.closest(HOVER));
+    body.classList.toggle('cur-dark', !!t.closest(DARK));
+    if (lb && label.textContent !== lb) label.textContent = lb;
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => body.classList.remove('cur-on'));
+  addEventListener('blur', () => body.classList.remove('cur-on'));
+  addEventListener('pointerdown', () => body.classList.add('cur-down'));
+  addEventListener('pointerup', () => body.classList.remove('cur-down'));
+  (function tick() {
+    rx += (mx - rx) * .17; ry += (my - ry) * .17;
+    dot.style.transform = `translate3d(${mx}px,${my}px,0)` + (body.classList.contains('cur-hover') || body.classList.contains('cur-label') ? ' scale(0)' : '');
+    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    requestAnimationFrame(tick);
+  })();
+}
+
 /* ---------- toast ---------- */
 const toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl);
 let toastT; function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 3200); }
