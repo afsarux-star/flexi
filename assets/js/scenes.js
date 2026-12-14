@@ -10,6 +10,10 @@ import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// smoothed scroll velocity shared by every scene (px per frame)
+const MOTION = { v: 0, y: scrollY };
+(function vtick() { const y = scrollY; MOTION.v += ((y - MOTION.y) - MOTION.v) * .12; MOTION.y = y; requestAnimationFrame(vtick); })();
+const speed = () => reduce ? 0 : Math.min(1, Math.abs(MOTION.v) / 35);
 const DPR = Math.min(window.devicePixelRatio || 1, 1.75);
 
 function hasGL() {
@@ -30,6 +34,8 @@ uniform vec3  uB;     // lavender
 uniform vec3  uC;     // peach highlight
 uniform float uShift; // composition variant
 uniform float uBg;    // 1 = draw background glow
+uniform float uIntro; // 0..1 entrance sweep
+uniform float uLight; // cursor light strength
 varying vec2 vUv;
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
@@ -75,9 +81,18 @@ void main(){
   }
 
   float s = uShift;
-  col += ribbon(p, -1.05 + s * .2, .62, .22, 1.35, .34, .42, 1.3 + s, 1.0);
-  col += ribbon(p, -1.35 + s * .1, .34, .18, 1.05, .27, .5, 4.7 + s * 2.0, .85);
-  col += ribbon(p, .55 - s * .3, -.18, .14, 1.9, .22, .22, 8.1 + s, .55);
+  vec3 rb = ribbon(p, -1.05 + s * .2, .62, .22, 1.35, .34, .42, 1.3 + s, 1.0);
+  rb += ribbon(p, -1.35 + s * .1, .34, .18, 1.05, .27, .5, 4.7 + s * 2.0, .85);
+  rb += ribbon(p, .55 - s * .3, -.18, .14, 1.9, .22, .22, 8.1 + s, .55);
+  // entrance: ribbons sweep in from the left with a soft leading glow
+  float front = mix(-ar - .8, ar + .8, uIntro);
+  float shown = 1.0 - smoothstep(front - .9, front, p.x);
+  rb = rb * shown + uB * exp(-abs(p.x - front) * 5.0) * .12 * (1.0 - uIntro) * step(.001, uIntro);
+  // cursor light: a soft pool of light that also lifts the satin sheen
+  vec2 m = vec2((uMouse.x - .5) * ar * 2.0, (uMouse.y - .5) * 2.0);
+  float pool = exp(-dot(p - m, p - m) * 1.8);
+  rb *= 1.0 + pool * .7 * uLight;
+  col += rb + vec3(.32, .3, .95) * pool * .16 * uLight;
 
   // vignette + grain
   float vig = smoothstep(1.9, .4, length(p * vec2(.6, .9)));
@@ -105,7 +120,8 @@ export function initSilk(canvas) {
     uTime: { value: Math.random() * 20 }, uRes: { value: new THREE.Vector2(1, 1) },
     uMouse: { value: new THREE.Vector2(.5, .5) },
     uA: { value: new THREE.Color(pal[0]) }, uB: { value: new THREE.Color(pal[1]) }, uC: { value: new THREE.Color(pal[2]) },
-    uShift: { value: parseFloat(canvas.dataset.shift || '0') }, uBg: { value: 1 }
+    uShift: { value: parseFloat(canvas.dataset.shift || '0') }, uBg: { value: 1 },
+    uIntro: { value: reduce ? 1 : 0 }, uLight: { value: 0 }
   };
   const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: fullVert, fragmentShader: silkFrag, depthTest: false });
   scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
@@ -120,10 +136,12 @@ export function initSilk(canvas) {
 
   const target = new THREE.Vector2(.5, .5);
   const host = canvas.parentElement;
+  let lightT = 0;
   host.addEventListener('pointermove', e => {
     const r = host.getBoundingClientRect();
-    target.set((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height);
+    target.set((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height); lightT = 1;
   });
+  host.addEventListener('pointerleave', () => { lightT = 0; });
 
   let visible = true, last = performance.now();
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(canvas);
@@ -132,8 +150,10 @@ export function initSilk(canvas) {
     requestAnimationFrame(loop);
     if (!visible) { last = now; return; }
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!reduce) uniforms.uTime.value += dt;
-    uniforms.uMouse.value.lerp(target, .04);
+    if (!reduce) uniforms.uTime.value += dt * (1 + speed() * 2.2);
+    uniforms.uMouse.value.lerp(target, .05);
+    uniforms.uLight.value += (lightT - uniforms.uLight.value) * .04;
+    if (uniforms.uIntro.value < 1) uniforms.uIntro.value = Math.min(1, uniforms.uIntro.value + dt / 2.4);
     renderer.render(scene, cam);
     if (canvas.style.opacity === '0') canvas.style.opacity = 1;
   }
@@ -523,7 +543,7 @@ export function initGlassHero(el) {
     holder.scale.setScalar(.65 + e * .35);
     holder.position.y = Math.sin(t * .9) * .12 + (1 - e) * -.6;
     const sc = Math.min(1, scrollY / innerHeight);
-    obj.rotation.x += ((baseRot.x + PTR.y * .18 + sc * .25) - obj.rotation.x) * .05;
+    obj.rotation.x += ((baseRot.x + PTR.y * .18 + sc * .25 + Math.max(-.35, Math.min(.35, MOTION.v * .012))) - obj.rotation.x) * .05;
     obj.rotation.y += ((baseRot.y + PTR.x * .35 + (reduce ? 0 : Math.sin(t * .35) * .25) + sc * .9) - obj.rotation.y) * .05;
     const ud = obj.userData;
     if (ud.orb) ud.orb.rotation.y = t * .4;
@@ -586,7 +606,7 @@ export function initParticles(el) {
     requestAnimationFrame(loop);
     if (!visible) { clock.getDelta(); return; }
     const dt = Math.min(.05, clock.getDelta());
-    if (!reduce) u.uTime.value += dt;
+    if (!reduce) u.uTime.value += dt * (1 + speed() * 3);
     const r = host.getBoundingClientRect();
     u.uScroll.value += ((-r.top / innerHeight) - u.uScroll.value) * .08;
     u.uMouse.value.x += (PTR.x - u.uMouse.value.x) * .04; u.uMouse.value.y += (-PTR.y - u.uMouse.value.y) * .04;
@@ -650,6 +670,64 @@ export function initWave(el) {
   })();
 }
 
+/* ---------------------------------------------------------
+   6. PAGE TRANSITION — liquid wave with a crimson rim
+   reveal(): the wave lifts off the page; cover(cb): it rises over it.
+   --------------------------------------------------------- */
+const trFrag = /* glsl */`
+precision highp float;
+uniform float uP; uniform float uMode; uniform float uTime; uniform vec2 uRes; varying vec2 vUv;
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+  return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+float fbm(vec2 p){ float v = 0.0, a = .5; for (int k = 0; k < 4; k++){ v += a * n2(p); p *= 2.0; a *= .5; } return v; }
+void main(){
+  vec2 uv = vUv;
+  float bell = sin(clamp(uP, 0.0, 1.0) * 3.14159);
+  float wave = (sin(uv.x * 5.5 + uTime * 2.2) * .05 + (fbm(vec2(uv.x * 3.0, uTime * .5)) - .5) * .22) * bell;
+  float b, inside;
+  if (uMode > .5) { b = uP * 1.36 - .18 + wave; inside = 1.0 - smoothstep(b - .004, b + .004, uv.y); }
+  else { b = 1.0 - (uP * 1.36 - .18) - wave; inside = smoothstep(b - .004, b + .004, uv.y); }
+  float d = abs(uv.y - b);
+  float n = fbm(uv * 3.0 + uTime * .15);
+  vec3 navy = vec3(.09, .1, .21), indigo = vec3(.31, .27, .9);
+  vec3 body = mix(navy, indigo * .75, smoothstep(.15, 1.1, uv.y * .7 + n * .45));
+  body += vec3(.31, .27, .9) * .25 * exp(-d * 10.0);
+  vec3 rim = vec3(.86, .08, .24) * exp(-d * 140.0) * 1.4 + vec3(.6, .62, 1.0) * exp(-d * 30.0) * .3;
+  float a = clamp(inside + exp(-d * 140.0) * bell, 0.0, 1.0);
+  gl_FragColor = vec4(body * inside + rim * bell, a);
+}`;
+export function initTransition() {
+  const veil = document.querySelector('.veil'); if (!veil) return;
+  veil.classList.add('veil-on');
+  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, premultipliedAlpha: false });
+  renderer.setPixelRatio(Math.min(DPR, 1.25));
+  const c = renderer.domElement; c.className = 'veil-gl'; veil.prepend(c);
+  const scene = new THREE.Scene(), cam = new THREE.Camera();
+  const u = { uP: { value: 1 }, uMode: { value: 0 }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2() } };
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: u, vertexShader: fullVert, fragmentShader: trFrag, transparent: true, depthTest: false })));
+  const size = () => { renderer.setSize(innerWidth, innerHeight); u.uRes.value.set(innerWidth, innerHeight); };
+  addEventListener('resize', size); size();
+  let anim = null;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function run(mode, from, to, dur, done) {
+    u.uMode.value = mode; veil.style.visibility = 'visible';
+    const st = performance.now(); if (anim) cancelAnimationFrame(anim);
+    (function f(now) {
+      const k = Math.min(1, (now - st) / dur);
+      u.uP.value = from + (to - from) * ease(k); u.uTime.value = now / 1000;
+      renderer.render(scene, cam);
+      if (k < 1) anim = requestAnimationFrame(f); else { anim = null; done && done(); }
+    })(st);
+  }
+  renderer.render(scene, cam);   // first frame: page covered
+  window.FXT = {
+    reveal() { run(0, 1, 0, 1250, () => { veil.style.visibility = 'hidden'; }); },
+    cover(cb) { run(1, 0, 1, 800, cb); },
+    frame(p, mode = 1) { u.uP.value = p; u.uMode.value = mode; u.uTime.value = performance.now() / 1000; veil.style.visibility = 'visible'; renderer.render(scene, cam); }
+  };
+}
+
 function glowTex(hex) {
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -669,6 +747,7 @@ function lazy(sel, fn, name) {
   });
 }
 if (hasGL()) {
+  if (!reduce) { try { initTransition(); } catch (e) { console.warn('transition', e); } }
   lazy('canvas[data-silk]', initSilk, 'silk');
   lazy('[data-network]', initNetwork, 'network');
   lazy('[data-glass]', initGlassHero, 'glass');

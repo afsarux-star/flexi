@@ -32,7 +32,11 @@ document.addEventListener('click', e => {
 
 /* ---------- page transitions ---------- */
 const veil = $('.veil');
-function revealPage() { if (!veil) return; veil.classList.remove('in', 'start'); requestAnimationFrame(() => veil.classList.add('out')); }
+function revealPage() {
+  if (!veil) return;
+  veil.classList.remove('in', 'start'); requestAnimationFrame(() => veil.classList.add('out'));
+  if (window.FXT) window.FXT.reveal();
+}
 addEventListener('pageshow', e => { if (e.persisted) revealPage(); });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'); if (!a || !veil || reduce) return;
@@ -42,6 +46,7 @@ document.addEventListener('click', e => {
   if (url.origin !== location.origin) return;
   if (url.pathname === location.pathname && url.hash) return;
   e.preventDefault();
+  if (window.FXT) { veil.classList.remove('out'); window.FXT.cover(() => { location.href = a.href; }); return; }
   veil.classList.remove('out'); veil.classList.add('start');
   requestAnimationFrame(() => { veil.classList.remove('start'); veil.classList.add('in'); });
   setTimeout(() => { location.href = a.href; }, 620);

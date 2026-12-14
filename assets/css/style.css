@@ -788,3 +788,9 @@ a.scard:hover{transform:translateX(4px)}
 .cur-down .cur-ring{width:30px;height:30px;margin:-15px 0 0 -15px}
 .cur-down.cur-hover .cur-ring,.cur-down.cur-label .cur-ring{width:50px;height:50px;margin:-25px 0 0 -25px}
 @media (pointer:fine){html.cur-ready,html.cur-ready *{cursor:none!important}html.cur-ready input,html.cur-ready textarea,html.cur-ready select,html.cur-ready [contenteditable]{cursor:text!important}}
+
+/* ---------- WebGL page transition ---------- */
+.veil.veil-on i{display:none}
+.veil-gl{position:absolute;inset:0;width:100%!important;height:100%!important}
+.veil.veil-on img{transition:opacity .45s ease .05s,transform .9s var(--ease)}
+.veil.veil-on.out img{opacity:0;transform:translateY(-24px) scale(.96)}
