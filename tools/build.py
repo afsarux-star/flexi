@@ -438,9 +438,13 @@ def home():
     labels = json.dumps(['ERP','HRMS','CRM','Asset Management'])
     conn = f'''<section class="sec"><div class="wrap conn">
   <div><span class="eyebrow r">One connected platform</span><h2 class="h2 r">Every department, one source of truth.</h2>
-    <p class="lead r">When finance, people, sales and assets share the same data, your team stops reconciling spreadsheets and starts running the business. Drag the model to explore how the modules connect.</p>
+    <p class="lead r">When finance, people, sales and assets share the same data, your team stops reconciling spreadsheets and starts running the business. Click a module to see how its data connects.</p>
     <div class="conn-list r">{conn_items}</div></div>
-  <div class="net-wrap r"><div class="net" data-network data-labels='{labels}'><span class="net-hint">{ic("link")} Drag to rotate · click a module</span></div></div>
+  <div class="net-wrap r"><div class="flow2d" data-flow aria-label="How FlexiNex modules share one database">
+    <svg class="f-lines" aria-hidden="true"></svg>
+    <button type="button" class="f-card f0" data-i="0"><span class="f-ic">{ic("erp")}</span><span class="f-tx"><b>ERP</b><span>Finance, stock &amp; sales</span></span><span class="f-st"><i></i><em>In sync</em></span></button><button type="button" class="f-card f1" data-i="1"><span class="f-ic">{ic("hrms")}</span><span class="f-tx"><b>HRMS</b><span>People, attendance &amp; payroll</span></span><span class="f-st"><i></i><em>In sync</em></span></button><button type="button" class="f-card f2" data-i="2"><span class="f-ic">{ic("crm")}</span><span class="f-tx"><b>CRM</b><span>Leads, follow-ups &amp; quotes</span></span><span class="f-st"><i></i><em>In sync</em></span></button><button type="button" class="f-card f3" data-i="3"><span class="f-ic">{ic("asset")}</span><span class="f-tx"><b>Asset Management</b><span>Assets, AMC &amp; depreciation</span></span><span class="f-st"><i></i><em>In sync</em></span></button>
+    <div class="f-hub"><span class="f-hic"><span class="f-ring"></span><span class="f-ring r2"></span>{ic("db")}</span><b>Unified database</b><span>One source of truth</span></div>
+  </div></div>
 </div></section>'''
 
     products = f'''<section class="sec paper" id="products"><div class="wrap">

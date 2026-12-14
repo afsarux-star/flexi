@@ -230,6 +230,85 @@ connItems.forEach((c, i) => {
 document.addEventListener('net:select', e => { selectConn(e.detail.index, false); clearInterval(connT); });
 let connT; if (connItems.length) { selectConn(0, true); connT = setInterval(() => { const cur = connItems.findIndex(c => c.classList.contains('on')); selectConn((cur + 1) % connItems.length, true); }, 4500); }
 
+/* ---------- connected platform: flat flow diagram ---------- */
+const flowEl = $('[data-flow]');
+if (flowEl) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = $('.f-lines', flowEl), cards = $$('.f-card', flowEl), hub = $('.f-hub', flowEl);
+  const names = cards.map(c => $('b', c).textContent);
+  const FLOWS = [[1, 0, 'Payroll posted to ledger'], [2, 0, 'Quotation → sales order'], [3, 0, 'Depreciation posted to books'], [0, 2, 'Invoice status → customer view'],
+    [0, 3, 'Purchase → asset register'], [1, 3, 'Laptop issued to new joiner'], [0, 1, 'Expense claim approved'], [3, 1, 'Asset returned on exit']];
+  let paths = [], flows = [], active = 0;
+  function draw() {
+    const R = flowEl.getBoundingClientRect(), hb = hub.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`);
+    svg.innerHTML = '<defs><linearGradient id="fgrad" x1="0" x2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#dc143c"/></linearGradient></defs>';
+    const hx = hb.left - R.left + hb.width / 2, hy = hb.top - R.top + hb.height / 2;
+    paths = []; flows = [];
+    cards.forEach((c, i) => {
+      const b = c.getBoundingClientRect();
+      const left = i % 2 === 0, top = i < 2;
+      const sx = b.left - R.left + b.width / 2, sy = top ? b.bottom - R.top : b.top - R.top;
+      const ex = left ? hb.left - R.left : hb.right - R.left, ey = hy + (top ? -14 : 14);
+      const d = `M${sx},${sy} C${sx},${ey} ${sx + (ex - sx) * .35},${ey} ${ex},${ey}`;
+      const base = document.createElementNS(NS, 'path'); base.setAttribute('d', d); base.setAttribute('class', 'base'); svg.appendChild(base);
+      const fl = document.createElementNS(NS, 'path'); fl.setAttribute('d', d); fl.setAttribute('class', 'flow' + (i === active ? ' on' : '')); svg.appendChild(fl);
+      paths.push(base); flows.push(fl);
+    });
+  }
+  new ResizeObserver(draw).observe(flowEl); draw();
+
+  // live-sync row below the diagram
+  const feed = document.createElement('div'); feed.className = 'net-feed';
+  feed.innerHTML = '<span class="nf-h"><i></i>Live sync</span><div class="nf-row"><span class="nf-wait">Waiting for the next update…</span></div>';
+  flowEl.after(feed);
+  const row = $('.nf-row', feed);
+  function log(f) {
+    const it = document.createElement('div'); it.className = 'nf-item'; it.innerHTML = '<b></b><span></span><em></em>';
+    $('b', it).textContent = `${names[f[0]]} → ${names[f[1]]}`; $('span', it).textContent = f[2];
+    $('em', it).textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    [...row.children].forEach(c => { c.classList.add('out'); setTimeout(() => c.remove(), 450); });
+    row.appendChild(it);
+  }
+  const flash = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+
+  function send(f) {
+    const [from, to, cap] = f, A = paths[from], B = paths[to]; if (!A || !B) return;
+    const g = document.createElementNS(NS, 'g');
+    g.innerHTML = '<circle class="pk-glow" r="14"/><circle class="pk" r="6"/><circle class="pk-core" r="2.4"/>';
+    svg.appendChild(g);
+    const chip = document.createElement('span'); chip.className = 'f-chip'; chip.textContent = cap; flowEl.appendChild(chip);
+    const LA = A.getTotalLength(), LB = B.getTotalLength(), st = performance.now(), dur = reduce ? 0 : 2600;
+    let midDone = false;
+    (function step(now) {
+      const k = dur ? Math.min(1, (now - st) / dur) : 1, e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const pt = e < .5 ? A.getPointAtLength(LA * (1 - e / .5)) : B.getPointAtLength(LB * ((e - .5) / .5));
+      g.setAttribute('transform', `translate(${pt.x},${pt.y})`);
+      chip.style.transform = `translate(-50%,-50%) translate(${pt.x}px,${pt.y - 26}px)`;
+      chip.style.opacity = k < .08 ? k / .08 : k > .9 ? (1 - k) / .1 : 1;
+      if (!midDone && e >= .5) { midDone = true; flash(hub, 'hit'); }
+      if (k < 1) requestAnimationFrame(step);
+      else { g.remove(); chip.remove(); const c = cards[to]; flash(c, 'hit'); $('em', c).textContent = 'Synced just now'; setTimeout(() => $('em', c).textContent = 'In sync', 2600); log(f); }
+    })(st);
+    flash(cards[from], 'hit');
+  }
+  function setFlow(i, emit) {
+    active = i; cards.forEach((c, k) => c.classList.toggle('on', k === i)); flows.forEach((f, k) => f.classList.toggle('on', k === i));
+    if (emit) flowEl.dispatchEvent(new CustomEvent('net:select', { bubbles: true, detail: { index: i } }));
+  }
+  cards.forEach((c, i) => c.addEventListener('click', () => { setFlow(i, true); const mine = FLOWS.filter(f => f[0] === i || f[1] === i); send(mine[Math.floor(Math.random() * mine.length)]); }));
+  document.addEventListener('conn:select', e => setFlow(e.detail.index, false));
+  setFlow(0, false);
+  let fi = 0, vis = false;
+  new IntersectionObserver(([en]) => vis = en.isIntersecting).observe(flowEl);
+  setInterval(() => {
+    if (!vis || document.hidden) return;
+    const pref = FLOWS.filter(f => f[0] === active || f[1] === active);
+    const pool = Math.random() < .6 && pref.length ? pref : FLOWS;
+    send(pool[(fi++) % pool.length]);
+  }, reduce ? 6000 : 2800);
+}
+
 /* ---------- product tabs (home) ---------- */
 const ptabs = $('#ptabs');
 if (ptabs && FX.products.length) {
