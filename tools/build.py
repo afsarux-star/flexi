@@ -64,7 +64,7 @@ I = {
 def ic(name, w=None, sw='1.8'):
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[name]}</svg>'
 
-LOGO = lambda dark='#0b0b12', acc='#4f1df0': f'<svg viewBox="0 0 52 40" fill="none" aria-hidden="true"><rect x="0" y="22" width="16" height="16" rx="8" fill="{dark}"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="{dark}"/><path d="M30 20h14l-4 8H26z" fill="{acc}"/></svg>'
+LOGO = lambda dark='#171a35', acc='#4f46e5': f'<svg viewBox="0 0 52 40" fill="none" aria-hidden="true"><rect x="0" y="22" width="16" height="16" rx="8" fill="{dark}"/><path d="M18 38 L34 6 Q36 2 40 2 L46 2 Q51 2 49 7 L35 36 Q34 38 31 38Z" fill="{dark}"/><path d="M30 20h14l-4 8H26z" fill="{acc}"/></svg>'
 
 # ------------------------------------------------------------------ content
 CONTACT = dict(
@@ -252,7 +252,7 @@ def page(path, title, desc, body, current='', extra_head=''):
         if label == 'Products':
             menu += f'''<li><a href="~/{href}" class="{cur.strip()}">Products {ic("chev", sw="2")}</a>
         <div class="mega"><div class="mega-list">{prod_links}</div>
-          <div class="mega-feat"><div><span class="eyebrow" style="color:#c9bdff">Platform</span><h4>One connected platform</h4><p>Every module shares the same data from day one. Start with one, add the rest as you grow.</p></div>{tlink("Compare all products","~/products.html")}</div></div></li>'''
+          <div class="mega-feat"><div><span class="eyebrow" style="color:#c7d2fe">Platform</span><h4>One connected platform</h4><p>Every module shares the same data from day one. Start with one, add the rest as you grow.</p></div>{tlink("Compare all products","~/products.html")}</div></div></li>'''
         elif label == 'Industries':
             menu += f'<li><a href="~/{href}" class="{cur.strip()}">Industries {ic("chev", sw="2")}</a><div class="mega sm"><div class="mega-list">{ind_links}<a href="~/industries.html"><span class="ic">{ic("right")}</span><span><b>All industries</b><span>See how we fit your trade</span></span></a></div></div></li>'
         else:
@@ -282,7 +282,7 @@ def page(path, title, desc, body, current='', extra_head=''):
 </head>
 <body>
 <a href="#main" class="sr">Skip to content</a>
-<div class="veil" aria-hidden="true"><i></i><i></i>{LOGO('#fff','#a998ff')}</div>
+<div class="veil" aria-hidden="true"><i></i><i></i>{LOGO('#fff','#a5b4fc')}</div>
 <div class="progress" aria-hidden="true"></div>
 
 <header class="nav">
@@ -339,7 +339,8 @@ def page(path, title, desc, body, current='', extra_head=''):
         f.write(fix(doc))
 
 # ------------------------------------------------------------------ shared blocks
-def page_hero(crumbs, eyebrow, title, lead, ctas, side='', silk='violet', shift='0', short=False, art=''):
+def page_hero(crumbs, eyebrow, title, lead, ctas, side='', silk='violet', shift='0', short=False, art='', accent=None):
+    accent = f' data-accent-from="{accent}"' if accent is not None else ''
     cr = ' <span>/</span> '.join([f'<a href="{h}">{l}</a>' for l, h in crumbs[:-1]] + [f'<span aria-current="page">{crumbs[-1][0]}</span>'])
     return f'''<div class="ph-wrap"><section class="ph{' short' if short else ''} on-dark" data-enter>
   <canvas class="gl" data-silk="{silk}" data-shift="{shift}"></canvas>
@@ -348,7 +349,7 @@ def page_hero(crumbs, eyebrow, title, lead, ctas, side='', silk='violet', shift=
     <div>
       <nav class="crumbs lift" aria-label="Breadcrumb">{cr}</nav>
       <span class="eyebrow lift">{eyebrow}</span>
-      <h1 class="split" style="margin-top:1.1rem">{title}</h1>
+      <h1 class="split" style="margin-top:1.1rem"{accent}>{title}</h1>
       <p class="lead lift">{lead}</p>
       <div class="btns lift">{ctas}</div>
     </div>
@@ -366,7 +367,7 @@ def cta_band(title='See FlexiNex running on your processes.', lead='A 30-minute 
     href = '~/contact.html' + (f'?modules={mods}' if mods else '')
     return f'''<section class="sec-sm"><div class="cta-card r-clip">
   <canvas class="gl" data-silk="violet" data-shift=".5"></canvas>
-  <div><span class="eyebrow" style="color:#c9bdff">Book a demo</span><h2>{title}</h2><p class="lead">{lead}</p></div>
+  <div><span class="eyebrow" style="color:#c7d2fe">Book a demo</span><h2>{title}</h2><p class="lead">{lead}</p></div>
   <div class="side">{btn("Book a demo", href, "light")}<small>Or call {CONTACT["phone1"]} · {CONTACT["phone2"]}</small></div>
 </div></section>'''
 
@@ -397,7 +398,7 @@ MODAL = f'''<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-
 def home():
     dash = f'''<div class="laptop" id="laptop"><div class="rise"><div class="bezel"><div class="screen" id="screen"><div class="screen-in" id="screenIn">
   <div class="d-mac"><b>FlexiNex</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><div class="r"><span id="macDate">Mon Dec 14</span><span id="macTime">9:41 AM</span></div></div>
-  <div class="d-head"><div class="lg">{LOGO('#fff','#a998ff').replace('<svg','<svg width="26" height="20"')}FLEXINEX</div>Organization: <span class="d-sel">Your Company Pvt. Ltd.</span> Module: <span class="d-sel">ERP</span><div class="d-search">Search orders, items, employees…</div><div class="ic"><span>?</span><span class="d-av">FN</span></div></div>
+  <div class="d-head"><div class="lg">{LOGO('#fff','#a5b4fc').replace('<svg','<svg width="26" height="20"')}FLEXINEX</div>Organization: <span class="d-sel">Your Company Pvt. Ltd.</span> Module: <span class="d-sel">ERP</span><div class="d-search">Search orders, items, employees…</div><div class="ic"><span>?</span><span class="d-av">FN</span></div></div>
   <div class="d-body"><div class="d-rail"><span class="on"></span><span></span><span></span><span></span></div><div>
     <div class="d-tabs"><span>Home</span><span class="on" data-v="0">Business Dashboard</span><span data-v="1">Sales Orders</span><span data-v="2">Payroll</span><span>Assets</span></div>
     <div class="d-area">
@@ -407,11 +408,11 @@ def home():
       <div class="d-row">
         <div class="d-p"><h6>Revenue vs Expenses <span>Monthly · ₹ Lakhs</span></h6>
           <svg viewBox="0 0 600 200" preserveAspectRatio="none" style="flex:1;width:100%"><g stroke="#f0f0f4"><line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="90" x2="600" y2="90"/><line x1="0" y1="140" x2="600" y2="140"/></g>
-          <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4f1df0" stop-opacity=".18"/><stop offset="1" stop-color="#4f1df0" stop-opacity="0"/></linearGradient></defs>
+          <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4f46e5" stop-opacity=".18"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/></linearGradient></defs>
           <path d="M0 150 C50 140 70 120 110 118 S170 130 210 104 S280 80 320 86 S400 64 440 58 S520 40 600 30 L600 200 L0 200Z" fill="url(#ga)"/>
-          <path class="d-line" d="M0 150 C50 140 70 120 110 118 S170 130 210 104 S280 80 320 86 S400 64 440 58 S520 40 600 30" fill="none" stroke="#4f1df0" stroke-width="2.5"/>
-          <path class="d-line" d="M0 170 C60 166 90 158 130 156 S200 150 240 140 S310 136 350 128 S430 122 470 112 S540 108 600 100" fill="none" stroke="#f0a684" stroke-width="2.5"/></svg></div>
-        <div class="d-p"><h6><span style="color:#1b1b24;font-weight:600;font-size:14px" id="dBarsT">Stock by warehouse</span><span>%</span></h6><div id="dBars"></div></div>
+          <path class="d-line" d="M0 150 C50 140 70 120 110 118 S170 130 210 104 S280 80 320 86 S400 64 440 58 S520 40 600 30" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+          <path class="d-line" d="M0 170 C60 166 90 158 130 156 S200 150 240 140 S310 136 350 128 S430 122 470 112 S540 108 600 100" fill="none" stroke="#dc143c" stroke-width="2.5"/></svg></div>
+        <div class="d-p"><h6><span style="color:#171a35;font-weight:600;font-size:14px" id="dBarsT">Stock by warehouse</span><span>%</span></h6><div id="dBars"></div></div>
         <div class="d-p"><h6>Recent activity <span>Today</span></h6><table class="d-tbl">
           <tr><td>SO-2481 · Sales order</td><td><span class="st g">Dispatched</span></td></tr><tr><td>PO-1177 · Raw material</td><td><span class="st v">Approval</span></td></tr>
           <tr><td>GRN-0932 · Stores</td><td><span class="st g">Posted</span></td></tr><tr><td>INV-5520 · Customer</td><td><span class="st o">Due today</span></td></tr><tr><td>LV-0211 · Leave</td><td><span class="st v">Review</span></td></tr></table></div>
@@ -450,7 +451,7 @@ def home():
     builder = f'''<section class="sec"><div class="wrap">
   <div class="head-row"><div><span class="eyebrow r">Build your stack</span><h2 class="h2 r">What does your team need to manage?</h2></div><p class="lead r">Select everything that applies. We'll show which modules cover it — then book a demo of exactly that.</p></div>
   <div class="builder"><div class="needs r">{needs}</div>
-    <div class="result r"><span class="eyebrow" style="color:#c9bdff">Your FlexiNex setup</span><h3>Recommended modules</h3><div class="rmods">{rmods}</div><p class="note" id="rNote"></p>{btn("Request a demo","~/contact.html","light").replace('<a ','<a id="rGo" ')}</div></div>
+    <div class="result r"><span class="eyebrow" style="color:#c7d2fe">Your FlexiNex setup</span><h3>Recommended modules</h3><div class="rmods">{rmods}</div><p class="note" id="rNote"></p>{btn("Request a demo","~/contact.html","light").replace('<a ','<a id="rGo" ')}</div></div>
 </div></section>'''
 
     cards = ''.join(proj_card(i,p) for i,p in enumerate(PROJECTS))
@@ -459,7 +460,7 @@ def home():
     <div class="hs-meta"><div class="hs-count"><b id="hsNow">01</b> / <span id="hsAll">{len(PROJECTS):02d}</span></div><div class="hs-bar" id="hsBar"><i></i></div>
     <div class="hs-nav"><button class="circ" id="hsPrev" aria-label="Previous project">{ic("left", sw="2")}</button><button class="circ" id="hsNext" aria-label="Next project">{ic("right", sw="2")}</button></div></div></div>
   <div class="hs-track" id="hsTrack">
-    <div class="pc intro" style="background:#4f1df0 url('~/assets/img/art/intro.svg') center top/cover no-repeat"><h3>Every implementation is a custom fit.</h3><p style="color:rgba(255,255,255,.82);margin-top:.8rem">Scroll to see how FlexiNex connects ERP, HRMS, CRM and assets for different businesses. Click any project for details.</p><p class="sample" style="color:rgba(255,255,255,.6)">Sample projects — replace with real case studies.</p></div>
+    <div class="pc intro" style="background:#4f46e5 url('~/assets/img/art/intro.svg') center top/cover no-repeat"><h3>Every implementation is a custom fit.</h3><p style="color:rgba(255,255,255,.82);margin-top:.8rem">Scroll to see how FlexiNex connects ERP, HRMS, CRM and assets for different businesses. Click any project for details.</p><p class="sample" style="color:rgba(255,255,255,.6)">Sample projects — replace with real case studies.</p></div>
     {cards}
     <div class="pc end"><h3>Your project could be next.</h3><p>See every project, filter by industry and module.</p>{btn("View all projects","~/projects.html","sm")}</div>
   </div></div></section>'''
@@ -472,9 +473,9 @@ def home():
     body = f'''<section class="hero-wrap" id="heroWrap"><div class="hero-card on-dark" data-enter>
   <canvas class="gl" data-silk="violet"></canvas>
   <div class="hero-copy" id="heroCopy">
-    <div class="mk lift">{LOGO('#fff','#a998ff')}</div>
+    <div class="mk lift">{LOGO('#fff','#a5b4fc')}</div>
     <div class="eb lift">Connected ERP for growing businesses</div>
-    <h1 class="split">Flexible Solutions. Smarter Technology.</h1>
+    <h1 class="split" data-accent-from="2">Flexible Solutions. Smarter Technology.</h1>
     <p class="lift">ERP, HRMS, CRM and asset management — one connected platform, shaped around how your team works.</p>
     <div class="btns lift" style="justify-content:center">{btn("Book a demo","~/contact.html")}<a href="#products" class="btn-o">Explore products</a></div>
   </div>
@@ -575,7 +576,7 @@ def projects_page():
 def about_page():
     pr = ''.join(f'<div class="card spot r"><span class="ic">{ic(k)}</span><h3>{t}</h3><p>{d}</p></div>' for t,d,k in PRINCIPLES)
     body = page_hero([('Home','~/index.html'),('About us','')],'About FlexiNex','Flexible solutions. Smarter technology.','We are a Chennai team building connected ERP, HRMS, CRM and asset management software for growing businesses — and staying with our clients long after go-live.',
-        btn('Work with us','~/contact.html','light') + '<a href="#principles" class="btn-o">Our principles</a>', silk='aurora', shift='.6', short=True, art='platform') + f'''
+        btn('Work with us','~/contact.html','light') + '<a href="#principles" class="btn-o">Our principles</a>', silk='aurora', shift='.6', short=True, art='platform', accent=2) + f'''
 <section class="sec"><div class="wrap"><span class="eyebrow r">Our story</span>
   <p class="statement" data-words style="margin-top:1.6rem">Growing businesses outgrow spreadsheets long before they can afford rigid, one-size-fits-all software. We build connected systems that fit how each team actually works — and grow with it.</p></div></section>
 <section class="sec dark pt-host"><div class="pt-gl" data-particles data-size="2" aria-hidden="true"></div><div class="wrap">
@@ -634,7 +635,7 @@ def contact_page():
     <a class="scard r" href="mailto:{CONTACT["email"]}"><span class="ic">{ic("mail")}</span><span><small>Email</small><b>{CONTACT["email"]}</b></span></a>
     <a class="scard r" href="tel:{CONTACT["tel1"]}"><span class="ic">{ic("phone")}</span><span><small>Sales enquiries</small><b>{CONTACT["phone1"]} · {CONTACT["phone2"]}</b></span></a>
     <a class="scard r" href="#visit"><span class="ic">{ic("pin")}</span><span><small>Office</small><b>{CONTACT["address"]}</b></span></a>
-    <div class="scard dk r"><span class="eyebrow" style="color:#c9bdff">What happens next</span>
+    <div class="scard dk r"><span class="eyebrow" style="color:#c7d2fe">What happens next</span>
       <ol><li>We review your request and get back to you.</li><li>A short call to understand your process.</li><li>A tailored demo with the team that builds FlexiNex.</li><li>A written scope before any work begins.</li></ol></div>
   </aside>
 </div></section>

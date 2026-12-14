@@ -71,7 +71,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); clos
 
 /* ---------- text split + entrance ---------- */
 $$('.split').forEach(el => {
-  el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="transition-delay:${.25 + i * .08}s">${esc(w)}</span>`).join(' ');
+  const ac = el.dataset.accentFrom ? +el.dataset.accentFrom : 1e9;
+  el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => `<span class="w${i >= ac ? ' ac' : ''}" style="transition-delay:${.25 + i * .08}s">${esc(w)}</span>`).join(' ');
 });
 addEventListener('load', () => {
   revealPage();

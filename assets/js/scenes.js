@@ -70,8 +70,8 @@ void main(){
   if (uBg > .5) {
     vec2 q = (p - vec2(0.0, .35)) * vec2(.55, 1.0);
     float g = smoothstep(1.35, 0.0, length(q));
-    col = mix(vec3(.012, .01, .03), vec3(.2, .06, .78), pow(g, 1.4));
-    col += vec3(.1, .03, .35) * smoothstep(.9, 0.0, length(q * 1.6)) * .5;
+    col = mix(vec3(.055, .06, .14), vec3(.25, .23, .82), pow(g, 1.4));
+    col += vec3(.12, .11, .42) * smoothstep(.9, 0.0, length(q * 1.6)) * .5;
   }
 
   float s = uShift;
@@ -88,11 +88,11 @@ void main(){
 const fullVert = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 
 const PALETTES = {
-  violet: ['#3a14d0', '#9d8bff', '#f2b69a'],
-  indigo: ['#2b2fd8', '#8fa7ff', '#f5c7b0'],
-  plum:   ['#5a16c9', '#c39bff', '#ffb59a'],
-  teal:   ['#2a2fc0', '#7fd6e6', '#f2c5a5'],
-  aurora: ['#3b18d4', '#b1a1ff', '#9fe1d4']
+  violet: ['#4338ca', '#a5b4fc', '#ef4b6c'],
+  indigo: ['#4338ca', '#a5b4fc', '#ef4b6c'],
+  plum:   ['#4338ca', '#a5b4fc', '#ef4b6c'],
+  teal:   ['#3730a3', '#a5b4fc', '#ef4b6c'],
+  aurora: ['#4338ca', '#a5b4fc', '#ef4b6c']
 };
 
 export function initSilk(canvas) {
@@ -185,31 +185,31 @@ export function initNetwork(el) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
   const camera = new THREE.PerspectiveCamera(30, W() / H(), .1, 100);
-  scene.add(new THREE.HemisphereLight('#ffffff', '#d9d2ff', .9));
+  scene.add(new THREE.HemisphereLight('#ffffff', '#c7d2fe', .9));
   const key = new THREE.DirectionalLight('#ffffff', 1.6); key.position.set(-4, 6, 6); scene.add(key);
-  const rim = new THREE.DirectionalLight('#c9b8ff', 1.2); rim.position.set(5, 2, -4); scene.add(rim);
+  const rim = new THREE.DirectionalLight('#a5b4fc', 1.2); rim.position.set(5, 2, -4); scene.add(rim);
 
   const world = new THREE.Group(); scene.add(world);
 
   /* materials */
-  const glass = (tint = '#efeaff', att = '#b8a4ff') => new THREE.MeshPhysicalMaterial({
+  const glass = (tint = '#eef0ff', att = '#a5b4fc') => new THREE.MeshPhysicalMaterial({
     color: tint, metalness: 0, roughness: .06, transmission: 1, thickness: .8, ior: 1.45,
     clearcoat: 1, clearcoatRoughness: .05, attenuationColor: new THREE.Color(att), attenuationDistance: 1.6,
     iridescence: .35, iridescenceIOR: 1.3, specularIntensity: 1, envMapIntensity: 1.3 });
-  const glossy = (stops) => new THREE.MeshPhysicalMaterial({ map: gradTex(stops), roughness: .18, metalness: .05,
-    clearcoat: 1, clearcoatRoughness: .08, sheen: .6, sheenColor: new THREE.Color('#ffd0ff'), envMapIntensity: 1.1 });
-  const GRAD = ['#3d5bff', '#6a3dff', '#b23df0', '#ff6ad5'];
+  const glossy = (stops, ang) => new THREE.MeshPhysicalMaterial({ map: gradTex(stops, 512, 256, ang), roughness: .18, metalness: .05,
+    clearcoat: 1, clearcoatRoughness: .08, sheen: .6, sheenColor: new THREE.Color('#ffd6de'), envMapIntensity: 1.1 });
+  const GRAD = ['#4338ca', '#4f46e5', '#8e2ca8', '#dc143c'];
 
   /* core sphere on glass pedestal */
   const core = new THREE.Group(); world.add(core);
-  const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.25, 96, 96), glossy(GRAD));
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.25, 96, 96), glossy(SPH, 'h'));
   sphere.rotation.z = -.5; core.add(sphere);
-  const ped1 = new THREE.Mesh(new THREE.CylinderGeometry(1.85, 1.9, .09, 96), glass('#f5f2ff', '#cfc4ff')); ped1.position.y = -1.42;
-  const ped2 = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.5, .09, 96), glass('#f5f2ff', '#cfc4ff')); ped2.position.y = -1.3;
-  const pedGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#c34df5'), transparent: true, opacity: .45, depthWrite: false }));
+  const ped1 = new THREE.Mesh(new THREE.CylinderGeometry(1.85, 1.9, .09, 96), glass('#f5f6ff', '#c7d2fe')); ped1.position.y = -1.42;
+  const ped2 = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.5, .09, 96), glass('#f5f6ff', '#c7d2fe')); ped2.position.y = -1.3;
+  const pedGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#dc143c'), transparent: true, opacity: .45, depthWrite: false }));
   pedGlow.scale.set(5, 1.6, 1); pedGlow.position.y = -1.5;
   core.add(ped1, ped2, pedGlow);
-  const coreHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#8a5cff'), transparent: true, opacity: .35, depthWrite: false }));
+  const coreHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#6366f1'), transparent: true, opacity: .35, depthWrite: false }));
   coreHalo.scale.set(5.4, 5.4, 1); coreHalo.position.z = -1; core.add(coreHalo);
 
   /* module objects */
@@ -217,7 +217,7 @@ export function initNetwork(el) {
   function addObj(i, pos, build) {
     const g = new THREE.Group(); g.position.copy(pos); world.add(g);
     const inner = new THREE.Group(); g.add(inner); build(inner);
-    const shadow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#9a7cff'), transparent: true, opacity: .22, depthWrite: false }));
+    const shadow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#818cf8'), transparent: true, opacity: .22, depthWrite: false }));
     shadow.scale.set(2.2, .55, 1); shadow.position.y = -1.0; g.add(shadow);
     objs[i] = { i, g, inner, base: pos.clone(), pulse: 0, hit: null };
   }
@@ -226,7 +226,7 @@ export function initNetwork(el) {
   // 0 ERP — stacked layers
   addObj(0, new THREE.Vector3(-3.9, 1.55, 0), g => {
     for (let k = 0; k < 3; k++) {
-      const m = new THREE.Mesh(RB(1.5, .16, 1.15, .08), glass(k === 1 ? '#e6ddff' : '#efeaff', '#9d86ff'));
+      const m = new THREE.Mesh(RB(1.5, .16, 1.15, .08), glass(k === 1 ? '#e0e7ff' : '#eef0ff', '#818cf8'));
       m.position.y = k * .3 - .3; g.add(m);
       const edge = new THREE.Mesh(RB(1.42, .03, 1.07, .015), glossy(GRAD)); edge.position.y = k * .3 - .3 - .055; g.add(edge);
     }
@@ -235,31 +235,31 @@ export function initNetwork(el) {
   // 1 HRMS — glass tile with profile orb
   addObj(1, new THREE.Vector3(3.9, 1.55, 0), g => {
     g.add(new THREE.Mesh(RB(1.45, 1.45, .4, .26), glass()));
-    const orb = new THREE.Mesh(new THREE.SphereGeometry(.42, 48, 48), glossy(GRAD)); orb.position.set(0, .05, 0); g.add(orb);
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(.42, 48, 48), glossy(SPH, 'h')); orb.position.set(0, .05, 0); g.add(orb);
     g.rotation.set(.1, -.35, 0);
   });
   // 2 CRM — glass card with list bars
   addObj(2, new THREE.Vector3(3.9, -1.45, 0), g => {
     g.add(new THREE.Mesh(RB(1.8, 1.25, .16, .14), glass()));
     [.32, 0, -.32].forEach((y, k) => {
-      const dot = new THREE.Mesh(new THREE.SphereGeometry(.07, 24, 24), glossy(k ? ['#c9c0ff', '#e4dfff'] : ['#38d3ff', '#6a8bff'])); dot.position.set(-.62, y, .1); g.add(dot);
-      const bar = new THREE.Mesh(RB(k ? .85 : 1.05, .12, .06, .06), glossy(k ? ['#c9c0ff', '#ded8ff'] : GRAD)); bar.position.set(k ? -.05 : .05, y, .1); g.add(bar);
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(.07, 24, 24), glossy(k ? ['#c7d2fe', '#e0e7ff'] : ['#a5b4fc', '#6366f1'])); dot.position.set(-.62, y, .1); g.add(dot);
+      const bar = new THREE.Mesh(RB(k ? .85 : 1.05, .12, .06, .06), glossy(k ? ['#c7d2fe', '#e0e7ff'] : GRAD)); bar.position.set(k ? -.05 : .05, y, .1); g.add(bar);
     });
     g.rotation.set(-.08, -.45, 0);
   });
   // 3 Assets — glass ring with tag cube
   addObj(3, new THREE.Vector3(-3.9, -1.45, 0), g => {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.62, .2, 48, 96), glossy(['#5a6bff', '#8a4dff', '#d24df0', '#6a8bff']));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.62, .2, 48, 96), glossy(['#4f46e5', '#6366f1', '#b4234f', '#6366f1']));
     g.add(ring);
-    const cube = new THREE.Mesh(RB(.42, .42, .42, .08), glass('#f2eeff', '#a08aff')); g.add(cube);
+    const cube = new THREE.Mesh(RB(.42, .42, .42, .08), glass('#f5f6ff', '#818cf8')); g.add(cube);
     g.rotation.set(.25, .6, 0);
   });
   // 4 Shared database — glass cylinder stack
   addObj(4, new THREE.Vector3(0, 3.35, -.3), g => {
     for (let k = 0; k < 3; k++) {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .26, 64), glass(k === 1 ? '#e4dcff' : '#f1edff', '#8f78ff'));
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .26, 64), glass(k === 1 ? '#e0e7ff' : '#f5f6ff', '#818cf8'));
       m.position.y = k * .32 - .32; g.add(m);
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(.6, .6, .04, 64), glossy(['#6a8bff', '#a04df0'])); band.position.y = k * .32 - .32 - .15; g.add(band);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(.6, .6, .04, 64), glossy(['#6366f1', '#a04df0'])); band.position.y = k * .32 - .32 - .15; g.add(band);
     }
     g.rotation.x = .28;
   });
@@ -274,16 +274,16 @@ export function initNetwork(el) {
     const c1 = start.clone().add(new THREE.Vector3(dir.x * .9, i === 4 ? .4 : 0, .2));
     const c2 = stop.clone().add(new THREE.Vector3(-dir.x * .9, i === 4 ? -.4 : 0, .2));
     const curve = new THREE.CubicBezierCurve3(start, c1, c2, stop);
-    const mat = new THREE.MeshPhysicalMaterial({ color: '#7d3cf0', emissive: '#5b1df0', emissiveIntensity: .25, roughness: .3, clearcoat: 1 });
+    const mat = new THREE.MeshPhysicalMaterial({ color: '#4f46e5', emissive: '#4f46e5', emissiveIntensity: .25, roughness: .3, clearcoat: 1 });
     const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, .028, 10, false), mat);
     world.add(tube);
-    [start, stop].forEach(p => { const k = new THREE.Mesh(RB(.2, .2, .2, .05), glass('#ffffff', '#b9a6ff')); k.position.copy(p); world.add(k); });
+    [start, stop].forEach(p => { const k = new THREE.Mesh(RB(.2, .2, .2, .05), glass('#ffffff', '#a5b4fc')); k.position.copy(p); world.add(k); });
     return { curve, mat };
   });
 
   /* floating particles */
   const motes = [];
-  const MOTE = [['#38d3ff', '#6a8bff'], ['#d24df0', '#ff7ad9'], ['#8a6bff', '#b9a6ff']];
+  const MOTE = [['#a5b4fc', '#6366f1'], ['#b4234f', '#ef4b6c'], ['#6366f1', '#a5b4fc']];
   for (let k = 0; k < 14; k++) {
     const m = new THREE.Mesh(new THREE.SphereGeometry(.06 + Math.random() * .05, 20, 20), glossy(MOTE[k % 3]));
     m.position.set((Math.random() - .5) * 11, (Math.random() - .5) * 6.5 + .5, -1 - Math.random() * 1.5);
@@ -293,7 +293,7 @@ export function initNetwork(el) {
   /* packets */
   const packets = [];
   const pkLayer = document.createElement('div'); pkLayer.className = 'net-pk-layer'; el.appendChild(pkLayer);
-  const beadMat = () => new THREE.SpriteMaterial({ map: glowTex('#ffffff'), color: '#e9e2ff', transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending });
+  const beadMat = () => new THREE.SpriteMaterial({ map: glowTex('#ffffff'), color: '#e0e7ff', transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending });
   function spawn(f) {
     const [from, to, cap] = f; if (!objs[from] || !objs[to]) return;
     const a = wires[from].curve.getPoints(30).reverse(), b = wires[to].curve.getPoints(30);
@@ -423,51 +423,52 @@ export function initNetwork(el) {
 /* ---------------------------------------------------------
    3. GLASS HERO OBJECTS — one per product, platform sphere elsewhere
    --------------------------------------------------------- */
-const GRAD2 = ['#3d5bff', '#6a3dff', '#b23df0', '#ff6ad5'];
+const SPH = ['#4338ca', '#4f46e5', '#8e2ca8', '#dc143c', '#8e2ca8', '#4f46e5', '#4338ca'];
+const GRAD2 = ['#4338ca', '#4f46e5', '#8e2ca8', '#dc143c'];
 function kit() {
-  const glass = (tint = '#efeaff', att = '#b8a4ff') => new THREE.MeshPhysicalMaterial({
+  const glass = (tint = '#eef0ff', att = '#a5b4fc') => new THREE.MeshPhysicalMaterial({
     color: tint, roughness: .06, transmission: 1, thickness: .8, ior: 1.45, clearcoat: 1, clearcoatRoughness: .05,
     attenuationColor: new THREE.Color(att), attenuationDistance: 1.6, iridescence: .35, iridescenceIOR: 1.3, envMapIntensity: 1.4 });
-  const glossy = (stops = GRAD2) => new THREE.MeshPhysicalMaterial({ map: gradTex(stops), roughness: .18, metalness: .05,
-    clearcoat: 1, clearcoatRoughness: .08, sheen: .6, sheenColor: new THREE.Color('#ffd0ff'), envMapIntensity: 1.1 });
+  const glossy = (stops = GRAD2, ang) => new THREE.MeshPhysicalMaterial({ map: gradTex(stops, 512, 256, ang), roughness: .18, metalness: .05,
+    clearcoat: 1, clearcoatRoughness: .08, sheen: .6, sheenColor: new THREE.Color('#ffd6de'), envMapIntensity: 1.1 });
   const RB = (w, h, d, r = .12) => new RoundedBoxGeometry(w, h, d, 6, r);
   return { glass, glossy, RB };
 }
 const BUILD = {
   erp(g, { glass, glossy, RB }) {
     for (let k = 0; k < 4; k++) {
-      const m = new THREE.Mesh(RB(2.2, .22, 1.7, .1), glass(k % 2 ? '#e6ddff' : '#efeaff', '#9d86ff')); m.position.y = k * .42 - .63; m.userData.layer = k; g.add(m);
+      const m = new THREE.Mesh(RB(2.2, .22, 1.7, .1), glass(k % 2 ? '#e0e7ff' : '#eef0ff', '#818cf8')); m.position.y = k * .42 - .63; m.userData.layer = k; g.add(m);
       const e = new THREE.Mesh(RB(2.1, .04, 1.6, .02), glossy()); e.position.y = k * .42 - .63 - .08; e.userData.layer = k; g.add(e);
     }
     g.rotation.set(.5, -.65, .08);
   },
   hrms(g, { glass, glossy, RB }) {
     g.add(new THREE.Mesh(RB(2.1, 2.1, .5, .38), glass()));
-    const orb = new THREE.Mesh(new THREE.SphereGeometry(.62, 64, 64), glossy()); orb.position.y = 0; g.add(orb); g.userData.orb = orb;
+    const orb = new THREE.Mesh(new THREE.SphereGeometry(.62, 64, 64), glossy(SPH, 'h')); orb.position.y = 0; g.add(orb); g.userData.orb = orb;
     g.rotation.set(.1, -.4, 0);
   },
   crm(g, { glass, glossy, RB }) {
     g.add(new THREE.Mesh(RB(2.5, 1.75, .2, .18), glass()));
     [.48, .05, -.38].forEach((y, k) => {
-      const dot = new THREE.Mesh(new THREE.SphereGeometry(.1, 24, 24), glossy(k ? ['#c9c0ff', '#e4dfff'] : ['#38d3ff', '#6a8bff'])); dot.position.set(-.85, y, .14); g.add(dot);
-      const bar = new THREE.Mesh(RB(k ? 1.2 : 1.5, .16, .08, .08), glossy(k ? ['#c9c0ff', '#ded8ff'] : GRAD2)); bar.position.set(k ? -.06 : .1, y, .14); bar.userData.bar = k; g.add(bar);
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(.1, 24, 24), glossy(k ? ['#c7d2fe', '#e0e7ff'] : ['#a5b4fc', '#6366f1'])); dot.position.set(-.85, y, .14); g.add(dot);
+      const bar = new THREE.Mesh(RB(k ? 1.2 : 1.5, .16, .08, .08), glossy(k ? ['#c7d2fe', '#e0e7ff'] : GRAD2)); bar.position.set(k ? -.06 : .1, y, .14); bar.userData.bar = k; g.add(bar);
     });
     g.rotation.set(-.08, -.45, 0);
   },
   'asset-management'(g, { glass, glossy, RB }) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.95, .3, 48, 120), glossy(['#5a6bff', '#8a4dff', '#d24df0', '#6a8bff'])); g.add(ring); g.userData.ring = ring;
-    const cube = new THREE.Mesh(RB(.62, .62, .62, .12), glass('#f2eeff', '#a08aff')); g.add(cube); g.userData.cube = cube;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.95, .3, 48, 120), glossy(['#4f46e5', '#6366f1', '#b4234f', '#6366f1'])); g.add(ring); g.userData.ring = ring;
+    const cube = new THREE.Mesh(RB(.62, .62, .62, .12), glass('#f5f6ff', '#818cf8')); g.add(cube); g.userData.cube = cube;
     g.rotation.set(.3, .6, 0);
   },
   'enterprise-extensions'(g, { glass, glossy, RB }) {
-    g.add(new THREE.Mesh(RB(1.9, 1.9, 1.9, .3), glass('#f3efff', '#a691ff')));
+    g.add(new THREE.Mesh(RB(1.9, 1.9, 1.9, .3), glass('#f5f6ff', '#818cf8')));
     const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(.48, .15, 160, 24), glossy()); g.add(knot); g.userData.knot = knot;
     g.rotation.set(.45, .7, 0);
   },
   platform(g, { glass, glossy }) {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(1.25, 96, 96), glossy()); s.rotation.z = -.5; g.add(s); g.userData.orb = s;
-    const p1 = new THREE.Mesh(new THREE.CylinderGeometry(1.85, 1.9, .09, 96), glass('#f5f2ff', '#cfc4ff')); p1.position.y = -1.42;
-    const p2 = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.5, .09, 96), glass('#f5f2ff', '#cfc4ff')); p2.position.y = -1.3;
+    const s = new THREE.Mesh(new THREE.SphereGeometry(1.25, 96, 96), glossy(SPH, 'h')); s.rotation.z = -.5; g.add(s); g.userData.orb = s;
+    const p1 = new THREE.Mesh(new THREE.CylinderGeometry(1.85, 1.9, .09, 96), glass('#f5f6ff', '#c7d2fe')); p1.position.y = -1.42;
+    const p2 = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.5, .09, 96), glass('#f5f6ff', '#c7d2fe')); p2.position.y = -1.3;
     g.add(p1, p2);
   }
 };
@@ -481,9 +482,9 @@ function baseRenderer(el, exposure = 1.05) {
 function envScene(r) {
   const s = new THREE.Scene();
   s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
-  s.add(new THREE.HemisphereLight('#ffffff', '#d9d2ff', .9));
+  s.add(new THREE.HemisphereLight('#ffffff', '#c7d2fe', .9));
   const k = new THREE.DirectionalLight('#ffffff', 1.6); k.position.set(-4, 6, 6); s.add(k);
-  const rim = new THREE.DirectionalLight('#c9b8ff', 1.4); rim.position.set(5, 2, -4); s.add(rim);
+  const rim = new THREE.DirectionalLight('#a5b4fc', 1.4); rim.position.set(5, 2, -4); s.add(rim);
   return s;
 }
 // shared pointer + scroll state
@@ -501,11 +502,11 @@ export function initGlassHero(el) {
   const obj = new THREE.Group(); holder.add(obj);
   (BUILD[type] || BUILD.platform)(obj, K);
   const baseRot = obj.rotation.clone();
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#8a5cff'), transparent: true, opacity: .45, depthWrite: false }));
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#6366f1'), transparent: true, opacity: .45, depthWrite: false }));
   halo.scale.set(6.5, 6.5, 1); halo.position.z = -2; scene.add(halo);
   // orbiting motes
   const motes = [];
-  const MOTE = [['#38d3ff', '#6a8bff'], ['#d24df0', '#ff7ad9'], ['#8a6bff', '#b9a6ff']];
+  const MOTE = [['#a5b4fc', '#6366f1'], ['#b4234f', '#ef4b6c'], ['#6366f1', '#a5b4fc']];
   for (let k = 0; k < 7; k++) {
     const m = new THREE.Mesh(new THREE.SphereGeometry(.07 + Math.random() * .05, 20, 20), K.glossy(MOTE[k % 3]));
     scene.add(m); motes.push({ m, r: 2.2 + Math.random() * .9, a: Math.random() * 6.28, s: .15 + Math.random() * .2, y: (Math.random() - .5) * 2.4 });
@@ -576,7 +577,7 @@ export function initParticles(el) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('aRand', new THREE.BufferAttribute(rnd, 1));
   const u = { uTime: { value: 0 }, uScroll: { value: 0 }, uMouse: { value: new THREE.Vector2() }, uSize: { value: el.dataset.size ? +el.dataset.size : 2.4 },
-    uA: { value: new THREE.Color(el.dataset.a || '#6a3dff') }, uB: { value: new THREE.Color(el.dataset.b || '#f0b69c') } };
+    uA: { value: new THREE.Color(el.dataset.a || '#4f46e5') }, uB: { value: new THREE.Color(el.dataset.b || '#ef4b6c') } };
   scene.add(new THREE.Points(geo, new THREE.ShaderMaterial({ uniforms: u, vertexShader: ptVert, fragmentShader: ptFrag, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
   new ResizeObserver(() => { renderer.setSize(el.clientWidth, el.clientHeight); camera.aspect = el.clientWidth / el.clientHeight; camera.updateProjectionMatrix(); }).observe(el);
   let visible = true; new IntersectionObserver(([en]) => visible = en.isIntersecting).observe(el);
@@ -615,7 +616,7 @@ const wvFrag = /* glsl */`
 varying float vA; varying float vH;
 void main(){
   float d = length(gl_PointCoord - .5); if (d > .5) discard;
-  vec3 c = mix(vec3(.31,.11,.94), vec3(.75,.42,.95), smoothstep(-.4, .6, vH));
+  vec3 c = mix(vec3(.31,.27,.9), vec3(.86,.08,.24), smoothstep(-.2, .9, vH));
   gl_FragColor = vec4(c, smoothstep(.5, .1, d) * vA * .7);
 }`;
 export function initWave(el) {
