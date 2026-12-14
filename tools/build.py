@@ -180,9 +180,16 @@ PROJECTS = [
 for n, pr in enumerate(PROJECTS): pr['art'] = f'assets/img/art/project-{n+1}.svg'
 
 INDUSTRIES = [
- dict(id='manufacturing',name='Manufacturing',icon='factory',short='Production planning, BOMs, quality and plant-wise costing.',
-  chal=['Stock and costing kept separately per plant','Production delays from material shortages','Month-end consolidation takes days'],
-  solv=['BOM-based production with material planning','Plant-wise warehouses with live stock','Consolidated accounts updated as you work'],mods=['erp','hrms','asset-management']),
+ dict(id='manufacturing',name='Manufacturing',icon='factory',short='Shop-floor visibility, BOM revisions, lot traceability, yield and machine capacity.',
+  intro='Manufacturers need to see what is happening on the floor while it happens. FlexiNex connects production, inventory, quality and costing so planners, supervisors and finance work from the same live picture — across plants and product lines.',
+  caps=[('Shop-floor visibility','Live status of every work order, operation and machine, so supervisors see delays as they happen.','scan'),
+        ('BOM & revisions','Multi-level bills of material with revision control, so every order is built to the right version.','flow'),
+        ('Lot genealogy & traceability','Trace each finished lot back to its raw-material batches and forward to the customer.','link'),
+        ('Yield optimisation','Compare planned and actual consumption, scrap and output to find and fix losses.','grow'),
+        ('Machine capacity planning','Schedule work against real machine and shift capacity to avoid bottlenecks.','gear'),
+        ('Plant-wise costing','Material, labour and overhead costs per order, product and plant, posted to accounts.','ledger')],
+  chal=['No live view of work orders and machines on the floor','Wrong BOM versions reaching production','Lots that cannot be traced back to raw-material batches','Hidden scrap and yield losses','Overloaded machines and missed delivery dates'],
+  solv=['Shop-floor dashboards updated as work is booked','Revision-controlled BOMs linked to every order','Lot genealogy from supplier batch to customer dispatch','Planned vs actual yield and scrap tracking','Capacity-based scheduling by machine and shift'],mods=['erp','hrms','asset-management']),
  dict(id='distribution',name='Trading & Distribution',icon='bag',short='Multi-warehouse stock, orders, dispatch and collections.',
   chal=['Orders arrive through many channels','No single view of stock across warehouses','Collections tracked in spreadsheets'],
   solv=['CRM quotations that convert to orders','Multi-warehouse inventory with transfers','Receivables ageing and follow-up reminders'],mods=['erp','crm']),
@@ -420,10 +427,10 @@ def home():
       </div></div></div></div></div></div></div></div></div>'''
 
     facts = f'''<section class="sec-sm" style="padding-bottom:0"><div class="wrap"><div class="facts">
-  <div class="fact r"><span class="n" data-count="5">5</span><p><b>Connected modules</b>ERP, HRMS, CRM, Assets &amp; Extensions</p></div>
-  <div class="fact r"><span class="n" data-count="1">1</span><p><b>Shared database</b>One version of the truth</p></div>
-  <div class="fact r"><span class="ic">{ic("pin")}</span><p><b>Built in Chennai</b>Direct access to the team</p></div>
-  <div class="fact r"><span class="ic">{ic("grow")}</span><p><b>Start with one</b>Add modules as you grow</p></div>
+  <div class="fact r"><span class="n" data-count="5">5</span><p><b>Connected modules</b></p></div>
+  <div class="fact r"><span class="n" data-count="1">1</span><p><b>Unified database</b></p></div>
+  <div class="fact r"><span class="n wd">Flexible</span><p><b>Built around your business</b></p></div>
+  <div class="fact r"><span class="n wd">Scalable</span><p><b>Ready for what's next</b></p></div>
 </div></div></section>'''
 
     conn_mods = PRODUCTS[:4]
@@ -543,6 +550,8 @@ def industries_page():
     names = {p['slug']:(p['name'] if p['slug']!='erp' else 'ERP') for p in PRODUCTS}
     blocks = ''.join(f'''<article class="ind-block r" id="{i["id"]}">
   <div class="hd"><span class="ic">{ic(i["icon"])}</span><div><h2>{i["name"]}</h2><p class="muted">{i["short"]}</p></div></div>
+  {f'<p class="ind-intro">{i["intro"]}</p>' if i.get("intro") else ''}
+  {('<div class="ind-caps">' + ''.join(f'<div class="cap"><span class="ic">{ic(k)}</span><div><b>{t}</b><span>{d}</span></div></div>' for t,d,k in i["caps"]) + '</div>') if i.get("caps") else ''}
   <div class="chal"><h4>Common challenges</h4><ul>{''.join(f"<li>{ic('x', sw='2.2')}{c}</li>" for c in i["chal"])}</ul></div>
   <div class="solv"><h4>How FlexiNex helps</h4><ul>{''.join(f"<li>{ic('check', sw='2.4')}{s}</li>" for s in i["solv"])}</ul></div>
   <div class="foot"><div><h4 style="margin-bottom:.6rem">Recommended modules</h4><div class="mchips">{''.join(f'<a href="~/products/{m}.html">{names[m]}</a>' for m in i["mods"])}</div></div>
