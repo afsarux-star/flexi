@@ -459,7 +459,7 @@ def home():
     builder = f'''<section class="sec"><div class="wrap">
   <div class="head-row"><div><span class="eyebrow r">Build your stack</span><h2 class="h2 r">What does your team need to manage?</h2></div><p class="lead r">Select everything that applies. We'll show which modules cover it — then book a demo of exactly that.</p></div>
   <div class="builder"><div class="needs r">{needs}</div>
-    <div class="result r"><span class="eyebrow" style="color:#c7d2fe">Your FlexiNex setup</span><h3>Recommended modules</h3><div class="rmods">{rmods}</div><p class="note" id="rNote"></p>{btn("Request a demo","~/contact.html","light").replace('<a ','<a id="rGo" ')}</div></div>
+    <div class="result r"><canvas class="gl" data-aurora aria-hidden="true"></canvas><span class="eyebrow" style="color:#c7d2fe">Your FlexiNex setup</span><h3>Recommended modules</h3><div class="rmods">{rmods}</div><p class="note" id="rNote"></p>{btn("Request a demo","~/contact.html","light").replace('<a ','<a id="rGo" ')}</div></div>
 </div></section>'''
 
     cards = ''.join(proj_card(i,p) for i,p in enumerate(PROJECTS))

@@ -728,6 +728,60 @@ export function initTransition() {
   };
 }
 
+/* ---------------------------------------------------------
+   7. AURORA — flowing mesh gradient for dark cards
+   --------------------------------------------------------- */
+const auroraFrag = /* glsl */`
+precision highp float;
+uniform float uTime; uniform vec2 uRes; uniform vec2 uMouse; uniform float uLight; uniform float uEnergy; varying vec2 vUv;
+float hh(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+vec2 blob(float t, float a, float b, float c){ return vec2(.5 + .42 * sin(t * a + c), .5 + .38 * cos(t * b + c * 1.7)); }
+void main(){
+  vec2 uv = vUv; float ar = uRes.x / uRes.y;
+  vec2 q = vec2(uv.x * ar, uv.y);
+  float t = uTime * .22;
+  vec3 navy = vec3(.09, .1, .21), indigo = vec3(.31, .27, .9), deep = vec3(.17, .16, .5), crimson = vec3(.86, .08, .24);
+  vec3 col = navy;
+  vec2 b1 = blob(t, 1.0, .8, 0.0); b1.x *= ar;
+  vec2 b2 = blob(t, .7, 1.1, 2.1); b2.x *= ar;
+  vec2 b3 = blob(t, .9, .6, 4.2); b3.x *= ar;
+  float e = .7 + uEnergy * .6;
+  col = mix(col, indigo, smoothstep(.75, 0.0, distance(q, b1)) * .75 * e);
+  col = mix(col, deep, smoothstep(.9, 0.0, distance(q, b2)) * .8);
+  col += crimson * smoothstep(.55, 0.0, distance(q, b3)) * (.16 + uEnergy * .14);
+  vec2 m = vec2(uMouse.x * ar, uMouse.y);
+  col += indigo * smoothstep(.6, 0.0, distance(q, m)) * .35 * uLight;
+  col *= mix(.8, 1.0, smoothstep(1.2, .2, distance(uv, vec2(.5, .55))));
+  col += (hh(uv * uRes + uTime) - .5) * .03;
+  gl_FragColor = vec4(col, 1.0);
+}`;
+export function initAurora(canvas) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
+  renderer.setPixelRatio(Math.min(DPR, 1.5));
+  const scene = new THREE.Scene(), cam = new THREE.Camera();
+  const u = { uTime: { value: Math.random() * 10 }, uRes: { value: new THREE.Vector2(1, 1) }, uMouse: { value: new THREE.Vector2(.7, .8) }, uLight: { value: 0 }, uEnergy: { value: 0 } };
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: u, vertexShader: fullVert, fragmentShader: auroraFrag, depthTest: false })));
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); u.uRes.value.set(w, h); };
+  new ResizeObserver(size).observe(canvas); size();
+  const host = canvas.parentElement, target = new THREE.Vector2(.7, .8); let lightT = 0;
+  host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); target.set((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height); lightT = 1; });
+  host.addEventListener('pointerleave', () => lightT = 0);
+  let visible = true; new IntersectionObserver(([en]) => visible = en.isIntersecting).observe(canvas);
+  let last = performance.now();
+  canvas.style.opacity = 0; canvas.style.transition = 'opacity 1.2s cubic-bezier(.22,.8,.24,1)';
+  (function loop(now) {
+    requestAnimationFrame(loop);
+    if (!visible) { last = now; return; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!reduce) u.uTime.value += dt;
+    u.uMouse.value.lerp(target, .06); u.uLight.value += (lightT - u.uLight.value) * .05;
+    const on = host.querySelectorAll('.rmod.on').length, all = host.querySelectorAll('.rmod').length || 1;
+    u.uEnergy.value += (on / all - u.uEnergy.value) * .04;
+    renderer.render(scene, cam);
+    if (canvas.style.opacity === '0') canvas.style.opacity = 1;
+  })(last);
+}
+
 function glowTex(hex) {
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -753,6 +807,7 @@ if (hasGL()) {
   lazy('[data-glass]', initGlassHero, 'glass');
   lazy('[data-particles]', initParticles, 'particles');
   lazy('[data-wave]', initWave, 'wave');
+  lazy('canvas[data-aurora]', initAurora, 'aurora');
 } else {
   document.documentElement.classList.add('no-gl');
 }

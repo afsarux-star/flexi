@@ -345,7 +345,7 @@ h1,h2,h3,h4,h5{font-family:var(--display);font-weight:400;letter-spacing:-.022em
 .need[aria-pressed="true"] .box{background:var(--violet);border-color:var(--violet)}
 .need[aria-pressed="true"] .box svg{opacity:1;transform:none}
 .result{background:var(--ink);color:#fff;border-radius:26px;padding:28px 30px;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate}
-.result::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-180px;top:-200px;background:radial-gradient(circle,rgba(79,70,229,.9),transparent 70%);z-index:-1}
+.result:not(:has(canvas.gl[style]))::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-180px;top:-200px;background:radial-gradient(circle,rgba(79,70,229,.9),transparent 70%);z-index:-1}
 .result h3{font-size:1.6rem;margin:.5rem 0 1.1rem}
 .rmods{display:flex;flex-direction:column;gap:8px;margin-bottom:1.2rem}
 .rmod{display:flex;align-items:center;gap:12px;padding:9px 12px;font-size:.95rem;border-radius:14px;border:1px solid var(--line-d);color:#8d8fa3;transition:all .45s var(--ease)}
@@ -794,3 +794,6 @@ a.scard:hover{transform:translateX(4px)}
 .veil-gl{position:absolute;inset:0;width:100%!important;height:100%!important}
 .veil.veil-on img{transition:opacity .45s ease .05s,transform .9s var(--ease)}
 .veil.veil-on.out img{opacity:0;transform:translateY(-24px) scale(.96)}
+
+.result .rmod{background:rgba(23,26,53,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.result .rmod.on{background:rgba(79,70,229,.28)}
