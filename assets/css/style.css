@@ -736,3 +736,14 @@ a.scard:hover{transform:translateX(4px)}
 .wave-gl{position:absolute;inset:0}
 .foot-wave .wordmark{position:absolute;left:0;right:0;bottom:-.06em;text-align:center;pointer-events:none;-webkit-text-stroke:1px rgba(79,70,229,.25)}
 @media (max-width:860px){.ph-art{display:none}.glass-hero{height:240px;margin:-10px 0 -50px}}
+
+/* ---------- brand logo (image) ---------- */
+.brand .logo{height:54px;width:auto;display:block;transition:height .35s}
+.nav.solid .brand .logo{height:46px}
+.brand .logo-full{height:78px;width:auto;display:block}
+.veil img{position:relative;width:200px;height:auto;transition:opacity .4s}
+.veil.out img{opacity:0}
+.hero-copy .mk{width:auto}
+.hero-copy .mk img{height:46px;width:auto;display:block;margin:0 auto}
+.d-head .lg img{height:38px;width:auto;display:block}
+@media (max-width:560px){.brand .logo{height:42px}.brand .logo-full{height:66px}}
