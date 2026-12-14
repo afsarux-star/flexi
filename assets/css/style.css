@@ -310,7 +310,7 @@ h1,h2,h3,h4,h5{font-family:var(--display);font-weight:400;letter-spacing:-.022em
 .net-hint svg{width:15px;height:15px}
 
 /* ---------- product tabs ---------- */
-.ptabs{display:flex;gap:4px;background:#fff;padding:5px;border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;box-shadow:0 0 0 1px var(--line);margin-bottom:22px;scrollbar-width:none;position:relative}
+.ptabs{display:flex;gap:4px;background:#fff;padding:5px;border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;box-shadow:0 0 0 1px var(--line);margin:0 auto 22px;scrollbar-width:none;position:relative}
 .ptabs::-webkit-scrollbar{display:none}
 .ptab{border:0;background:transparent;padding:.75rem 1.3rem;border-radius:999px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;position:relative;z-index:1;transition:color .3s}
 .ptab.on{color:#fff}
