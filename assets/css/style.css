@@ -797,3 +797,7 @@ a.scard:hover{transform:translateX(4px)}
 
 .result .rmod{background:rgba(23,26,53,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .result .rmod.on{background:rgba(79,70,229,.28)}
+
+/* architecture-stack labels */
+.net-label.stack{font-size:.82rem;padding:.4rem .8rem;transition:background .35s,color .35s,box-shadow .35s}
+.net-label.stack.on{box-shadow:0 10px 24px -10px rgba(79,70,229,.6)}

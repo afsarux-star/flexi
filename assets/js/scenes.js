@@ -161,22 +161,21 @@ export function initSilk(canvas) {
 }
 
 /* ---------------------------------------------------------
-   2. NETWORK — glass "connected platform" scene
-   A glossy gradient sphere (the FlexiNex platform) on a glass
-   pedestal, wired to glass objects for each module and the shared
-   database. Data beads travel along the wires with captions; a live
-   feed logs each event. Selecting a module focuses its wire.
+   2. NETWORK — "architecture stack"
+   A solid indigo base (the unified database) with four product
+   screens layered above it: Assets, CRM, HRMS, ERP. The layers open
+   up as the section scrolls in; the selected module slides forward.
+   Data travels down a beam into the database and up into another
+   module, and each transfer is logged in the live-sync row.
    --------------------------------------------------------- */
 const FLOWS = [
-  // [from, to, caption]   0 ERP · 1 HRMS · 2 CRM · 3 Assets · 4 Database
+  // [from, to, caption]   0 ERP · 1 HRMS · 2 CRM · 3 Assets
   [1, 0, 'Payroll posted to ledger'],
   [2, 0, 'Quotation → sales order'],
   [3, 0, 'Depreciation posted to books'],
-  [0, 4, 'Invoice saved to shared database'],
   [0, 2, 'Invoice status → customer view'],
   [0, 3, 'Purchase → asset register'],
   [1, 3, 'Laptop issued to new joiner'],
-  [2, 4, 'New lead saved'],
   [0, 1, 'Expense claim approved'],
   [3, 1, 'Asset returned on exit']
 ];
@@ -190,251 +189,234 @@ function gradTex(stops, w = 512, h = 256, angle = 'diag') {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
+// a clean product "screen" drawn on canvas for the top of each layer
+function screenTex(title, kind, active) {
+  const W = 1024, H = 680, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const rr = (x, y, w, h, r, fill) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); };
+  rr(0, 0, W, H, 44, '#ffffff');
+  g.lineWidth = active ? 10 : 4; g.strokeStyle = active ? '#4f46e5' : '#e3e6f5'; g.beginPath(); g.roundRect(5, 5, W - 10, H - 10, 40); g.stroke();
+  // header
+  rr(48, 46, 64, 64, 16, active ? '#4f46e5' : '#eef0ff');
+  g.fillStyle = active ? '#fff' : '#4f46e5'; g.font = '600 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(title.slice(0, 1), 80, 79);
+  g.textAlign = 'left'; g.fillStyle = '#171a35'; g.font = '600 44px Inter, Arial, sans-serif'; g.fillText(title, 136, 80);
+  rr(W - 230, 56, 180, 44, 22, active ? '#fde7ec' : '#f5f6ff');
+  g.fillStyle = active ? '#dc143c' : '#8b8da0'; g.font = '600 24px Inter, Arial, sans-serif'; g.fillText(active ? '● Live' : 'Synced', W - 202, 79);
+  // KPI tiles (skeleton bars, no figures)
+  for (let k = 0; k < 3; k++) {
+    const x = 48 + k * 316; rr(x, 150, 292, 150, 22, '#f5f6ff');
+    rr(x + 26, 180, 110, 16, 8, '#c9cde6');
+    rr(x + 26, 222, 70 + ((k * 53 + kind * 31) % 120), 34, 10, k === 0 ? '#4f46e5' : (k === 1 ? '#171a35' : '#a5b4fc'));
+    rr(x + 26, 274, 180, 10, 5, '#e3e6f5');
+  }
+  // chart + list
+  rr(48, 330, 560, 300, 22, '#f5f6ff');
+  g.strokeStyle = '#4f46e5'; g.lineWidth = 7; g.lineJoin = 'round'; g.beginPath();
+  for (let i = 0; i <= 10; i++) { const x = 80 + i * 50, y = 560 - (Math.sin(i * .7 + kind) * .5 + .5) * 140 - i * 12; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke();
+  g.strokeStyle = '#ef4b6c'; g.lineWidth = 5; g.beginPath();
+  for (let i = 0; i <= 10; i++) { const x = 80 + i * 50, y = 590 - (Math.cos(i * .6 + kind) * .5 + .5) * 80 - i * 6; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke();
+  for (let r = 0; r < 4; r++) {
+    const y = 342 + r * 74; rr(636, y, 340, 60, 14, '#f5f6ff');
+    rr(660, y + 22, 150 + ((r * 41 + kind * 17) % 70), 16, 8, '#c9cde6');
+    rr(900, y + 18, 54, 24, 12, r === 1 ? '#fde7ec' : '#e4f5ed');
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
 export function initNetwork(el) {
   const names = JSON.parse(el.dataset.labels || '[]');           // ERP, HRMS, CRM, Asset Management
-  const ALL = [...names, 'Shared database'];
   const W = () => el.clientWidth, H = () => el.clientHeight;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(DPR, 1.6)); renderer.setSize(W(), H());
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.setPixelRatio(Math.min(DPR, 1.75)); renderer.setSize(W(), H());
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   el.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-  const camera = new THREE.PerspectiveCamera(30, W() / H(), .1, 100);
-  scene.add(new THREE.HemisphereLight('#ffffff', '#c7d2fe', .9));
-  const key = new THREE.DirectionalLight('#ffffff', 1.6); key.position.set(-4, 6, 6); scene.add(key);
-  const rim = new THREE.DirectionalLight('#a5b4fc', 1.2); rim.position.set(5, 2, -4); scene.add(rim);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+  scene.add(new THREE.HemisphereLight('#ffffff', '#c7d2fe', 1.0));
+  const key = new THREE.DirectionalLight('#ffffff', 1.4); key.position.set(-5, 9, 6); scene.add(key);
+  const camera = new THREE.PerspectiveCamera(28, W() / H(), .1, 100);
 
-  const world = new THREE.Group(); scene.add(world);
+  const stack = new THREE.Group(); scene.add(stack);
+  const RB = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 6, r);
+  const PW = 4.4, PD = 2.9;
 
-  /* materials */
-  const glass = (tint = '#eef0ff', att = '#a5b4fc') => new THREE.MeshPhysicalMaterial({
-    color: tint, metalness: 0, roughness: .06, transmission: 1, thickness: .8, ior: 1.45,
-    clearcoat: 1, clearcoatRoughness: .05, attenuationColor: new THREE.Color(att), attenuationDistance: 1.6,
-    iridescence: .35, iridescenceIOR: 1.3, specularIntensity: 1, envMapIntensity: 1.3 });
-  const glossy = (stops, ang) => new THREE.MeshPhysicalMaterial({ map: gradTex(stops, 512, 256, ang), roughness: .18, metalness: .05,
-    clearcoat: 1, clearcoatRoughness: .08, sheen: .6, sheenColor: new THREE.Color('#ffd6de'), envMapIntensity: 1.1 });
-  const GRAD = ['#4338ca', '#4f46e5', '#8e2ca8', '#dc143c'];
+  /* base: unified database */
+  const base = new THREE.Group(); stack.add(base);
+  const slab = new THREE.Mesh(RB(PW + .5, .5, PD + .5, .14), new THREE.MeshPhysicalMaterial({ map: gradTex(['#312e81', '#4f46e5', '#6366f1', '#4338ca']), roughness: .25, clearcoat: 1, clearcoatRoughness: .1 }));
+  base.add(slab);
+  // grid of light on the base top
+  const grid = new THREE.GridHelper(PW + .2, 16, '#a5b4fc', '#818cf8'); grid.position.y = .26; grid.material.transparent = true; grid.material.opacity = .35; grid.scale.z = (PD + .2) / (PW + .2); base.add(grid);
+  const baseGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#6366f1'), transparent: true, opacity: .45, depthWrite: false }));
+  baseGlow.scale.set(9, 4, 1); baseGlow.position.y = -.3; base.add(baseGlow);
 
-  /* core sphere on glass pedestal */
-  const core = new THREE.Group(); world.add(core);
-  const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.25, 96, 96), glossy(SPH, 'h'));
-  sphere.rotation.z = -.5; core.add(sphere);
-  const ped1 = new THREE.Mesh(new THREE.CylinderGeometry(1.85, 1.9, .09, 96), glass('#f5f6ff', '#c7d2fe')); ped1.position.y = -1.42;
-  const ped2 = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.5, .09, 96), glass('#f5f6ff', '#c7d2fe')); ped2.position.y = -1.3;
-  const pedGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#dc143c'), transparent: true, opacity: .45, depthWrite: false }));
-  pedGlow.scale.set(5, 1.6, 1); pedGlow.position.y = -1.5;
-  core.add(ped1, ped2, pedGlow);
-  const coreHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#6366f1'), transparent: true, opacity: .35, depthWrite: false }));
-  coreHalo.scale.set(5.4, 5.4, 1); coreHalo.position.z = -1; core.add(coreHalo);
-
-  /* module objects */
-  const objs = [];
-  function addObj(i, pos, build) {
-    const g = new THREE.Group(); g.position.copy(pos); world.add(g);
-    const inner = new THREE.Group(); g.add(inner); build(inner);
-    const shadow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#818cf8'), transparent: true, opacity: .22, depthWrite: false }));
-    shadow.scale.set(2.2, .55, 1); shadow.position.y = -1.0; g.add(shadow);
-    objs[i] = { i, g, inner, base: pos.clone(), pulse: 0, hit: null };
-  }
-  const RB = (w, h, d, r = .12) => new RoundedBoxGeometry(w, h, d, 6, r);
-
-  // 0 ERP — stacked layers
-  addObj(0, new THREE.Vector3(-3.9, 1.55, 0), g => {
-    for (let k = 0; k < 3; k++) {
-      const m = new THREE.Mesh(RB(1.5, .16, 1.15, .08), glass(k === 1 ? '#e0e7ff' : '#eef0ff', '#818cf8'));
-      m.position.y = k * .3 - .3; g.add(m);
-      const edge = new THREE.Mesh(RB(1.42, .03, 1.07, .015), glossy(GRAD)); edge.position.y = k * .3 - .3 - .055; g.add(edge);
-    }
-    g.rotation.set(.55, -.6, .1);
-  });
-  // 1 HRMS — glass tile with profile orb
-  addObj(1, new THREE.Vector3(3.9, 1.55, 0), g => {
-    g.add(new THREE.Mesh(RB(1.45, 1.45, .4, .26), glass()));
-    const orb = new THREE.Mesh(new THREE.SphereGeometry(.42, 48, 48), glossy(SPH, 'h')); orb.position.set(0, .05, 0); g.add(orb);
-    g.rotation.set(.1, -.35, 0);
-  });
-  // 2 CRM — glass card with list bars
-  addObj(2, new THREE.Vector3(3.9, -1.45, 0), g => {
-    g.add(new THREE.Mesh(RB(1.8, 1.25, .16, .14), glass()));
-    [.32, 0, -.32].forEach((y, k) => {
-      const dot = new THREE.Mesh(new THREE.SphereGeometry(.07, 24, 24), glossy(k ? ['#c7d2fe', '#e0e7ff'] : ['#a5b4fc', '#6366f1'])); dot.position.set(-.62, y, .1); g.add(dot);
-      const bar = new THREE.Mesh(RB(k ? .85 : 1.05, .12, .06, .06), glossy(k ? ['#c7d2fe', '#e0e7ff'] : GRAD)); bar.position.set(k ? -.05 : .05, y, .1); g.add(bar);
-    });
-    g.rotation.set(-.08, -.45, 0);
-  });
-  // 3 Assets — glass ring with tag cube
-  addObj(3, new THREE.Vector3(-3.9, -1.45, 0), g => {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.62, .2, 48, 96), glossy(['#4f46e5', '#6366f1', '#b4234f', '#6366f1']));
-    g.add(ring);
-    const cube = new THREE.Mesh(RB(.42, .42, .42, .08), glass('#f5f6ff', '#818cf8')); g.add(cube);
-    g.rotation.set(.25, .6, 0);
-  });
-  // 4 Shared database — glass cylinder stack
-  addObj(4, new THREE.Vector3(0, 3.35, -.3), g => {
-    for (let k = 0; k < 3; k++) {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .26, 64), glass(k === 1 ? '#e0e7ff' : '#f5f6ff', '#818cf8'));
-      m.position.y = k * .32 - .32; g.add(m);
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(.6, .6, .04, 64), glossy(['#6366f1', '#a04df0'])); band.position.y = k * .32 - .32 - .15; g.add(band);
-    }
-    g.rotation.x = .28;
-  });
-  objs[4].shadowless = true;
-
-  /* wires with glass connectors */
-  const wires = objs.map((o, i) => {
-    const end = o.base.clone();
-    const dir = end.clone().normalize();
-    const start = dir.clone().multiplyScalar(1.28); start.z += .15;
-    const stop = end.clone().sub(dir.clone().multiplyScalar(i === 4 ? .7 : 1.0)); stop.z += .1;
-    const c1 = start.clone().add(new THREE.Vector3(dir.x * .9, i === 4 ? .4 : 0, .2));
-    const c2 = stop.clone().add(new THREE.Vector3(-dir.x * .9, i === 4 ? -.4 : 0, .2));
-    const curve = new THREE.CubicBezierCurve3(start, c1, c2, stop);
-    const mat = new THREE.MeshPhysicalMaterial({ color: '#4f46e5', emissive: '#4f46e5', emissiveIntensity: .25, roughness: .3, clearcoat: 1 });
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, .028, 10, false), mat);
-    world.add(tube);
-    [start, stop].forEach(p => { const k = new THREE.Mesh(RB(.2, .2, .2, .05), glass('#ffffff', '#a5b4fc')); k.position.copy(p); world.add(k); });
-    return { curve, mat };
+  /* layers (bottom → top): Assets, CRM, HRMS, ERP */
+  const ORDER = [3, 2, 1, 0];
+  const layers = [];
+  const glassMat = () => new THREE.MeshPhysicalMaterial({ color: '#f4f5ff', roughness: .3, metalness: 0, clearcoat: 1, clearcoatRoughness: .1, transparent: true, opacity: 1 });
+  ORDER.forEach((mi, k) => {
+    const g = new THREE.Group(); stack.add(g);
+    const body = new THREE.Mesh(RB(PW, .14, PD, .1), glassMat()); g.add(body);
+    const texIdle = screenTex(names[mi], mi, false), texOn = screenTex(names[mi], mi, true);
+    const top = new THREE.Mesh(new THREE.PlaneGeometry(PW - .16, PD - .16), new THREE.MeshBasicMaterial({ map: texIdle, transparent: true, toneMapped: false }));
+    top.rotation.x = -Math.PI / 2; top.position.y = .075; g.add(top);
+    const edge = new THREE.Mesh(RB(PW + .04, .03, PD + .04, .1), new THREE.MeshBasicMaterial({ color: '#4f46e5', transparent: true, opacity: 0 }));
+    edge.position.y = -.08; g.add(edge);
+    layers[mi] = { mi, k, g, body, top, edge, texIdle, texOn, slide: 0, lift: 0 };
   });
 
-  /* floating particles */
-  const motes = [];
-  const MOTE = [['#a5b4fc', '#6366f1'], ['#b4234f', '#ef4b6c'], ['#6366f1', '#a5b4fc']];
-  for (let k = 0; k < 14; k++) {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(.06 + Math.random() * .05, 20, 20), glossy(MOTE[k % 3]));
-    m.position.set((Math.random() - .5) * 11, (Math.random() - .5) * 6.5 + .5, -1 - Math.random() * 1.5);
-    world.add(m); motes.push({ m, y: m.position.y, s: .5 + Math.random(), o: Math.random() * 6 });
-  }
+  /* beams: four light columns at the corners */
+  const corners = [[-PW / 2 + .25, -PD / 2 + .25], [PW / 2 - .25, -PD / 2 + .25], [-PW / 2 + .25, PD / 2 - .25], [PW / 2 - .25, PD / 2 - .25]];
+  const beams = corners.map(([x, z]) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1, 8), new THREE.MeshBasicMaterial({ color: '#6366f1', transparent: true, opacity: .45 }));
+    m.position.set(x, 0, z); stack.add(m); return m;
+  });
+
+  /* flowing particles inside beams */
+  const PN = 60, ppos = new Float32Array(PN * 3), pseed = Array.from({ length: PN }, (_, i) => ({ c: i % 4, o: Math.random(), s: .25 + Math.random() * .3 }));
+  const pgeo = new THREE.BufferGeometry(); pgeo.setAttribute('position', new THREE.BufferAttribute(ppos, 3));
+  const parts = new THREE.Points(pgeo, new THREE.PointsMaterial({ color: '#818cf8', size: .07, transparent: true, opacity: .9, depthWrite: false }));
+  stack.add(parts);
+
+  /* labels */
+  const tags = names.map(nm => { const s = document.createElement('span'); s.className = 'net-label stack'; s.textContent = nm; el.appendChild(s); return s; });
+  const baseTag = document.createElement('span'); baseTag.className = 'net-label core'; baseTag.innerHTML = '<b>Unified database</b>'; el.appendChild(baseTag);
 
   /* packets */
   const packets = [];
   const pkLayer = document.createElement('div'); pkLayer.className = 'net-pk-layer'; el.appendChild(pkLayer);
-  const beadMat = () => new THREE.SpriteMaterial({ map: glowTex('#ffffff'), color: '#e0e7ff', transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending });
   function spawn(f) {
-    const [from, to, cap] = f; if (!objs[from] || !objs[to]) return;
-    const a = wires[from].curve.getPoints(30).reverse(), b = wires[to].curve.getPoints(30);
-    const path = new THREE.CatmullRomCurve3([...a, ...b.slice(1)]);
-    const head = new THREE.Sprite(beadMat()); head.scale.set(.5, .5, 1); head.renderOrder = 5; world.add(head);
-    const core2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#7b3cff'), transparent: true, depthWrite: false, depthTest: false })); core2.scale.set(.28, .28, 1); core2.renderOrder = 6; world.add(core2);
+    const [from, to, cap] = f; const A = layers[from], B = layers[to]; if (!A || !B) return;
+    const corner = corners[(from + to) % 4];
+    const head = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#ffffff'), color: '#c7d2fe', transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+    head.scale.set(.6, .6, 1); head.renderOrder = 9; stack.add(head);
+    const dot = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#dc143c'), transparent: true, depthWrite: false, depthTest: false })); dot.scale.set(.26, .26, 1); dot.renderOrder = 10; stack.add(dot);
     const chip = document.createElement('span'); chip.className = 'net-pkt'; chip.textContent = cap; pkLayer.appendChild(chip);
-    packets.push({ path, head, core2, chip, t: 0, from, to, cap, mid: false });
-    objs[from].pulse = 1;
+    packets.push({ A, B, corner, head, dot, chip, t: 0, from, to, cap, mid: false });
   }
 
-  /* feed — one full-width row below the scene, latest event only */
+  /* feed (one row below the scene) */
   const feed = document.createElement('div'); feed.className = 'net-feed';
   feed.innerHTML = '<span class="nf-h"><i></i>Live sync</span><div class="nf-row"><span class="nf-wait">Waiting for the next update…</span></div>';
   el.after(feed);
   const row = feed.querySelector('.nf-row');
   function log(p) {
-    const it = document.createElement('div'); it.className = 'nf-item';
-    it.innerHTML = '<b></b><span></span><em></em>';
-    it.querySelector('b').textContent = `${ALL[p.from]} → ${ALL[p.to]}`;
+    const it = document.createElement('div'); it.className = 'nf-item'; it.innerHTML = '<b></b><span></span><em></em>';
+    it.querySelector('b').textContent = `${names[p.from]} → ${names[p.to]}`;
     it.querySelector('span').textContent = p.cap;
     it.querySelector('em').textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     [...row.children].forEach(c => { c.classList.add('out'); setTimeout(() => c.remove(), 450); });
     row.appendChild(it);
   }
 
-  /* labels */
-  const tags = ALL.map((nm, i) => { const s = document.createElement('span'); s.className = 'net-label' + (i === 4 ? ' db' : ''); s.textContent = nm; el.appendChild(s); return s; });
-  const coreTag = document.createElement('span'); coreTag.className = 'net-label core'; coreTag.innerHTML = '<b>FlexiNex platform</b>'; el.appendChild(coreTag);
-
   /* interaction */
-  let active = 0, hover = -1, dragging = false, lastX = 0, userYaw = 0, yawVel = 0, yaw = 0, idle = 0;
+  let active = 0, hover = -1, dragging = false, lastX = 0, userYaw = 0, yaw = 0, idle = 0, open = 0;
   const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(-5, -5);
   function setActive(i, emit) {
     active = i; tags.forEach((t, k) => t.classList.toggle('on', k === i));
+    layers.forEach(L => { L.top.material.map = L.mi === i ? L.texOn : L.texIdle; L.top.material.needsUpdate = true; });
     if (emit) el.dispatchEvent(new CustomEvent('net:select', { bubbles: true, detail: { index: i } }));
     const mine = FLOWS.filter(f => f[0] === i || f[1] === i); if (mine.length) spawn(mine[Math.floor(Math.random() * mine.length)]);
   }
   document.addEventListener('conn:select', e => setActive(e.detail.index, false));
   el.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; el.setPointerCapture(e.pointerId); });
-  el.addEventListener('pointerup', () => { dragging = false; idle = 0; if (hover > -1 && hover < 4) setActive(hover, true); });
+  el.addEventListener('pointerup', () => { dragging = false; idle = 0; if (hover > -1) setActive(hover, true); });
   el.addEventListener('pointermove', e => {
     const r = el.getBoundingClientRect();
     mouse.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-    if (dragging) { yawVel = (e.clientX - lastX) * .004; userYaw = Math.max(-.7, Math.min(.7, userYaw + yawVel)); lastX = e.clientX; }
+    if (dragging) { userYaw = Math.max(-.6, Math.min(.6, userYaw + (e.clientX - lastX) * .005)); lastX = e.clientX; }
   });
   el.addEventListener('pointerleave', () => mouse.set(-5, -5));
 
   function fit() {
     const aspect = W() / H(); camera.aspect = aspect;
-    const needW = 11.4, needH = 9.4;                       // scene extents to keep in view
-    const vFov = THREE.MathUtils.degToRad(camera.fov);
-    const dH = needH / 2 / Math.tan(vFov / 2), dW = needW / 2 / (Math.tan(vFov / 2) * aspect);
-    const d = Math.max(dH, dW);
-    camera.position.set(0, d * .12, d); camera.lookAt(0, .25, 0); camera.updateProjectionMatrix();
+    const d = 15.8 / Math.min(1, aspect * 1.05);
+    camera.position.set(d * .5, d * .52, d * .69); camera.lookAt(0, 1.75, 0); camera.updateProjectionMatrix();
   }
   new ResizeObserver(() => { renderer.setSize(W(), H()); fit(); }).observe(el); fit();
 
   let visible = true; new IntersectionObserver(([en]) => visible = en.isIntersecting).observe(el);
-  const clock = new THREE.Clock(), v = new THREE.Vector3();
+  const clock = new THREE.Clock(), v = new THREE.Vector3(), P = { x: 0, y: 0 };
+  const proj = (o, x, y, z) => { v.set(x, y, z); o.localToWorld(v); v.project(camera); P.x = (v.x * .5 + .5) * W(); P.y = (-v.y * .5 + .5) * H(); return P; };
   const place = (n, x, y) => { n.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px)`; };
-  const proj = (obj, out) => { obj.getWorldPosition(v); v.project(camera); out.x = (v.x * .5 + .5) * W(); out.y = (-v.y * .5 + .5) * H(); return out; };
-  const P = { x: 0, y: 0 };
-  let next = 1, fi = 0;
-  const hitTargets = objs.map(o => o.inner);
+  let next = 1.2, fi = 0;
+  const GAP0 = .45, GAP1 = .8, BASEY = 0;
 
   function loop() {
     requestAnimationFrame(loop);
     if (!visible) { clock.getDelta(); return; }
     const dt = Math.min(.05, clock.getDelta()), t = clock.elapsedTime; idle += dt;
-    if (!dragging) { userYaw *= .985; }
-    const tx = (mouse.x > -2 ? mouse.x : 0), ty = (mouse.y > -2 ? mouse.y : 0);
-    yaw += ((userYaw + tx * .12 + (reduce ? 0 : Math.sin(t * .2) * .06)) - yaw) * .06;
-    world.rotation.y = yaw;
-    world.rotation.x += ((-ty * .06) - world.rotation.x) * .05;
 
-    sphere.rotation.y = t * .25;
-    core.position.y = Math.sin(t * .9) * .06;
-    coreHalo.material.opacity = .3 + Math.sin(t * 1.4) * .05;
+    // open the stack as the section scrolls into view
+    const r = el.getBoundingClientRect();
+    const target = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .75)));
+    open += (target - open) * .06;
+    const gap = GAP0 + (GAP1 - GAP0) * open;
+
+    if (!dragging) userYaw *= .985;
+    const tx = mouse.x > -2 ? mouse.x : 0, ty = mouse.y > -2 ? mouse.y : 0;
+    yaw += ((userYaw + tx * .08 + (reduce ? 0 : Math.sin(t * .25) * .04)) - yaw) * .06;
+    stack.rotation.y = yaw; stack.rotation.x += ((-ty * .03) - stack.rotation.x) * .05;
+
+    // layers
+    layers.forEach(L => {
+      const on = L.mi === active, hv = L.mi === hover;
+      L.slide += ((on ? 1 : 0) - L.slide) * .08;
+      L.lift += ((hv && !on ? 1 : 0) - L.lift) * .12;
+      const y = BASEY + .55 + (L.k + 1) * gap + L.lift * .08 + Math.sin(t * 1.2 + L.k) * .02;
+      L.g.position.set(L.slide * .55, y, L.slide * .75);
+      L.g.rotation.x = -L.slide * .04;
+      L.edge.material.opacity = L.slide * .9;
+      L.body.material.opacity = on ? 1 : .92;
+      L.top.material.opacity = on || hv ? 1 : .94;
+    });
+    // beams span base → top layer
+    const topY = BASEY + .55 + 4 * gap;
+    beams.forEach(b => { b.scale.y = topY - .25; b.position.y = .25 + (topY - .25) / 2; b.material.opacity = .3 + Math.sin(t * 2 + b.position.x) * .08; });
+    pseed.forEach((p, i) => {
+      const [x, z] = corners[p.c]; const u = (p.o + t * p.s * (reduce ? 0 : 1)) % 1;
+      ppos[i * 3] = x; ppos[i * 3 + 1] = .25 + u * (topY - .25); ppos[i * 3 + 2] = z;
+    });
+    pgeo.attributes.position.needsUpdate = true;
+    baseGlow.material.opacity = .4 + Math.sin(t * 1.3) * .06;
 
     // auto events
     if (!reduce) { next -= dt; if (next <= 0 && packets.length < 2) {
       const pref = FLOWS.filter(f => f[0] === active || f[1] === active);
       const pool = Math.random() < .6 && pref.length ? pref : FLOWS;
-      spawn(pool[(fi++) % pool.length]); next = 1.7 + Math.random() * .6;
+      spawn(pool[(fi++) % pool.length]); next = 1.9 + Math.random() * .6;
     } }
-    if (!reduce && idle > 9) { idle = 0; setActive((active + 1) % 4, true); }
+    if (!reduce && idle > 8) { idle = 0; setActive((active + 1) % 4, true); }
+
+    // packets: down from source layer to the base, then up to the target layer
+    for (let k = packets.length - 1; k >= 0; k--) {
+      const p = packets[k]; p.t += dt / 2.6;
+      const u = Math.min(1, p.t), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      const [cx, cz] = p.corner, ya = p.A.g.position.y, yb = p.B.g.position.y;
+      const y = e < .5 ? ya + (.25 - ya) * (e / .5) : .25 + (yb - .25) * ((e - .5) / .5);
+      p.head.position.set(cx, y, cz); p.dot.position.copy(p.head.position);
+      if (!p.mid && e > .5) { p.mid = true; baseGlow.material.opacity = .8; }
+      proj(stack, cx, y, cz); place(p.chip, P.x, P.y - 26);
+      p.chip.style.opacity = u < .08 ? u / .08 : u > .9 ? (1 - u) / .1 : 1;
+      if (u >= 1) { log(p); stack.remove(p.head, p.dot); p.chip.remove(); packets.splice(k, 1); }
+    }
 
     // hover
     ray.setFromCamera(mouse, camera);
-    const hits = ray.intersectObjects(hitTargets, true);
-    hover = hits.length ? hitTargets.findIndex(g => { let o = hits[0].object; while (o) { if (o === g) return true; o = o.parent; } return false; }) : -1;
-    el.style.cursor = dragging ? 'grabbing' : (hover > -1 && hover < 4) ? 'pointer' : 'grab';
+    const hits = ray.intersectObjects(layers.map(L => L.body).concat(layers.map(L => L.top)));
+    hover = hits.length ? layers.find(L => L.body === hits[0].object || L.top === hits[0].object).mi : -1;
+    el.style.cursor = dragging ? 'grabbing' : hover > -1 ? 'pointer' : 'grab';
 
-    objs.forEach((o, i) => {
-      const on = i === active, hv = i === hover;
-      o.pulse *= .93;
-      const s = o.g.scale.x + (((on ? 1.12 : 1) + (hv ? .06 : 0) + o.pulse * .12) - o.g.scale.x) * .1;
-      o.g.scale.setScalar(s);
-      o.g.position.y = o.base.y + Math.sin(t * 1.1 + i * 1.3) * .1;
-      o.inner.rotation.y += ((on ? Math.sin(t * .8) * .25 : 0) - (o.inner.userData.ry || 0)) * .02; o.inner.userData.ry = o.inner.rotation.y;
-      const w = wires[i]; const target = on ? .9 : .2 + o.pulse * .6;
-      w.mat.emissiveIntensity += (target - w.mat.emissiveIntensity) * .1;
-      proj(o.g, P);
-      const k2 = Math.min(1, W() / 690), below = (i === 4 ? -78 : 78) * k2;
-      place(tags[i], Math.min(W() - 70, Math.max(70, P.x)), P.y + below * s);
-    });
-    proj(sphere, P); place(coreTag, P.x, P.y + 108 * Math.min(1, W() / 690));
+    // labels: to the left of each layer
+    const s = Math.min(1, W() / 690);
+    layers.forEach(L => { proj(L.g, -PW / 2, 0, PD / 2); const hw = tags[L.mi].offsetWidth / 2 + 12; place(tags[L.mi], Math.max(hw, P.x - 64 * s), P.y); });
+    proj(base, 0, -.3, PD / 2 + .25); place(baseTag, P.x, P.y + 26 * s);
 
-    motes.forEach(m => { m.m.position.y = m.y + Math.sin(t * m.s + m.o) * .25; });
-
-    for (let k = packets.length - 1; k >= 0; k--) {
-      const p = packets[k]; p.t += dt / 2.4;
-      const u = Math.min(1, p.t), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
-      p.path.getPoint(e, p.head.position); p.core2.position.copy(p.head.position);
-      if (!p.mid && e > .5) { p.mid = true; sphere.scale.setScalar(1.04); }
-      proj(p.head, P); place(p.chip, P.x, P.y - 24);
-      p.chip.style.opacity = u < .08 ? u / .08 : u > .9 ? (1 - u) / .1 : 1;
-      if (u >= 1) { objs[p.to].pulse = 1; log(p); world.remove(p.head, p.core2); p.chip.remove(); packets.splice(k, 1); }
-    }
-    sphere.scale.setScalar(sphere.scale.x + (1 - sphere.scale.x) * .08);
     renderer.render(scene, camera);
   }
   setActive(0); loop();
