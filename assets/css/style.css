@@ -631,7 +631,7 @@ a.scard:hover{transform:translateX(4px)}
 /* footer */
 .foot-cta{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;padding:70px 0;border-bottom:1px solid var(--line)}
 .foot-cta h3{font-size:clamp(1.8rem,3vw,2.6rem);max-width:20ch}
-.fgrid{display:grid;grid-template-columns:1.6fr repeat(4,minmax(0,1fr));gap:2.4rem;padding:60px 0}
+.fgrid{display:grid;grid-template-columns:1.4fr minmax(0,1fr) minmax(0,1fr) minmax(0,.75fr) minmax(0,1.35fr);gap:2.4rem;padding:60px 0}
 .fgrid p{color:var(--muted);margin-top:1.2rem;max-width:32ch;font-size:.95rem}
 .fgrid h6{font-family:var(--display);font-weight:500;font-size:1rem;margin-bottom:1.1rem}
 .fgrid ul{list-style:none;display:grid;gap:.7rem}

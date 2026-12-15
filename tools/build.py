@@ -8,6 +8,7 @@ It writes plain static HTML files (index.html, products/*.html, ...) and
 assets/js/data.js. The output needs no build step to host.
 """
 import json, os, html
+from urllib.parse import quote_plus
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
@@ -68,7 +69,7 @@ LOGO = lambda dark='#171a35', acc='#4f46e5': f'<svg viewBox="0 0 52 40" fill="no
 
 # ------------------------------------------------------------------ content
 CONTACT = dict(
-  address='Plot No. 1051, I Block, 35th Street, Anna Nagar 18th Main Road, Chennai – 600040',
+  address='Flat No. 2, Plot No. 1051, I Block, 35th Street, 18th Main Road, Anna Nagar, Chennai, Tamil Nadu 600040',
   email='sales@flexinextechnologies.com', phone1='70922 03304', phone2='98403 36165',
   tel1='+917092203304', tel2='+919840336165')
 
@@ -326,7 +327,7 @@ def page(path, title, desc, body, current='', extra_head=''):
       <div><h6>Products</h6><ul>{footer_prod}</ul></div>
       <div><h6>Industries</h6><ul>{footer_ind}</ul></div>
       <div><h6>Company</h6><ul><li><a href="~/about.html">About us</a></li><li><a href="~/projects.html">Projects</a></li><li><a href="~/about.html#process">How we work</a></li><li><a href="~/contact.html">Contact</a></li></ul></div>
-      <div><h6>Contact</h6><ul><li><a href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a></li><li><a href="tel:{CONTACT["tel1"]}">{CONTACT["phone1"]}</a></li><li><a href="tel:{CONTACT["tel2"]}">{CONTACT["phone2"]}</a></li><li><a href="~/contact.html#visit">Anna Nagar, Chennai</a></li></ul></div>
+      <div><h6>Contact</h6><ul><li><a href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a></li><li><a href="tel:{CONTACT["tel1"]}">{CONTACT["phone1"]}</a></li><li><a href="tel:{CONTACT["tel2"]}">{CONTACT["phone2"]}</a></li><li><a href="~/contact.html#visit">{CONTACT["address"]}</a></li></ul></div>
     </div>
     <div class="foot-wave" aria-hidden="true"><div class="wave-gl" data-wave></div><div class="wordmark">FLEXINEX</div></div>
     <div class="fbot"><span>© <span data-year>2026</span> FlexiNex Technologies. All rights reserved.</span><a href="#main" class="to-top">Back to top ↑</a></div>
@@ -610,8 +611,8 @@ def about_page():
     <p class="muted">{CONTACT["address"]}</p>
     <p><a href="mailto:{CONTACT["email"]}" class="tlink">{CONTACT["email"]}</a></p>
     <p class="muted">{CONTACT["phone1"]} · {CONTACT["phone2"]}</p>
-    <div class="btns">{btn("Get directions","https://www.google.com/maps/search/?api=1&query=" + CONTACT["address"].replace(" ","+"),"sm ink").replace('<a ','<a target="_blank" rel="noopener" ')}</div></div>
-  <iframe title="FlexiNex office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={CONTACT['address'].replace(' ','+')}&z=15&output=embed"></iframe>
+    <div class="btns">{btn("Get directions","https://www.google.com/maps/search/?api=1&query=" + quote_plus(CONTACT["address"]),"sm ink").replace('<a ','<a target="_blank" rel="noopener" ')}</div></div>
+  <iframe title="FlexiNex office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={quote_plus(CONTACT['address'])}&z=15&output=embed"></iframe>
 </div></div></section>
 {cta_band()}'''
     page('about.html','About us — FlexiNex Technologies','FlexiNex Technologies is a Chennai company building connected ERP, HRMS, CRM and asset management software for growing businesses.', body, current='about.html')
@@ -655,8 +656,8 @@ def contact_page():
 </div></section>
 <section class="sec-sm" id="visit"><div class="wrap"><div class="office r">
   <div class="oi"><span class="eyebrow">Visit us</span><h2 class="h3">FlexiNex Technologies, Chennai</h2><p class="muted">{CONTACT["address"]}</p>
-    <div class="btns">{btn("Get directions","https://www.google.com/maps/search/?api=1&query=" + CONTACT["address"].replace(" ","+"),"sm ink").replace('<a ','<a target="_blank" rel="noopener" ')}<button class="btn-o" data-copy="{CONTACT["address"]}" type="button">Copy address</button></div></div>
-  <iframe title="FlexiNex office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={CONTACT['address'].replace(' ','+')}&z=15&output=embed"></iframe>
+    <div class="btns">{btn("Get directions","https://www.google.com/maps/search/?api=1&query=" + quote_plus(CONTACT["address"]),"sm ink").replace('<a ','<a target="_blank" rel="noopener" ')}<button class="btn-o" data-copy="{CONTACT["address"]}" type="button">Copy address</button></div></div>
+  <iframe title="FlexiNex office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={quote_plus(CONTACT['address'])}&z=15&output=embed"></iframe>
 </div></div></section>
 {faq_block(FAQ_HOME[:3]+[FAQ_HOME[4]], title='Before you book.')}'''
     page('contact.html','Contact & book a demo — FlexiNex Technologies','Book a demo of FlexiNex ERP, HRMS, CRM or Asset Management. Call 70922 03304 or email sales@flexinextechnologies.com.', body, current='contact.html')
