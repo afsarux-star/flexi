@@ -95,7 +95,7 @@ $$('.r,.r-clip,.flow').forEach(el => {
 });
 
 /* ---------- magnetic buttons + spotlight cards ---------- */
-if (matchMedia('(pointer:fine)').matches && !reduce) {
+if (CUSTOM_CURSOR && matchMedia("(pointer:fine)").matches && !reduce) {
   $$('.btn').forEach(b => {
     b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .12}px,${(e.clientY - r.top - r.height / 2) * .2}px)`; });
     b.addEventListener('pointerleave', () => { b.style.transition = 'transform .6s cubic-bezier(.22,.8,.24,1)'; b.style.transform = ''; setTimeout(() => b.style.transition = '', 600); });
@@ -103,8 +103,9 @@ if (matchMedia('(pointer:fine)').matches && !reduce) {
 }
 $$('.card.spot').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); }));
 
-/* ---------- custom cursor (fine pointers, no reduced motion) ---------- */
-if (matchMedia('(pointer:fine)').matches && !reduce) {
+/* ---------- custom cursor: turned off (client prefers the default pointer). Set to true to bring it back. ---------- */
+const CUSTOM_CURSOR = false;
+if (CUSTOM_CURSOR && matchMedia("(pointer:fine)").matches && !reduce) {
   const root = document.documentElement, body = document.body;
   const dot = document.createElement('div'); dot.className = 'cur-dot';
   const ring = document.createElement('div'); ring.className = 'cur-ring'; ring.innerHTML = '<span></span>';
