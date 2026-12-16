@@ -25,8 +25,24 @@ window.FX = {
      "Quotations, sales orders, dispatch and invoicing linked end to end."
     ],
     [
-     "Production",
-     "Bills of material, work orders and job-wise cost tracking."
+     "Production planning",
+     "Plan production against orders, stock and capacity, with BOMs and work orders."
+    ],
+    [
+     "Production costing",
+     "Material, labour and overhead cost for every job and product."
+    ],
+    [
+     "Subcontracting",
+     "Send material to subcontractors and track what comes back, with charges."
+    ],
+    [
+     "Job work",
+     "Process customers' material on job work with full in/out tracking and billing."
+    ],
+    [
+     "Quality control",
+     "Inspections at receipt, in process and before dispatch, with rejection tracking."
     ],
     [
      "Reports & MIS",
@@ -256,12 +272,28 @@ window.FX = {
      "Tag and classify every asset with location, owner and value."
     ],
     [
-     "Issue & return",
-     "Assign assets to staff, departments or sites and track returns."
+     "Preventive maintenance",
+     "Planned servicing by calendar or usage, so machines stay running."
     ],
     [
-     "Maintenance",
-     "Preventive schedules, AMC contracts and breakdown logs."
+     "Breakdown maintenance",
+     "Log breakdowns, assign technicians and track downtime to closure."
+    ],
+    [
+     "Machine maintenance history",
+     "Every service, repair and part used, on one timeline per machine."
+    ],
+    [
+     "Spare parts management",
+     "Spares stock, reorder levels and consumption per machine."
+    ],
+    [
+     "Maintenance schedules",
+     "Calendar of upcoming jobs and AMC visits for every location."
+    ],
+    [
+     "Issue & return",
+     "Assign assets to staff, departments or sites and track returns."
     ],
     [
      "Depreciation",

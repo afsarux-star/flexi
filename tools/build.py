@@ -82,7 +82,11 @@ PRODUCTS = [
    ('Inventory','Multi-location stock, batches, reorder levels and transfers between warehouses.','box'),
    ('Purchase','Indents, purchase orders, GRN and multi-level approvals with vendor history.','cart'),
    ('Sales & billing','Quotations, sales orders, dispatch and invoicing linked end to end.','invoice'),
-   ('Production','Bills of material, work orders and job-wise cost tracking.','gear'),
+   ('Production planning','Plan production against orders, stock and capacity, with BOMs and work orders.','cal'),
+   ('Production costing','Material, labour and overhead cost for every job and product.','ledger'),
+   ('Subcontracting','Send material to subcontractors and track what comes back, with charges.','flow'),
+   ('Job work','Process customers\' material on job work with full in/out tracking and billing.','tool'),
+   ('Quality control','Inspections at receipt, in process and before dispatch, with rejection tracking.','shield'),
    ('Reports & MIS','Role-based dashboards and the report formats your team already uses.','chart'),
    ('Approvals','Configurable approval chains for purchases, expenses and discounts.','shield'),
    ('Audit trail','Every change is logged with who made it and when.','search')],
@@ -127,8 +131,12 @@ PRODUCTS = [
   intro='Track, assign, maintain and depreciate every asset across locations, from machines and vehicles to laptops and furniture.',
   features=[
    ('Asset register','Tag and classify every asset with location, owner and value.','tag'),
+   ('Preventive maintenance','Planned servicing by calendar or usage, so machines stay running.','cal'),
+   ('Breakdown maintenance','Log breakdowns, assign technicians and track downtime to closure.','wrench'),
+   ('Machine maintenance history','Every service, repair and part used, on one timeline per machine.','clock'),
+   ('Spare parts management','Spares stock, reorder levels and consumption per machine.','box'),
+   ('Maintenance schedules','Calendar of upcoming jobs and AMC visits for every location.','bell'),
    ('Issue & return','Assign assets to staff, departments or sites and track returns.','people'),
-   ('Maintenance','Preventive schedules, AMC contracts and breakdown logs.','wrench'),
    ('Depreciation','Automatic depreciation by method, posted to the books.','ledger'),
    ('Physical audit','Verification drives with tag scanning and variance reports.','scan'),
    ('Alerts','Warranty, insurance and renewal reminders before they lapse.','bell'),
@@ -225,6 +233,8 @@ PRINCIPLES = [
  ('Customer focus','We stay close after go-live, because the real work starts when your team uses the system.','people'),
  ('Clarity','Scope, timelines and responsibilities are agreed before any work starts.','search'),
  ('Continuous improvement','Every cycle, we review how the system is used and make it better with you.','grow')]
+
+BOXES = [('Production', 'erp', 'gear', 'ERP · Manufacturing', ['Planning', 'Costing', 'Subcontracting', 'Job work', 'Quality']), ('Maintenance Management', 'asset-management', 'wrench', 'Asset Management', ['Preventive maintenance', 'Breakdown maintenance', 'Machine maintenance history', 'Spare parts management', 'Maintenance schedules']), ('Attendance &amp; Payroll', 'hrms', 'clock', 'HRMS', ['Shifts &amp; biometric attendance', 'Leave &amp; overtime', 'Payroll processing', 'Statutory deductions', 'Payslips &amp; self-service'])]
 
 FAQ_HOME = [
  ('Can we start with just one module?','Yes. Most clients start with the module they need most — often ERP or HRMS — and switch on others later. Every module shares the same database, so nothing has to be migrated again.'),
@@ -449,10 +459,11 @@ def home():
 </div></section>'''
 
     products = f'''<section class="sec paper" id="products"><div class="wrap">
-  <div class="head-row"><div><span class="eyebrow r">Products</span><h2 class="h2 r">Software that fits how your business already works.</h2></div>
-    <p class="lead r">Start with the module you need today. Switch on the rest as you grow — everything shares the same data from day one.</p></div>
+  <div class="head-row"><div><span class="eyebrow r">Products</span><h2 class="h2 r" style="max-width:22ch">One Integrated Business Platform. Complete Operational Control.</h2></div>
+    <p class="lead r">Manage your entire business with integrated ERP, Manufacturing, HRMS, CRM and Asset Management solutions.</p></div>
   <div class="ptabs r" id="ptabs" role="tablist" aria-label="Products"></div>
   <div class="pstage r"><div class="pcopy" id="pcopy" role="tabpanel"></div><div class="pvis"><div class="mini" id="pmini"></div><div class="chip-float"><i></i>Synced across all modules</div></div></div>
+  <div class="pboxes">{''.join(f'<article class="pbox r"><div class="pb-h"><span class="ic">{ic(k)}</span><div><small>{tag}</small><h3>{t}</h3></div></div><ul>{"".join(f"<li>{ic('check', sw='2.4')}{x}</li>" for x in pts)}</ul><a href="~/products/{slug}.html#features" class="tlink">Explore {t.split(" ")[0]} {ic("right", sw="2")}</a></article>' for t,slug,k,tag,pts in BOXES)}</div>
 </div></section>'''
 
     NEEDS = [('Accounts, GST & billing','Ledgers, invoices, receivables','erp'),('Stock & warehouses','Inventory, transfers, reorder','erp'),
@@ -504,9 +515,9 @@ def products_page():
       <ul class="flist">{''.join(f"<li>{ic('check', sw='2.4')}{E(f[0])}</li>" for f in p["features"][:6])}</ul>
       <div class="btns">{btn("Explore " + p["short"], "~/" + p["url"], "sm ink")}{tlink("Book a demo", "~/contact.html?modules=" + p["slug"])}</div></div>
       <div class="pr-vis"><div class="mini" data-mini="{p["slug"]}"></div></div></article>''' for i,p in enumerate(PRODUCTS))
-    caps = [('Accounts & GST','erp'),('Inventory & warehouses','erp'),('Purchase & approvals','erp'),('Sales orders & invoicing','erp'),('Production & BOM','erp'),
+    caps = [('Accounts & GST','erp'),('Inventory & warehouses','erp'),('Purchase & approvals','erp'),('Sales orders & invoicing','erp'),('Production planning & costing','erp'),('Subcontracting & job work','erp'),('Quality control','erp'),
             ('Attendance & leave','hrms'),('Payroll','hrms'),('Employee self-service','hrms'),('Leads & follow-ups','crm'),('Quotations & pipeline','crm'),
-            ('Asset register & tagging','asset-management'),('AMC & maintenance','asset-management'),('Depreciation','asset-management'),('Custom workflows & integrations','enterprise-extensions')]
+            ('Asset register & tagging','asset-management'),('Preventive & breakdown maintenance','asset-management'),('Spare parts & maintenance schedules','asset-management'),('Depreciation','asset-management'),('Custom workflows & integrations','enterprise-extensions')]
     head = ''.join(f'<th>{p["short"]}</th>' for p in PRODUCTS)
     trs = ''.join(f'<tr><td>{c}</td>' + ''.join(f'<td>{"<span class=yes>"+ic("check", sw="3")+"</span>" if m==p["slug"] else "<span class=no-dot></span>"}</td>' for p in PRODUCTS) + '</tr>' for c,m in caps)
     body = page_hero([('Home','~/index.html'),('Products','')],'Products','One platform. Five connected modules.','Each module works on its own — and every module shares the same data. Start with what you need and switch on the rest when you are ready.',
