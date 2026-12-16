@@ -95,7 +95,7 @@ $$('.r,.r-clip,.flow').forEach(el => {
 });
 
 /* ---------- magnetic buttons + spotlight cards ---------- */
-if (CUSTOM_CURSOR && matchMedia("(pointer:fine)").matches && !reduce) {
+if (matchMedia('(pointer:fine)').matches && !reduce) {
   $$('.btn').forEach(b => {
     b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .12}px,${(e.clientY - r.top - r.height / 2) * .2}px)`; });
     b.addEventListener('pointerleave', () => { b.style.transition = 'transform .6s cubic-bezier(.22,.8,.24,1)'; b.style.transform = ''; setTimeout(() => b.style.transition = '', 600); });
