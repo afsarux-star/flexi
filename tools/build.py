@@ -252,6 +252,9 @@ DATA_JS = {
 # ------------------------------------------------------------------ layout
 NAV = [('Products','products.html'),('Industries','industries.html'),('Projects','projects.html'),('About us','about.html'),('Contact','contact.html')]
 
+def ind_href(i):
+    return '~/industries/manufacturing.html' if i['id'] == 'manufacturing' else f'~/industries.html#{i["id"]}'
+
 def btn(label, href, cls=''):
     return f'<a href="{href}" class="btn {cls}"><span class="l">{label}</span><span class="a">{ic("arrow", sw="2.2")}</span></a>'
 
@@ -263,7 +266,7 @@ def page(path, title, desc, body, current='', extra_head=''):
     R = '../' * depth
     fix = lambda s: s.replace('href="~/', f'href="{R}').replace('src="~/', f'src="{R}').replace("url('~/", f"url('{R}")
     prod_links = ''.join(f'<a href="~/{p["url"]}"><span class="ic">{ic(p["icon"])}</span><span><b>{p["label"]}</b><span>{E(p["tag"])}</span></span></a>' for p in PRODUCTS)
-    ind_links = ''.join(f'<a href="~/industries.html#{i["id"]}"><span class="ic">{ic(i["icon"])}</span><span><b>{i["name"]}</b><span>{E(i["short"])}</span></span></a>' for i in INDUSTRIES[:4])
+    ind_links = ''.join(f'<a href="{ind_href(i)}"><span class="ic">{ic(i["icon"])}</span><span><b>{i["name"]}</b><span>{E(i["short"])}</span></span></a>' for i in INDUSTRIES[:4])
     menu = ''
     for label, href in NAV:
         cur = ' cur' if current == href else ''
@@ -278,7 +281,7 @@ def page(path, title, desc, body, current='', extra_head=''):
     drawer = ''.join(f'<a class="big" href="~/{h}">{l} {ic("right", sw="1.6")}</a>' for l, h in NAV)
     drawer_subs = ''.join(f'<a href="~/{p["url"]}">{p["short"]}</a>' for p in PRODUCTS)
     footer_prod = ''.join(f'<li><a href="~/{p["url"]}">{p["name"] if p["slug"]!="erp" else "ERP"}</a></li>' for p in PRODUCTS)
-    footer_ind = ''.join(f'<li><a href="~/industries.html#{i["id"]}">{i["name"]}</a></li>' for i in INDUSTRIES[:5])
+    footer_ind = ''.join(f'<li><a href="{ind_href(i)}">{i["name"]}</a></li>' for i in INDUSTRIES[:5])
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -489,7 +492,7 @@ def home():
     <div class="pc end"><h3>Your project could be next.</h3><p>See every project, filter by industry and module.</p>{btn("View all projects","~/projects.html","sm")}</div>
   </div></div></section>'''
 
-    inds = ''.join(f'<a href="~/industries.html#{i["id"]}" class="ind"><span class="ar">{ic("arrow", sw="2")}</span><span class="ic">{ic(i["icon"])}</span><h3>{i["name"]}</h3><p>{i["short"]}</p></a>' for i in INDUSTRIES)
+    inds = ''.join(f'<a href="{ind_href(i)}" class="ind"><span class="ar">{ic("arrow", sw="2")}</span><span class="ic">{ic(i["icon"])}</span><h3>{i["name"]}</h3><p>{i["short"]}</p></a>' for i in INDUSTRIES)
     industries = f'''<section class="sec paper"><div class="wrap">
   <div class="head-row"><div><span class="eyebrow r">Industries</span><h2 class="h2 r">Configured for the way your industry runs.</h2></div><div class="r">{tlink("See all industries","~/industries.html")}</div></div>
   <div class="ind-grid r">{inds}</div></div></section>'''
@@ -571,7 +574,7 @@ def industries_page():
   <div class="chal"><h4>Common challenges</h4><ul>{''.join(f"<li>{ic('x', sw='2.2')}{c}</li>" for c in i["chal"])}</ul></div>
   <div class="solv"><h4>How FlexiNex helps</h4><ul>{''.join(f"<li>{ic('check', sw='2.4')}{s}</li>" for s in i["solv"])}</ul></div>
   <div class="foot"><div><h4 style="margin-bottom:.6rem">Recommended modules</h4><div class="mchips">{''.join(f'<a href="~/products/{m}.html">{names[m]}</a>' for m in i["mods"])}</div></div>
-  {btn("Discuss your " + i["name"].split(" ")[0].lower() + " setup", "~/contact.html?industry=" + i["id"] + "&modules=" + ",".join(i["mods"]), "sm")}</div>
+  <div class="btns">{tlink("Explore the manufacturing page", "~/industries/manufacturing.html") if i["id"] == "manufacturing" else ""}{btn("Discuss your " + i["name"].split(" ")[0].lower() + " setup", "~/contact.html?industry=" + i["id"] + "&modules=" + ",".join(i["mods"]), "sm")}</div></div>
 </article>''' for i in INDUSTRIES)
     body = page_hero([('Home','~/index.html'),('Industries','')],'Industries','Configured for the way your trade works.','Every implementation starts from your workflows, not a template. Here is how FlexiNex fits the industries we serve.',
         btn('Book a demo','~/contact.html','light') + '<a href="#manufacturing" class="btn-o">Browse industries</a>', silk='indigo', short=True, art='asset-management') + f'''
@@ -673,6 +676,81 @@ def contact_page():
 {faq_block(FAQ_HOME[:3]+[FAQ_HOME[4]], title='Before you book.')}'''
     page('contact.html','Contact & book a demo — FlexiNex Technologies','Book a demo of FlexiNex ERP, HRMS, CRM or Asset Management. Call 70922 03304 or email sales@flexinextechnologies.com.', body, current='contact.html')
 
+# ------------------------------------------------------------------ MANUFACTURING library
+# Brochure library cards. When brochures are ready, point each card at its PDF;
+# until then each card opens the contact form asking for that brochure.
+LIB_PRODUCTS = ['ERP', 'HRMS', 'CRM', 'Asset Management', 'Enterprise Extensions']
+LIB_INDUSTRIES = ['Sheet-metal fabrication', 'Auto components', 'Industrial engineering equipment', 'Pump & valve manufacturing', 'CNC job shops', 'Plastics & moulding']
+LIB_ROLES = ['Managing Director', 'Production Manager', 'Planning Manager', 'Quality Manager', 'Store Manager', 'Purchase Manager', 'Maintenance Manager', 'HR Manager', 'Finance Head', 'Sales Manager']
+LIB = [
+ ('Sheet-metal fabrication','Production','ERP','Production Manager','Keep every job on the shop floor moving on schedule','See work orders, machine loads and material status in one place, so delays show up before they cost you a delivery.'),
+ ('Auto components','Quality','ERP','Quality Manager','Full batch and lot traceability for every part you ship','Trace any component back to its raw-material batch and forward to the customer — ready for audits and recalls.'),
+ ('Industrial engineering equipment','Planning','ERP','Planning Manager','Plan material requirements from real demand','Turn orders and BOMs into purchase and production plans, with shortages flagged well in advance.'),
+ ('Pump & valve manufacturing','Stores','ERP','Store Manager','Stores that always know what is on the shelf','Bin-wise stock, issues against job cards and returns, with every movement recorded as it happens.'),
+ ('CNC job shops','Job work','ERP','Production Manager','Handle customer material on job work, cleanly','Track material in and out, processing stages and job-work billing without separate registers.'),
+ ('Sheet-metal fabrication','Costing','ERP','Managing Director','Know the true cost of every job','Material, machine time, labour and overheads rolled up per job, so quotes and margins are based on facts.'),
+ ('Auto components','Subcontracting','ERP','Purchase Manager','Stay in control of material sent to subcontractors','See what went out, what came back and what is pending, with charges matched to each challan.'),
+ ('CNC job shops','Purchase','ERP','Purchase Manager','Buy on time, without over-stocking','Reorder levels, approved vendors and lead times drive purchase suggestions your team can act on.'),
+ ('Industrial engineering equipment','Maintenance','Asset Management','Maintenance Manager','Fewer breakdowns with planned maintenance','Preventive schedules by calendar or machine hours, with full history and spares for every machine.'),
+ ('Pump & valve manufacturing','Spare parts','Asset Management','Maintenance Manager','Spares ready before the machine stops','Link spare parts to machines, track consumption and get reorder alerts for critical spares.'),
+ ('Plastics & moulding','Attendance & payroll','HRMS','HR Manager','Shift-wise attendance that flows straight into payroll','Biometric attendance, overtime and shift allowances calculated automatically every month.'),
+ ('Sheet-metal fabrication','Workforce','HRMS','Production Manager','Know who is on the floor, shift by shift','Live attendance by line and shift helps supervisors plan manpower before the shift starts.'),
+ ('Auto components','Sales','CRM','Sales Manager','Turn RFQs into orders faster','Track every enquiry and quotation, with costing from ERP and follow-ups that never slip.'),
+ ('Industrial engineering equipment','Insights','ERP','Managing Director','One dashboard for the whole plant','Orders, production, stock and collections on one screen, updated as work happens.'),
+ ('Pump & valve manufacturing','Quality','ERP','Quality Manager','Inspection at every stage, recorded once','Incoming, in-process and final inspection, with rejections and rework tracked against each order.'),
+ ('Plastics & moulding','Finance','ERP','Finance Head','Close the month without chasing spreadsheets','Production, stores and payroll post to accounts automatically, so the books stay current.'),
+ ('CNC job shops','Workflows','Enterprise Extensions','Managing Director','Approvals and reports built your way','Approval chains, print formats and reports configured to how your plant already works.'),
+ ('Plastics & moulding','Asset register','Asset Management','Finance Head','Every mould and machine accounted for','An asset register with location, custodian and depreciation, posted directly to the books.'),
+]
+
+MFG_FAQ = [
+ ('Can FlexiNex handle job work and subcontracting together?','Yes. Material sent out for subcontracting and customer material received on job work are tracked separately, each with its own challans, stages and billing.'),
+ ('Does it support batch and lot traceability?','Yes. Lots and batches are recorded from receipt through production to dispatch, so any finished item can be traced back to its raw material.'),
+ ('Can we start with production and add maintenance later?','Yes. Every module shares the same database, so you can switch on Asset Management, HRMS or CRM whenever you are ready.'),
+ ('How do I get a brochure?','Open any card in the library and send the request. Our team will email the brochure and can walk you through it in a demo.')]
+
+def lib_dd(key, label, icon, opts):
+    items = f'<button type="button" role="option" data-v="" aria-selected="true">All</button>' + ''.join(f'<button type="button" role="option" data-v="{E(o)}" aria-selected="false">{E(o)}</button>' for o in opts)
+    return (f'<div class="dd" data-key="{key}"><button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false">{ic(icon)}'
+            f'<span class="dd-l" data-label="{label}">{label}</span>{ic("chev", sw="2")}</button><div class="dd-menu" role="listbox" aria-label="{label}">{items}</div></div>')
+
+def lib_card(c):
+    ind, topic, pr, role, t, d = c
+    text = E((ind + ' ' + topic + ' ' + pr + ' ' + role + ' ' + t + ' ' + d).lower())
+    return (f'<a class="lib-card r" href="~/contact.html?brochure={quote_plus(t)}&amp;industry=manufacturing" data-cursor="Request" '
+            f'data-product="{E(pr)}" data-industry="{E(ind)}" data-role="{E(role)}" data-text="{text}">'
+            f'<div class="lc-top"><span class="lc-tag">{E(ind)}</span><span class="lc-topic">{ic("target", sw="2")}{E(topic)}</span></div>'
+            f'<div class="lc-title"><h3>{E(t)}</h3><span class="lc-go">{ic("arrow", sw="2")}</span></div>'
+            f'<p>{E(d)}</p>'
+            f'<div class="lc-foot"><span class="lc-role">{ic("user", sw="2")}{E(role)}</span><span class="lc-prod">{E(pr)}</span></div></a>')
+
+def manufacturing_page():
+    m = INDUSTRIES[0]
+    caps = ''.join(f'<div class="card spot r"><span class="ic">{ic(k)}</span><h3>{t}</h3><p>{d}</p></div>' for t, d, k in m['caps'])
+    cards = ''.join(lib_card(c) for c in LIB)
+    hero = page_hero([('Home', '~/index.html'), ('Industries', '~/industries.html'), ('Manufacturing', '')], 'Industries · Manufacturing',
+        'Run your plant on one connected system.', m['intro'],
+        btn('Book a manufacturing demo', '~/contact.html?industry=manufacturing&modules=erp,hrms,asset-management', 'light') + '<a href="#library" class="btn-o">Browse the library</a>',
+        silk='indigo', shift='.4', short=True, art='erp')
+    capsec = ('<section class="sec"><div class="wrap">'
+        '<div class="head-row"><div><span class="eyebrow r">Capabilities</span><h2 class="h2 r">Built for the way manufacturers work.</h2></div>'
+        '<p class="lead r">From planning to dispatch: production, quality, stores, maintenance and people on one platform.</p></div>'
+        f'<div class="grid g3">{caps}</div></div></section>')
+    libsec = ('<section class="sec paper" id="library"><div class="wrap">'
+        '<div class="head-row"><div><span class="eyebrow r">Resource library</span><h2 class="h2 r">Manufacturing brochures by product, industry and role.</h2></div>'
+        '<p class="lead r">Find the brochure that fits your plant and your role. Request any of them and our team will send it over.</p></div>'
+        '<div class="lib-bar r" id="libBar">'
+        f'<label class="lib-search">{ic("search", sw="2")}<input type="search" id="libQ" placeholder="Search brochures by keyword, product, or industry…" aria-label="Search brochures"></label>'
+        + lib_dd('product', 'Product', 'erp', LIB_PRODUCTS) + lib_dd('industry', 'Industry', 'factory', LIB_INDUSTRIES) + lib_dd('role', 'Role', 'user', LIB_ROLES) +
+        '</div><div class="lib-meta"><span id="libCount" aria-live="polite"></span><div class="lib-chips" id="libChips"></div></div>'
+        f'<div class="lib-grid" id="libGrid">{cards}</div>'
+        '<div class="lib-empty" id="libEmpty" hidden><h3>No brochures match those filters.</h3><p class="muted">Try a different keyword or clear the filters.</p>'
+        '<button type="button" class="btn-o" id="libClear">Clear filters</button></div></div></section>')
+    body = hero + capsec + libsec + faq_block(MFG_FAQ, title='Manufacturing questions.') + cta_band(title='See FlexiNex running on your shop floor.', mods='erp,hrms,asset-management')
+    page('industries/manufacturing.html', 'Manufacturing ERP — FlexiNex Technologies',
+         'FlexiNex for manufacturers: production planning, costing, job work, subcontracting, quality, maintenance and payroll, plus a brochure library by product, industry and role.',
+         body, current='industries.html')
+
 def notfound():
     body = f'''<section class="nf"><div><div class="big">404</div><h1 class="h2" style="margin-inline:auto">This page took a different route.</h1><p class="lead" style="margin:0 auto 2rem">The page you're looking for doesn't exist or has moved.</p>
     <div class="btns" style="justify-content:center">{btn("Back to home","~/index.html")}<a href="~/products.html" class="btn-o">Explore products</a></div></div></section>'''
@@ -683,5 +761,5 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(ROOT,'assets','js'), exist_ok=True)
     with open(os.path.join(ROOT,'assets','js','data.js'),'w',encoding='utf-8') as f:
         f.write('/* Generated by tools/build.py — edit content there, then re-run the build. */\nwindow.FX = ' + json.dumps(DATA_JS, ensure_ascii=False, indent=1) + ';\n')
-    home(); products_page(); [product_page(p) for p in PRODUCTS]; industries_page(); projects_page(); about_page(); contact_page(); notfound()
+    home(); products_page(); [product_page(p) for p in PRODUCTS]; industries_page(); manufacturing_page(); projects_page(); about_page(); contact_page(); notfound()
     print('Built', 7 + len(PRODUCTS), 'pages')

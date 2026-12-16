@@ -429,6 +429,46 @@ if (indNav.length) {
   $$('.ind-block').forEach(b => spy.observe(b));
 }
 
+/* ---------- manufacturing resource library ---------- */
+const libGrid = $('#libGrid');
+if (libGrid) {
+  const cards = $$('.lib-card', libGrid), q = $('#libQ'), count = $('#libCount'), chips = $('#libChips'), empty = $('#libEmpty');
+  const state = { product: '', industry: '', role: '', q: '' };
+  const dds = $$('.dd');
+  function apply() {
+    const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    cards.forEach(c => {
+      const ok = (!state.product || c.dataset.product === state.product) && (!state.industry || c.dataset.industry === state.industry) &&
+        (!state.role || c.dataset.role === state.role) && words.every(w => c.dataset.text.includes(w));
+      c.classList.toggle('hide', !ok); if (ok) { n++; c.classList.add('in'); }
+    });
+    count.textContent = `${n} brochure${n === 1 ? '' : 's'}`;
+    empty.hidden = n > 0;
+    const act = ['product', 'industry', 'role'].filter(k => state[k]);
+    chips.innerHTML = act.map(k => `<button type="button" class="lib-chip" data-k="${k}">${esc(state[k])}<i>×</i></button>`).join('') +
+      (act.length || state.q ? '<button type="button" class="lib-chip clear" data-k="all">Clear all</button>' : '');
+    dds.forEach(d => {
+      const k = d.dataset.key, l = $('.dd-l', d);
+      d.classList.toggle('set', !!state[k]); l.textContent = state[k] || l.dataset.label;
+      $$('[role=option]', d).forEach(o => o.setAttribute('aria-selected', String(o.dataset.v === state[k])));
+    });
+  }
+  function closeAll(except) { dds.forEach(d => { if (d !== except) { d.classList.remove('open'); $('.dd-btn', d).setAttribute('aria-expanded', 'false'); } }); }
+  dds.forEach(d => {
+    const b = $('.dd-btn', d);
+    b.addEventListener('click', e => { e.stopPropagation(); const o = !d.classList.contains('open'); closeAll(d); d.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); });
+    $$('[role=option]', d).forEach(o => o.addEventListener('click', () => { state[d.dataset.key] = o.dataset.v; closeAll(); apply(); }));
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  q.addEventListener('input', () => { state.q = q.value; apply(); });
+  function clear(k) { if (k === 'all') { state.product = state.industry = state.role = state.q = ''; q.value = ''; } else state[k] = ''; apply(); }
+  chips.addEventListener('click', e => { const c = e.target.closest('.lib-chip'); if (c) clear(c.dataset.k); });
+  $('#libClear').addEventListener('click', () => clear('all'));
+  apply();
+}
+
 /* =========================================================
    CONTACT FORM
    ========================================================= */
@@ -437,6 +477,7 @@ if (form) {
   const qs = new URLSearchParams(location.search);
   (qs.get('modules') || '').split(',').filter(Boolean).forEach(m => { const c = form.querySelector(`input[name="modules"][value="${CSS.escape(m)}"]`); if (c) c.checked = true; });
   const ind = qs.get('industry'); if (ind && form.industry) { [...form.industry.options].forEach(o => { if (o.value === ind) o.selected = true; }); }
+  const broch = qs.get('brochure'); if (broch && form.message && !form.message.value) form.message.value = `Please send me the brochure: "${broch}".`;
   const proj = qs.get('project'); if (proj && form.message && !form.message.value) form.message.value = `We're interested in a project similar to your ${proj} implementation.`;
 
   const rules = {
