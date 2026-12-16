@@ -494,7 +494,7 @@ def home():
   </div>
   {dash}
 </div></section>
-{facts}{conn}{products}{builder}{hs}{why_block()}{steps_block()}{industries}{faq_block(FAQ_HOME)}{cta_band()}{MODAL}
+{facts}{products}{builder}{hs}{why_block()}{steps_block()}{industries}{faq_block(FAQ_HOME)}{cta_band()}{MODAL}
 <p class="wrap sample" style="margin-top:-30px;padding-bottom:20px">Dashboard figures, project cards and names shown on this page are illustrative samples.</p>'''
     page('index.html','FlexiNex Technologies — ERP, HRMS, CRM & Asset Management','FlexiNex Technologies builds connected ERP, HRMS, CRM and Asset Management software for growing businesses. Based in Chennai, India.', body)
 
