@@ -253,7 +253,7 @@ DATA_JS = {
 NAV = [('Products','products.html'),('Industries','industries.html'),('Projects','projects.html'),('About us','about.html'),('Contact','contact.html')]
 
 def ind_href(i):
-    return '~/industries/manufacturing.html' if i['id'] == 'manufacturing' else f'~/industries.html#{i["id"]}'
+    return f'~/industries/{i["id"]}/'
 
 def btn(label, href, cls=''):
     return f'<a href="{href}" class="btn {cls}"><span class="l">{label}</span><span class="a">{ic("arrow", sw="2.2")}</span></a>'
@@ -574,7 +574,7 @@ def industries_page():
   <div class="chal"><h4>Common challenges</h4><ul>{''.join(f"<li>{ic('x', sw='2.2')}{c}</li>" for c in i["chal"])}</ul></div>
   <div class="solv"><h4>How FlexiNex helps</h4><ul>{''.join(f"<li>{ic('check', sw='2.4')}{s}</li>" for s in i["solv"])}</ul></div>
   <div class="foot"><div><h4 style="margin-bottom:.6rem">Recommended modules</h4><div class="mchips">{''.join(f'<a href="~/products/{m}.html">{names[m]}</a>' for m in i["mods"])}</div></div>
-  <div class="btns">{tlink("Explore the manufacturing page", "~/industries/manufacturing.html") if i["id"] == "manufacturing" else ""}{btn("Discuss your " + i["name"].split(" ")[0].lower() + " setup", "~/contact.html?industry=" + i["id"] + "&modules=" + ",".join(i["mods"]), "sm")}</div></div>
+  <div class="btns">{tlink("View full page", ind_href(i))}{btn("Discuss your " + i["name"].split(" ")[0].lower() + " setup", "~/contact.html?industry=" + i["id"] + "&modules=" + ",".join(i["mods"]), "sm")}</div></div>
 </article>''' for i in INDUSTRIES)
     body = page_hero([('Home','~/index.html'),('Industries','')],'Industries','Configured for the way your trade works.','Every implementation starts from your workflows, not a template. Here is how FlexiNex fits the industries we serve.',
         btn('Book a demo','~/contact.html','light') + '<a href="#manufacturing" class="btn-o">Browse industries</a>', silk='indigo', short=True, art='asset-management') + f'''
@@ -747,9 +747,46 @@ def manufacturing_page():
         '<div class="lib-empty" id="libEmpty" hidden><h3>No brochures match those filters.</h3><p class="muted">Try a different keyword or clear the filters.</p>'
         '<button type="button" class="btn-o" id="libClear">Clear filters</button></div></div></section>')
     body = hero + capsec + libsec + faq_block(MFG_FAQ, title='Manufacturing questions.') + cta_band(title='See FlexiNex running on your shop floor.', mods='erp,hrms,asset-management')
-    page('industries/manufacturing.html', 'Manufacturing ERP — FlexiNex Technologies',
+    page('industries/manufacturing/index.html', 'Manufacturing ERP — FlexiNex Technologies',
          'FlexiNex for manufacturers: production planning, costing, job work, subcontracting, quality, maintenance and payroll, plus a brochure library by product, industry and role.',
          body, current='industries.html')
+
+def industry_page(i):
+    """Detail page for every industry except manufacturing (which has its own richer page)."""
+    names = {p['slug']: p for p in PRODUCTS}
+    first = i['name'].split(' ')[0].lower()
+    contact = '~/contact.html?industry=' + i['id'] + '&modules=' + ','.join(i['mods'])
+    hero = page_hero([('Home', '~/index.html'), ('Industries', '~/industries.html'), (i['name'], '')], 'Industries · ' + i['name'],
+        i['name'] + ', run on one connected system.', i['short'] + ' FlexiNex is configured around how your business already works.',
+        btn('Book a ' + first + ' demo', contact, 'light') + '<a href="#how" class="btn-o">How FlexiNex helps</a>',
+        silk='indigo', shift='.4', short=True, art=i['mods'][0])
+    chal = ''.join(f"<li>{ic('x', sw='2.2')}{c}</li>" for c in i['chal'])
+    solv = ''.join(f"<li>{ic('check', sw='2.4')}{s}</li>" for s in i['solv'])
+    how = ('<section class="sec" id="how"><div class="wrap">'
+        '<div class="head-row"><div><span class="eyebrow r">The fit</span><h2 class="h2 r">From everyday friction to one clear system.</h2></div>'
+        '<p class="lead r">The problems we hear most often in ' + E(i['name'].lower()) + ', and how FlexiNex addresses each one.</p></div>'
+        f'<div class="ind-block r" style="margin:0"><div class="chal"><h4>Common challenges</h4><ul>{chal}</ul></div>'
+        f'<div class="solv"><h4>How FlexiNex helps</h4><ul>{solv}</ul></div></div></div></section>')
+    mods = ''.join(f'<a class="card spot r" href="~/{names[m]["url"]}"><span class="ic">{ic(names[m]["icon"])}</span><h3>{names[m]["label"]}</h3><p>{E(names[m]["tag"])}</p></a>' for m in i['mods'])
+    modsec = ('<section class="sec paper"><div class="wrap">'
+        '<div class="head-row"><div><span class="eyebrow r">Recommended modules</span><h2 class="h2 r">Where most ' + E(first) + ' businesses start.</h2></div>'
+        '<p class="lead r">Every module shares one database, so you can begin with these and add more whenever you are ready.</p></div>'
+        f'<div class="grid g3">{mods}</div></div></section>')
+    others = ''.join(f'<a href="{ind_href(o)}" class="ind-link r"><span class="ic">{ic(o["icon"])}</span><b>{o["name"]}</b>{ic("arrow", sw="2")}</a>' for o in INDUSTRIES if o['id'] != i['id'])
+    other = ('<section class="sec"><div class="wrap"><span class="eyebrow r">Other industries</span>'
+        f'<div class="ind-more">{others}</div></div></section>')
+    body = hero + how + modsec + other + cta_band(title='See FlexiNex set up for ' + E(i['name'].lower()) + '.', mods=','.join(i['mods']))
+    page(f'industries/{i["id"]}/index.html', i['name'] + ' — FlexiNex Technologies',
+         'FlexiNex for ' + i['name'].lower() + ': ' + i['short'], body, current='industries.html')
+
+def industry_pages():
+    for i in INDUSTRIES:
+        if i['id'] != 'manufacturing':
+            industry_page(i)
+    # keep the old manufacturing address working
+    open('industries/manufacturing.html', 'w').write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Manufacturing — FlexiNex Technologies</title>'
+        '<link rel="canonical" href="manufacturing/"><meta http-equiv="refresh" content="0; url=manufacturing/"></head>'
+        '<body><a href="manufacturing/">Manufacturing</a></body></html>')
 
 def notfound():
     body = f'''<section class="nf"><div><div class="big">404</div><h1 class="h2" style="margin-inline:auto">This page took a different route.</h1><p class="lead" style="margin:0 auto 2rem">The page you're looking for doesn't exist or has moved.</p>
@@ -761,5 +798,5 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(ROOT,'assets','js'), exist_ok=True)
     with open(os.path.join(ROOT,'assets','js','data.js'),'w',encoding='utf-8') as f:
         f.write('/* Generated by tools/build.py — edit content there, then re-run the build. */\nwindow.FX = ' + json.dumps(DATA_JS, ensure_ascii=False, indent=1) + ';\n')
-    home(); products_page(); [product_page(p) for p in PRODUCTS]; industries_page(); manufacturing_page(); projects_page(); about_page(); contact_page(); notfound()
+    home(); products_page(); [product_page(p) for p in PRODUCTS]; industries_page(); manufacturing_page(); industry_pages(); projects_page(); about_page(); contact_page(); notfound()
     print('Built', 7 + len(PRODUCTS), 'pages')

@@ -911,3 +911,11 @@ a.scard:hover{transform:translateX(4px)}
 .lib-empty .btn-o{margin-top:1.2rem}
 @media (max-width:1100px){.lib-grid{grid-template-columns:1fr 1fr}.lib-bar{flex-wrap:wrap}.lib-search{flex-basis:100%}.dd{flex:1}.dd-btn{width:100%;justify-content:space-between}}
 @media (max-width:640px){.lib-grid{grid-template-columns:1fr}.lib-bar{position:static}.dd-btn{padding:0 12px;font-size:.9rem}.dd-btn svg:first-child{display:none}.dd-menu{left:auto;right:0;min-width:220px}.dd[data-key=product] .dd-menu{left:0;right:auto}}
+
+/* ---------- industry detail: other industries ---------- */
+.ind-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.ind-link{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .4s var(--ease),box-shadow .4s}
+.ind-link b{flex:1;font-weight:600}
+.ind-link > svg{width:16px;height:16px;color:var(--muted);transition:transform .4s var(--ease),color .3s}
+.ind-link:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(79,70,229,.35),0 20px 40px -25px rgba(23,26,80,.35)}
+.ind-link:hover > svg{transform:rotate(45deg);color:var(--violet)}
