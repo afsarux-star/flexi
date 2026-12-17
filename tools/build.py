@@ -61,6 +61,8 @@ I = {
  'plug':'<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',
  'scan':'<path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4M7 12h10"/>',
  'search':'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+ 'truck':'<path d="M2 6h11v10H2zM13 10h4l4 4v2h-8z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+ 'globe':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
 }
 def ic(name, w=None, sw='1.8'):
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[name]}</svg>'
@@ -199,6 +201,9 @@ INDUSTRIES = [
         ('Plant-wise costing','Material, labour and overhead costs per order, product and plant, posted to accounts.','ledger')],
   chal=['No live view of work orders and machines on the floor','Wrong BOM versions reaching production','Lots that cannot be traced back to raw-material batches','Hidden scrap and yield losses','Overloaded machines and missed delivery dates'],
   solv=['Shop-floor dashboards updated as work is booked','Revision-controlled BOMs linked to every order','Lot genealogy from supplier batch to customer dispatch','Planned vs actual yield and scrap tracking','Capacity-based scheduling by machine and shift'],mods=['erp','hrms','asset-management']),
+ dict(id='retail',name='Retail & e-Commerce',icon='store',short='Stores, online orders, inventory, billing and customers on one platform.',
+  chal=['Stock levels inaccurate across outlets and channels','Stores, online and wholesale on separate systems','Stock-outs, excess stock and slow movers','Slow order processing and fulfilment'],
+  solv=['Centralised inventory with barcode and batch tracking','Integrated retail, wholesale and online sales','E-commerce order management and returns','Procurement, customer credit and accounts connected'],mods=['erp','crm']),
  dict(id='distribution',name='Trading & Distribution',icon='bag',short='Multi-warehouse stock, orders, dispatch and collections.',
   chal=['Orders arrive through many channels','No single view of stock across warehouses','Collections tracked in spreadsheets'],
   solv=['CRM quotations that convert to orders','Multi-warehouse inventory with transfers','Receivables ageing and follow-up reminders'],mods=['erp','crm']),
@@ -208,12 +213,9 @@ INDUSTRIES = [
  dict(id='services',name='Professional Services',icon='brief',short='Projects, timesheets, billing and people in one place.',
   chal=['Billing depends on manual timesheets','Leads and proposals tracked in email','Payroll prepared by hand'],
   solv=['Client and project billing in ERP','CRM pipeline with follow-ups','HRMS attendance and payroll'],mods=['crm','hrms','erp']),
- dict(id='retail',name='Multi-branch Retail',icon='store',short='Branch stock, transfers and asset registers across locations.',
-  chal=['Each branch works in isolation','Transfers between branches go unrecorded','Store equipment not tracked'],
-  solv=['Central item master with branch stock','Approved inter-branch transfers','Asset register per branch'],mods=['erp','asset-management']),
- dict(id='education',name='Education & Institutions',icon='school',short='Staff records, payroll and campus asset management.',
-  chal=['Staff records spread across campuses','Payroll with many allowance rules','Lab and IT equipment hard to audit'],
-  solv=['Central HRMS with campus-wise access','Rule-based payroll','Asset register with physical audits'],mods=['hrms','asset-management','erp']),
+ dict(id='logistics',name='Logistics & Supply Chain',icon='truck',short='Warehouses, orders, dispatch and freight costs from procurement to delivery.',
+  chal=['Stock movement across warehouses hard to track','Shipments, dispatches and deliveries hard to coordinate','Little visibility of freight and vehicle costs','No consolidated view of operations and profit'],
+  solv=['Multi-warehouse inventory and stock movement','Order, dispatch and delivery documentation','Transportation and freight cost tracking','Finance and MIS connected to operations'],mods=['erp','crm'])
 ]
 
 WHY = [
@@ -266,7 +268,7 @@ def page(path, title, desc, body, current='', extra_head=''):
     R = '../' * depth
     fix = lambda s: s.replace('href="~/', f'href="{R}').replace('src="~/', f'src="{R}').replace("url('~/", f"url('{R}")
     prod_links = ''.join(f'<a href="~/{p["url"]}"><span class="ic">{ic(p["icon"])}</span><span><b>{p["label"]}</b><span>{E(p["tag"])}</span></span></a>' for p in PRODUCTS)
-    ind_links = ''.join(f'<a href="{ind_href(i)}"><span class="ic">{ic(i["icon"])}</span><span><b>{i["name"]}</b><span>{E(i["short"])}</span></span></a>' for i in INDUSTRIES[:4])
+    ind_links = ''.join(f'<a href="{ind_href(i)}"><span class="ic">{ic(i["icon"])}</span><span><b>{i["name"]}</b><span>{E(i["short"])}</span></span></a>' for i in INDUSTRIES)
     menu = ''
     for label, href in NAV:
         cur = ' cur' if current == href else ''
@@ -281,7 +283,7 @@ def page(path, title, desc, body, current='', extra_head=''):
     drawer = ''.join(f'<a class="big" href="~/{h}">{l} {ic("right", sw="1.6")}</a>' for l, h in NAV)
     drawer_subs = ''.join(f'<a href="~/{p["url"]}">{p["short"]}</a>' for p in PRODUCTS)
     footer_prod = ''.join(f'<li><a href="~/{p["url"]}">{p["name"] if p["slug"]!="erp" else "ERP"}</a></li>' for p in PRODUCTS)
-    footer_ind = ''.join(f'<li><a href="{ind_href(i)}">{i["name"]}</a></li>' for i in INDUSTRIES[:5])
+    footer_ind = ''.join(f'<li><a href="{ind_href(i)}">{i["name"]}</a></li>' for i in INDUSTRIES)
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -608,7 +610,7 @@ def industries_page():
 <section class="sec"><div class="wrap ind-detail"><nav class="ind-nav" aria-label="Industries">{nav}</nav><div>{blocks}
 <p class="sample">Industry list and examples to be confirmed by FlexiNex.</p></div></div></section>
 {cta_band(title="Don't see your industry?", lead='FlexiNex is configured per trade. Tell us how your business runs and we will show you how it fits.')}'''
-    page('industries.html','Industries — FlexiNex Technologies','How FlexiNex ERP, HRMS, CRM and Asset Management fit manufacturing, distribution, construction, services, retail and education.', body, current='industries.html')
+    page('industries.html','Industries — FlexiNex Technologies','How FlexiNex ERP, HRMS, CRM and Asset Management fit manufacturing, retail and e-commerce, trading and distribution, project management, professional services, and logistics and supply chain.', body, current='industries.html')
 
 # ------------------------------------------------------------------ PROJECTS
 def projects_page():
@@ -778,6 +780,173 @@ def manufacturing_page():
          'FlexiNex for manufacturers: production planning, costing, job work, subcontracting, quality, maintenance and payroll, plus a brochure library by product, industry and role.',
          body, current='industries.html')
 
+# ------------------------------------------------------------------ RICH INDUSTRY PAGES (Retail & e-Commerce, Logistics & Supply Chain)
+# Content from "FlexiNex Company Profile Discussion 2" (client-supplied).
+RICH = {
+ 'retail': dict(
+  art='crm', eyebrow='Industries · Retail & e-Commerce',
+  headline='One platform to manage every retail transaction.',
+  lead='Inventory, purchasing, sales, customers and accounts on one integrated platform, whether you run a single outlet, a chain of stores, a wholesale network or an online business.',
+  tagline='Simplify retail operations. Accelerate sales. Deliver better customer experiences.',
+  intro=['In today\u2019s competitive retail and e-commerce landscape, businesses must manage multiple sales channels, constantly changing inventory, customer expectations and complex operational processes. Managed separately, these lead to stock discrepancies, delayed order fulfilment, operational inefficiencies and reduced profitability.',
+         'FlexiNex ERP brings your retail and e-commerce operations together on one platform, with greater visibility and control over inventory, purchasing, sales, customer management, financial transactions and business performance.'],
+  flow=[('Purchase','cart'),('Inventory','box'),('Stores & online','store'),('Billing','invoice'),('Customers','people'),('Accounts','ledger')],
+  flow_t='Every transaction, connected end to end',
+  promises=[('Complete operational control','Know what is happening across your stores, warehouses and sales channels.'),
+            ('Inventory & financial accuracy','Reduce operational gaps and improve business control.'),
+            ('Growth & scalability','Build a stronger operational foundation as your business expands.')],
+  chal_t='Understanding your business challenges.', chal_l='The issues retail and e-commerce businesses face as they expand.',
+  chal=[('Inventory inaccuracy','Difficulty keeping stock levels accurate across outlets, warehouses and sales channels.','box'),
+        ('Disconnected sales channels','Physical stores, online orders and wholesale managed in separate systems.','plug'),
+        ('Stock availability','Frequent stock-outs, excess inventory and slow-moving products that go unnoticed.','chart'),
+        ('Complex order management','Delays in processing, tracking, packing and fulfilling customer orders.','clock'),
+        ('Purchasing inefficiencies','Hard to see replenishment needs, manage suppliers and control procurement costs.','cart'),
+        ('Limited business visibility','No consolidated view of sales, inventory, profitability and outstanding payments.','search'),
+        ('Customer management','Customer records, purchase history and credit transactions are hard to keep track of.','people'),
+        ('Financial reconciliation','Time-consuming reconciliation of sales, collections, expenses and stock valuation.','ledger')],
+  caps_t='How FlexiNex ERP transforms your retail business.',
+  caps=[('Centralised inventory management','Complete control over inventory across stores, warehouses and business locations.','box',
+         ['Real-time stock visibility across multiple locations','Product-, category- and brand-wise tracking','Barcode-based product identification and stock transactions','Batch, serial number and expiry tracking, where applicable','Stock transfers between branches and warehouses','Minimum and maximum stock level monitoring','Fast- and slow-moving product identification','Accurate stock valuation and inventory reporting']),
+        ('Integrated sales management','Manage every sales transaction efficiently with complete visibility.','invoice',
+         ['Faster, streamlined sales order processing','Retail and wholesale sales management','Customer-specific pricing and discounts','Multiple invoice and transaction types','Credit limits and outstanding monitoring','Sales returns and credit notes','Salesperson- and outlet-wise performance','Consolidated sales reports across locations']),
+        ('E-commerce order management','Greater control and visibility over your online business.','cart',
+         ['Centralised visibility of customer orders','Structured order processing and fulfilment workflows','Order status monitoring','Inventory visibility to support order commitments','Cancellations and returns','Coordination between warehouse, sales and dispatch','Integration with e-commerce platforms and external applications, subject to integration scope']),
+        ('Smart procurement management','The right products, at the right time and the right cost.','tag',
+         ['Supplier and vendor management','Purchase requisitions and purchase orders','Purchase price and supplier comparison','Goods receipts and purchase invoices','Purchase returns and supplier outstanding','Stock replenishment planning','Purchase analysis and supplier performance reports']),
+        ('Customer relationship & credit','Stronger customer relationships with financial discipline.','people',
+         ['Centralised customer database','Purchase history and transaction visibility','Customer-specific pricing and credit limits','Receivables and overdue payment tracking','Customer-wise sales analysis','Visibility of repeat purchases and customer contribution']),
+        ('Financial & accounting management','Operational transactions connected straight to accounting.','ledger',
+         ['Integrated sales and purchase accounting','General ledger and financial accounting','Accounts receivable and payable','Cash and bank transactions','Tax and statutory accounting configuration','Profit and loss reporting','Outstanding and cash-flow visibility','Consolidated financial reporting']),
+        ('Business intelligence & MIS','Meaningful operational and financial information for better decisions.','chart',
+         ['Daily and monthly sales analysis','Product- and category-wise performance','Outlet- and branch-wise performance','Inventory ageing and stock movement','Purchase and supplier analysis','Gross margin and profitability analysis','Customer outstanding reports','Management dashboards and business MIS'])],
+  cmp_t='In-store and online, each handled properly.', cmp_l='Retail and e-commerce are related, but they are not identical. FlexiNex ERP covers what each one needs.',
+  cmp=[('Retail','store',['Store-wise sales','Store sales and billing','Store inventory','Barcode management','Customer credit','Branch management','Retail profitability']),
+       ('E-commerce','cart',['Online order management','Order fulfilment','Multi-channel inventory','Online stock availability','Online customer transactions','Returns and cancellations','Channel-wise profitability'])],
+  models_t='Designed for every retail business model.',
+  models=[('Multi-outlet retailers','Central management of outlets, inventory and financial transactions.','store'),
+          ('Supermarkets & department stores','Product-level inventory, barcode tracking, purchasing and sales control.','cart'),
+          ('Electronics & appliance retailers','Serial number tracking, warranty-related product identification and inventory.','scan'),
+          ('Fashion & lifestyle retailers','Inventory by attributes such as size, colour and category.','tag'),
+          ('Wholesale & distribution','Bulk sales, customer-specific pricing, credit and warehouse operations.','bag'),
+          ('E-commerce businesses','Central order and inventory management, ready to connect with online selling platforms.','globe'),
+          ('Retail chains & franchises','Multi-location visibility and consolidated business reporting.','link')],
+  why_t='One integrated platform. Greater control. Room to grow.',
+  why=[('Centralised operations','Purchasing, inventory, sales and finance connected.'),('Multi-location management','Branches, stores and warehouses monitored from one place.'),
+       ('Improved inventory accuracy','Fewer discrepancies and better stock visibility.'),('Operational efficiency','Less repetitive manual work and fewer disconnected processes.'),
+       ('Better financial control','Revenue, expenses, receivables and profitability in view.'),('Scalable management','Ready as operations and transaction volumes grow.'),
+       ('Flexible configuration','Adapted to your processes and business requirements.'),('Management visibility','The right information to make timely decisions.')],
+  cta_t='Take control of your retail business.',
+  cta_l='Your customers expect convenience, availability and faster service. Your business needs accuracy, efficiency and profitability. Let us understand your processes and show you how FlexiNex ERP fits.'),
+
+ 'logistics': dict(
+  art='platform', eyebrow='Industries · Logistics & Supply Chain',
+  headline='From procurement to delivery, in complete control.',
+  lead='Procurement, inventory, warehouses, orders, dispatch and finance on one integrated platform, for logistics companies, distribution networks, warehouse operators and transport businesses.',
+  tagline='Connect operations. Optimise movement. Deliver with confidence.',
+  intro=['Efficient logistics and supply chain management is essential for timely deliveries, accurate inventory and controlled operating costs. Multiple warehouses, transport activities, shipment schedules, stock movements and customer commitments become harder to manage as operations grow.',
+         'Disconnected systems and manual coordination often lead to delivery delays, inventory discrepancies, higher transport costs and unhappy customers. FlexiNex ERP brings procurement, inventory, warehouse management, order processing, dispatch and finance together on one platform.'],
+  flow=[('Procurement','cart'),('Warehouse','box'),('Orders','doc'),('Dispatch','truck'),('Delivery','pin'),('Finance','ledger')],
+  flow_t='One connected flow, from supplier to customer',
+  promises=[('Visibility','Stock, orders, deliveries and costs in one place.'),('Coordination','Sales, warehouse and logistics teams working from the same data.'),('Control','Freight, transport and operating expenses tracked against revenue.')],
+  chal_t='Addressing your business challenges.', chal_l='What logistics and supply chain businesses commonly face.',
+  chal=[('Inventory visibility','Hard to track stock availability and movement across warehouses and locations.','box'),
+        ('Warehouse inefficiencies','Inward receipts, storage, transfers, picking and dispatch are difficult to manage.','scan'),
+        ('Delivery delays','Shipment schedules, dispatches and delivery commitments are hard to coordinate.','clock'),
+        ('Transportation costs','Little visibility into vehicle expenses, freight charges and transport profitability.','wallet'),
+        ('Order management','Customer orders and warehouse fulfilment are slow to process and coordinate.','doc'),
+        ('Vendor & supplier coordination','Procurement, transporters, service providers and payments are hard to manage.','people'),
+        ('Limited operational visibility','No consolidated view of inventory, deliveries, expenses and profitability.','search')],
+  caps_t='How FlexiNex ERP helps your business.',
+  caps=[('Inventory & warehouse management','Manage inventory across warehouses and storage locations with better accuracy.','box',
+         ['Stock receipts and issues','Transfers between warehouses and locations','Stock adjustments','Inventory valuation','Complete visibility of stock movement']),
+        ('Purchase & procurement','Streamlined buying so required materials and supplies arrive on time.','cart',
+         ['Purchase requisitions','Supplier management','Purchase orders and goods receipts','Supplier payments','Better procurement planning']),
+        ('Order & dispatch management','Timely processing of every customer commitment.','truck',
+         ['Customer orders and order fulfilment','Delivery documentation','Dispatch activities','Coordination between sales, warehouse and logistics teams']),
+        ('Transportation & freight costs','Better control over logistics expenditure.','wallet',
+         ['Transportation expenses','Freight charges','Transporter payments','Delivery-related costs','Operational expense analysis']),
+        ('Sales & distribution','Customer transactions and distribution channels in one view.','bag',
+         ['Customer transactions and sales orders','Invoicing and returns','Collections','Customer-wise sales performance','Coordination across distribution channels']),
+        ('Financial & accounting management','Logistics and supply chain transactions integrated with accounts.','ledger',
+         ['Revenue and operating expenses','Supplier payments','Customer outstanding','Freight costs','Overall profitability']),
+        ('Business intelligence & MIS','Meaningful information for informed management decisions.','chart',
+         ['Warehouse inventory and stock movement','Purchase performance','Order fulfilment and dispatches','Transportation expenses','Financial performance'])],
+  cmp_t='Two kinds of business. One platform.', cmp_l='Logistics & supply chain covers two different segments. FlexiNex ERP supports both.',
+  cmp=[('Logistics service providers','truck',['Freight management','Transporter management','Shipment coordination','Delivery documentation','Freight cost accounting','Vehicle expense tracking']),
+       ('Supply chain & distribution','box',['Procurement management','Inventory management','Warehouse management','Order fulfilment','Sales and distribution','Stock transfers'])],
+  models_t='Designed for logistics & supply chain businesses.',
+  models=[('Logistics & transportation companies','','truck'),('Freight forwarding businesses','','globe'),('Warehouse & storage operators','','box'),
+          ('Distribution & supply chain companies','','link'),('Wholesale & trading businesses','','bag'),('Courier & cargo operations','','doc'),
+          ('Third-party logistics (3PL) providers','','people'),('Import & export businesses','','pin')],
+  why_t='Why choose FlexiNex ERP for your supply chain.',
+  why=[('Integrated operations','Purchasing, inventory, sales, logistics and finance connected.'),('Warehouse visibility','Better control over inventory across locations.'),
+       ('Improved coordination','Order processing, dispatch and delivery activities streamlined.'),('Cost control','Freight, transport and operating expenses monitored.'),
+       ('Operational efficiency','Fewer manual processes, better information flow between departments.'),('Financial transparency','Clear view of revenue, expenses and profitability.'),
+       ('Scalable operations','Expansion across warehouses, branches and distribution networks.')],
+  cta_t='Build a smarter, more connected supply chain.',
+  cta_l='From procurement and warehouse management to dispatch, distribution and financial control, FlexiNex ERP brings your critical operations together. Request a personalised demo.'),
+}
+
+def rich_industry_page(i):
+    d = RICH[i['id']]
+    contact = '~/contact.html?industry=' + i['id'] + '&modules=' + ','.join(i['mods'])
+    hero = page_hero([('Home', '~/index.html'), ('Industries', '~/industries.html'), (i['name'], '')], d['eyebrow'], d['headline'], d['lead'],
+        btn('Request a personalised demo', contact, 'light') + '<a href="#capabilities" class="btn-o">Explore capabilities</a>',
+        silk='indigo', shift='.4', short=True, art=d['art'])
+
+    n = len(d['flow'])
+    nodes = ''.join(f'<li style="--i:{k}"><span class="fv-ic">{ic(k2)}</span><b>{E(t)}</b></li>' for k, (t, k2) in enumerate(d['flow']))
+    prom = ''.join(f'<div class="fv-p"><span>0{k+1}</span><h4>{E(t)}</h4><p>{E(s)}</p></div>' for k, (t, s) in enumerate(d['promises']))
+    intro = ('<section class="sec"><div class="wrap">'
+        '<div class="head-row"><div><span class="eyebrow r">Overview</span>'
+        f'<h2 class="h2 r">{E(d["tagline"])}</h2></div><div>' + ''.join(f'<p class="lead r">{E(p)}</p>' for p in d['intro']) + '</div></div>'
+        f'<div class="flowv r" style="--n:{n}"><canvas class="gl" data-silk="indigo" data-shift=".25"></canvas>'
+        f'<div class="fv-h"><span class="eyebrow" style="color:#c7d2fe">How it connects</span><h3>{E(d["flow_t"])}</h3></div>'
+        f'<ol class="fv-track">{nodes}</ol><div class="fv-ps">{prom}</div></div></div></section>')
+
+    cards = ''.join(f'<div class="pain r"><span class="pn">{k+1:02d}</span><span class="ic">{ic(k2)}</span><h3>{E(t)}</h3><p>{E(s)}</p></div>' for k, (t, s, k2) in enumerate(d['chal']))
+    if len(d['chal']) % 4:
+        cards += '<a class="pain pain-cta r" href="#capabilities"><h3>See how FlexiNex ERP solves these</h3><span class="lc-go">' + ic('arrow', sw='2') + '</span></a>'
+    chal = ('<section class="sec paper"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">The challenge</span>'
+        f'<h2 class="h2 r">{E(d["chal_t"])}</h2></div><p class="lead r">{E(d["chal_l"])}</p></div><div class="pains">{cards}</div></div></section>')
+
+    tabs = ''.join(f'<button type="button" role="tab" id="cx-t{k}" aria-controls="cx-p{k}" aria-selected="{"true" if k == 0 else "false"}" class="{"on" if k == 0 else ""}">'
+                   f'<span class="n">{k+1:02d}</span><span class="t">{E(t)}</span><i class="bar"></i></button>' for k, (t, s, k2, b) in enumerate(d['caps']))
+    panels = ''.join(f'<div class="capx-p{" on" if k == 0 else ""}" role="tabpanel" id="cx-p{k}" aria-labelledby="cx-t{k}">'
+                     f'<div class="capx-h"><span class="ic">{ic(k2)}</span><span class="capx-n">{k+1:02d} / {len(d["caps"]):02d}</span></div>'
+                     f'<h3>{E(t)}</h3><p>{E(s)}</p><ul>' + ''.join(f'<li>{ic("check", sw="2.4")}{E(x)}</li>' for x in b) + '</ul></div>'
+                     for k, (t, s, k2, b) in enumerate(d['caps']))
+    caps = ('<section class="sec" id="capabilities"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Our solution</span>'
+        f'<h2 class="h2 r">{E(d["caps_t"])}</h2></div><p class="lead r">Seven connected capabilities on one database. Select one to see what it covers.</p></div>'
+        f'<div class="capx r" data-capx><div class="capx-list" role="tablist" aria-label="Capabilities">{tabs}</div><div class="capx-ps">{panels}</div></div></div></section>')
+
+    (a_t, a_i, a_l), (b_t, b_i, b_l) = d['cmp']
+    col = lambda key, t, k2, l: (f'<div class="cmp-col" data-side="{key}"><div class="cmp-h"><span class="ic">{ic(k2)}</span><h3>{E(t)}</h3></div><ul>'
+                                 + ''.join(f'<li style="--i:{j}">{ic("check", sw="2.4")}{E(x)}</li>' for j, x in enumerate(l)) + '</ul></div>')
+    cmp = ('<section class="sec paper"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Two sides</span>'
+        f'<h2 class="h2 r">{E(d["cmp_t"])}</h2></div><p class="lead r">{E(d["cmp_l"])}</p></div>'
+        f'<div class="cmp r" data-cmp data-on="a"><div class="cmp-sw" role="group" aria-label="Choose a focus">'
+        f'<button type="button" data-s="a" aria-pressed="true">{E(a_t)}</button><button type="button" data-s="b" aria-pressed="false">{E(b_t)}</button><i class="knob"></i></div>'
+        f'<div class="cmp-cols">{col("a", a_t, a_i, a_l)}{col("b", b_t, b_i, b_l)}</div></div></div></section>')
+
+    mcards = ''.join(f'<div class="model r"><span class="ic">{ic(k2)}</span><div><h3>{E(t)}</h3>{f"<p>{E(s)}</p>" if s else ""}</div></div>' for t, s, k2 in d['models'])
+    if len(d['models']) % 4:
+        mcards += f'<a class="model model-cta r" href="{contact}"><div><h3>Something different?</h3><p>Tell us how your business runs.</p></div><span class="lc-go">{ic("arrow", sw="2")}</span></a>'
+    models = ('<section class="sec"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Who it is for</span>'
+        f'<h2 class="h2 r">{E(d["models_t"])}</h2></div><p class="lead r">FlexiNex ERP is configured around the operational requirements of each business model.</p></div>'
+        f'<div class="models">{mcards}</div></div></section>')
+
+    wcards = ''.join(f'<div class="why-i r"><span class="wn">{k+1:02d}</span><h3>{E(t)}</h3><p>{E(s)}</p></div>' for k, (t, s) in enumerate(d['why']))
+    if len(d['why']) % 4:
+        wcards += f'<a class="why-i why-cta r" href="{contact}"><h3>See it on your own processes</h3><span class="tlink">Book a demo {ic("right", sw="2")}</span></a>'
+    why = ('<section class="sec dark why-sec"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Why FlexiNex ERP</span>'
+        f'<h2 class="h2 r">{E(d["why_t"])}</h2></div><p class="lead r">Business outcomes, not just software features.</p></div>'
+        f'<div class="whys">{wcards}</div></div></section>')
+
+    body = hero + intro + chal + caps + cmp + models + why + cta_band(title=E(d['cta_t']), lead=E(d['cta_l']), mods=','.join(i['mods']))
+    page(f'industries/{i["id"]}/index.html', i['name'] + ' ERP — FlexiNex Technologies',
+         'FlexiNex ERP for ' + i['name'].lower() + ': ' + d['lead'], body, current='industries.html')
+
 def industry_page(i):
     """Detail page for every industry except manufacturing (which has its own richer page)."""
     names = {p['slug']: p for p in PRODUCTS}
@@ -808,8 +977,14 @@ def industry_page(i):
 
 def industry_pages():
     for i in INDUSTRIES:
-        if i['id'] != 'manufacturing':
+        if i['id'] in RICH:
+            rich_industry_page(i)
+        elif i['id'] != 'manufacturing':
             industry_page(i)
+    # Education was removed from the industry list; send its old address to the overview
+    os.makedirs('industries/education', exist_ok=True)
+    open('industries/education/index.html', 'w').write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Industries — FlexiNex Technologies</title>'
+        '<meta http-equiv="refresh" content="0; url=../../industries.html"></head><body><a href="../../industries.html">Industries</a></body></html>')
     # old address for Project Management (was Construction & Projects)
     os.makedirs('industries/construction', exist_ok=True)
     open('industries/construction/index.html', 'w').write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Project Management — FlexiNex Technologies</title>'

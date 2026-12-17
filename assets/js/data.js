@@ -567,6 +567,10 @@ window.FX = {
    "name": "Manufacturing"
   },
   {
+   "id": "retail",
+   "name": "Retail & e-Commerce"
+  },
+  {
    "id": "distribution",
    "name": "Trading & Distribution"
   },
@@ -579,12 +583,8 @@ window.FX = {
    "name": "Professional Services"
   },
   {
-   "id": "retail",
-   "name": "Multi-branch Retail"
-  },
-  {
-   "id": "education",
-   "name": "Education & Institutions"
+   "id": "logistics",
+   "name": "Logistics & Supply Chain"
   }
  ]
 };

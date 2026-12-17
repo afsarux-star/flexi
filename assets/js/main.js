@@ -430,6 +430,52 @@ if (indNav.length) {
   $$('.ind-block').forEach(b => spy.observe(b));
 }
 
+/* ---------- industry pages: capability explorer ---------- */
+$$('[data-capx]').forEach(box => {
+  const tabs = $$('[role=tab]', box), panels = $$('[role=tabpanel]', box), DUR = 7000;
+  const auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, timer = null, visible = false, hover = false;
+  box.style.setProperty('--cx-dur', DUR / 1000 + 's');
+  function show(i, user) {
+    cur = (i + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => { const on = k === cur; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    panels.forEach((p, k) => p.classList.toggle('on', k === cur));
+    const t = tabs[cur], l = t.parentElement;                       // keep the active chip in view on mobile
+    if (l.scrollWidth > l.clientWidth) l.scrollTo({ left: t.offsetLeft - 24, behavior: 'smooth' });
+    if (user) { box.classList.add('manual'); stop(); } else restart();
+  }
+  function restart() {                                              // re-trigger the progress bar animation
+    const b = $('.bar', tabs[cur]); if (b) { b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; }
+    stop(); if (auto && visible && !box.classList.contains('manual')) timer = setTimeout(() => show(cur + 1), DUR);
+  }
+  function stop() { clearTimeout(timer); timer = null; }
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => show(k, true));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); show(cur + d, true); tabs[cur].focus(); }
+    });
+  });
+  box.addEventListener('mouseenter', () => { hover = true; box.classList.add('paused'); stop(); });
+  box.addEventListener('mouseleave', () => { hover = false; box.classList.remove('paused'); if (!box.classList.contains('manual')) restart(); });
+  new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible && !hover) restart(); else stop(); }), { threshold: .35 }).observe(box);
+  if (!auto) box.classList.add('manual');
+});
+
+/* ---------- industry pages: two-sided comparison switch ---------- */
+$$('[data-cmp]').forEach(box => {
+  const btns = $$('.cmp-sw button', box);
+  function set(s) {
+    if (box.dataset.on === s) return;
+    box.dataset.on = s;
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === s)));
+    const col = $(`.cmp-col[data-side="${s}"]`, box);
+    col.classList.remove('pop'); col.offsetWidth; col.classList.add('pop');
+  }
+  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.s)));
+  $$('.cmp-col', box).forEach(c => c.addEventListener('mouseenter', () => { if (matchMedia('(min-width:641px)').matches) set(c.dataset.side); }));
+});
+
 /* ---------- manufacturing resource library ---------- */
 const libGrid = $('#libGrid');
 if (libGrid) {
