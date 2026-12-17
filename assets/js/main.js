@@ -517,7 +517,7 @@ if (form) {
       scrollToY(form.getBoundingClientRect().top + scrollY - 120);
     } catch (err) {
       msg.className = 'form-msg bad';
-      msg.innerHTML = `We couldn't send your request just now (${esc(err.message)}). Please email us at <a href="mailto:${CFG.email}"><u>${CFG.email}</u></a> or call 70922 03304.`;
+      msg.innerHTML = `We couldn't send your request just now (${esc(err.message)}). Please email us at <a href="mailto:${CFG.email}"><u>${CFG.email}</u></a> or call +91 70922 03304.`;
     } finally { btn.disabled = false; $('.t', btn).textContent = 'Send request'; }
   });
 }

@@ -67,7 +67,7 @@ if (!@mail(CONTACT_TO, $subject, $body, $headers, '-f' . MAIL_FROM)) out(502, ['
 
 // short acknowledgement to the visitor
 @mail($d['email'], '=?UTF-8?B?' . base64_encode('We received your FlexiNex demo request') . '?=',
-  "Hi " . explode(' ', $safeName)[0] . ",\n\nThank you for contacting FlexiNex Technologies. Our team will get back to you shortly to schedule your demo.\n\nFlexiNex Technologies\n" . CONTACT_TO . " · 70922 03304\n",
+  "Hi " . explode(' ', $safeName)[0] . ",\n\nThank you for contacting FlexiNex Technologies. Our team will get back to you shortly to schedule your demo.\n\nFlexiNex Technologies\n" . CONTACT_TO . " · +91 70922 03304\n",
   'From: FlexiNex Technologies <' . MAIL_FROM . ">\r\nContent-Type: text/plain; charset=UTF-8", '-f' . MAIL_FROM);
 
 out(200, ['ok' => true]);

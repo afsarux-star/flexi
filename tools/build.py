@@ -70,7 +70,7 @@ LOGO = lambda dark='#171a35', acc='#4f46e5': f'<svg viewBox="0 0 52 40" fill="no
 # ------------------------------------------------------------------ content
 CONTACT = dict(
   address='Flat No. 2, Plot No. 1051, I Block, 35th Street, 18th Main Road, Anna Nagar, Chennai, Tamil Nadu 600040',
-  email='sales@flexinextechnologies.com', phone1='70922 03304', phone2='98403 36165',
+  email='sales@flexinextechnologies.com', phone1='+91 70922 03304', phone2='+91 98403 36165',
   tel1='+917092203304', tel2='+919840336165')
 
 PRODUCTS = [
@@ -701,7 +701,7 @@ def contact_page():
   <iframe title="FlexiNex office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={quote_plus(CONTACT['address'])}&z=15&output=embed"></iframe>
 </div></div></section>
 {faq_block(FAQ_HOME[:3]+[FAQ_HOME[4]], title='Before you book.')}'''
-    page('contact.html','Contact & book a demo — FlexiNex Technologies','Book a demo of FlexiNex ERP, HRMS, CRM or Asset Management. Call 70922 03304 or email sales@flexinextechnologies.com.', body, current='contact.html')
+    page('contact.html','Contact & book a demo — FlexiNex Technologies','Book a demo of FlexiNex ERP, HRMS, CRM or Asset Management. Call +91 70922 03304 or email sales@flexinextechnologies.com.', body, current='contact.html')
 
 # ------------------------------------------------------------------ MANUFACTURING library
 # Brochure library cards. When brochures are ready, point each card at its PDF;

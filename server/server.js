@@ -117,7 +117,7 @@ app.post('/api/contact', async (req, res) => {
     if (SEND_AUTOREPLY) {
       transporter.sendMail({
         from: FROM, to: d.email, subject: 'We received your FlexiNex demo request',
-        text: `Hi ${d.name.split(' ')[0]},\n\nThank you for contacting FlexiNex Technologies. Our team will get back to you shortly to schedule your demo.\n\nFlexiNex Technologies\n${TO} · 70922 03304`
+        text: `Hi ${d.name.split(' ')[0]},\n\nThank you for contacting FlexiNex Technologies. Our team will get back to you shortly to schedule your demo.\n\nFlexiNex Technologies\n${TO} · +91 70922 03304`
       }).catch(e => console.warn('auto-reply failed:', e.message));
     }
     if (preview) console.log('\n[preview] email that would be sent:\n' + JSON.parse(info.message).text + '\n');
