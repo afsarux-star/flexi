@@ -572,7 +572,7 @@ window.FX = {
   },
   {
    "id": "construction",
-   "name": "Construction & Projects"
+   "name": "Services & Projects"
   },
   {
    "id": "services",

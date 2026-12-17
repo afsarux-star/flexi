@@ -202,7 +202,7 @@ INDUSTRIES = [
  dict(id='distribution',name='Trading & Distribution',icon='bag',short='Multi-warehouse stock, orders, dispatch and collections.',
   chal=['Orders arrive through many channels','No single view of stock across warehouses','Collections tracked in spreadsheets'],
   solv=['CRM quotations that convert to orders','Multi-warehouse inventory with transfers','Receivables ageing and follow-up reminders'],mods=['erp','crm']),
- dict(id='construction',name='Construction & Projects',icon='build',short='Site-wise job costing, material tracking and contractor billing.',
+ dict(id='construction',name='Services & Projects',icon='build',short='Site-wise job costing, material tracking and contractor billing.',
   chal=['Costs known only after the project ends','Material issued to sites is hard to track','Equipment moves between sites without records'],
   solv=['Project-wise budgets and cost tracking','Site stores with material issue and returns','Asset transfers between sites with history'],mods=['erp','asset-management','hrms']),
  dict(id='services',name='Professional Services',icon='brief',short='Projects, timesheets, billing and people in one place.',
