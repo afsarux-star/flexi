@@ -172,7 +172,7 @@ PROJECTS = [
   challenge='Each plant kept its own stock and cost sheets, so consolidated numbers took days and rarely matched.',solution='A single ERP with plant-wise warehouses, BOM-based production and consolidated accounts updated in real time.'),
  dict(tag='Distribution',ind='distribution',title='Order-to-cash, end to end',desc='Quotes, orders, dispatch and invoicing connected for a regional distribution network.',mods=['ERP','CRM'],img=U('photo-1586528116311-ad8dd3c8310d'),c='#1f3a3a',
   challenge='Orders arrived by phone and WhatsApp, and dispatch and billing were handled in separate tools.',solution='CRM quotations converting to ERP sales orders, with dispatch tracking and automatic invoicing.'),
- dict(tag='Construction',ind='construction',title='Site-wise job costing',desc='Material, labour and expenses tracked per site, with live cost against budget.',mods=['ERP','Assets'],img=U('photo-1541888946425-d81bb19240f5'),c='#4a2a1c',
+ dict(tag='Construction',ind='project-management',title='Site-wise job costing',desc='Material, labour and expenses tracked per site, with live cost against budget.',mods=['ERP','Assets'],img=U('photo-1541888946425-d81bb19240f5'),c='#4a2a1c',
   challenge='Project costs were only known after the job was finished, making overruns hard to control.',solution='Site-wise stores, material issue and labour costing with budget-versus-actual dashboards for every project.'),
  dict(tag='Services',ind='services',title='HRMS & payroll transformation',desc='Attendance, leave and payroll moved off spreadsheets and posted straight to the ledger.',mods=['HRMS','Payroll'],img=U('photo-1522071820081-009f0129c71c'),c='#2b2b3a',
   challenge='Payroll was prepared manually every month from attendance registers and leave forms.',solution='Device-based attendance, online leave approvals and rule-based payroll posting to accounts.'),
@@ -202,7 +202,7 @@ INDUSTRIES = [
  dict(id='distribution',name='Trading & Distribution',icon='bag',short='Multi-warehouse stock, orders, dispatch and collections.',
   chal=['Orders arrive through many channels','No single view of stock across warehouses','Collections tracked in spreadsheets'],
   solv=['CRM quotations that convert to orders','Multi-warehouse inventory with transfers','Receivables ageing and follow-up reminders'],mods=['erp','crm']),
- dict(id='construction',name='Services & Projects',icon='build',short='Site-wise job costing, material tracking and contractor billing.',
+ dict(id='project-management',name='Project Management',icon='build',short='Site-wise job costing, material tracking and contractor billing.',
   chal=['Costs known only after the project ends','Material issued to sites is hard to track','Equipment moves between sites without records'],
   solv=['Project-wise budgets and cost tracking','Site stores with material issue and returns','Asset transfers between sites with history'],mods=['erp','asset-management','hrms']),
  dict(id='services',name='Project Management',icon='brief',short='Projects, timesheets, billing and people in one place.',
@@ -810,6 +810,11 @@ def industry_pages():
     for i in INDUSTRIES:
         if i['id'] != 'manufacturing':
             industry_page(i)
+    # old address for Project Management (was Construction & Projects)
+    os.makedirs('industries/construction', exist_ok=True)
+    open('industries/construction/index.html', 'w').write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Project Management — FlexiNex Technologies</title>'
+        '<link rel="canonical" href="../project-management/"><meta http-equiv="refresh" content="0; url=../project-management/"></head>'
+        '<body><a href="../project-management/">Project Management</a></body></html>')
     # keep the old manufacturing address working
     open('industries/manufacturing.html', 'w').write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Manufacturing — FlexiNex Technologies</title>'
         '<link rel="canonical" href="manufacturing/"><meta http-equiv="refresh" content="0; url=manufacturing/"></head>'

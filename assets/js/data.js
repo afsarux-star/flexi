@@ -473,7 +473,7 @@ window.FX = {
   },
   {
    "tag": "Construction",
-   "ind": "construction",
+   "ind": "project-management",
    "title": "Site-wise job costing",
    "desc": "Material, labour and expenses tracked per site, with live cost against budget.",
    "mods": [
@@ -571,8 +571,8 @@ window.FX = {
    "name": "Trading & Distribution"
   },
   {
-   "id": "construction",
-   "name": "Services & Projects"
+   "id": "project-management",
+   "name": "Project Management"
   },
   {
    "id": "services",
