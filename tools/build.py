@@ -74,6 +74,7 @@ CONTACT = dict(
   address='Flat No. 2, Plot No. 1051, I Block, 35th Street, 18th Main Road, Anna Nagar, Chennai, Tamil Nadu 600040',
   email='sales@flexinextechnologies.com', phone1='+91 70922 03304', phone2='+91 98403 36165',
   tel1='+917092203304', tel2='+919840336165')
+EMAIL_HTML = CONTACT['email'].replace('@', '@<wbr>')   # lets long addresses break after the @ on small screens
 
 PRODUCTS = [
  dict(slug='erp', short='ERP', name='Enterprise Resource Planning', icon='erp', silk='violet',
@@ -95,7 +96,7 @@ PRODUCTS = [
   flow=[('Indent','Department raises a need','doc'),('Purchase order','Approved and sent to vendor','cart'),('Goods receipt','Stock checked into stores','box'),('Invoice','Matched to PO and GRN','invoice'),('Payment','Posted to the ledger','wallet')],
   benefits=[('One version of the truth','Sales, stores and accounts work from the same data, so month-end stops being a reconciliation exercise.'),('Live stock visibility','Know what is on hand, on order and committed across every location.'),('Faster decisions','Dashboards update as transactions happen — no waiting for spreadsheets.')],
   faqs=[('Can ERP be set up for our existing chart of accounts?','Yes. Masters such as your chart of accounts, items, customers and vendors are configured during implementation, and existing data can be migrated.'),('Does ERP work with HRMS and CRM?','Yes. Payroll from HRMS posts into ERP accounts, and CRM quotations convert directly into ERP sales orders — no re-entry.'),('Can we start with only accounts and inventory?','Yes. You can switch on the parts you need first and add purchase, production or other modules later.')],
-  mini=dict(t='Sales Orders',s='This week',k=[('Orders','148'),('Value','₹62.4 L'),('Dispatched','91%')],rows=[('SO-2481 · Kumar Traders','Dispatched','g'),('SO-2480 · Apex Industries','Packing','v'),('SO-2479 · Sri Balaji Agencies','Invoice due','o'),('SO-2478 · Nova Retail','Dispatched','g')])),
+  mini=dict(t='Sales Orders',s='This week',k=[('Orders','148'),('Value','₹62.4\u00a0L'),('Dispatched','91%')],rows=[('SO-2481 · Kumar Traders','Dispatched','g'),('SO-2480 · Apex Industries','Packing','v'),('SO-2479 · Sri Balaji Agencies','Invoice due','o'),('SO-2478 · Nova Retail','Dispatched','g')])),
  dict(slug='hrms', short='HRMS', name='Human Resource Management', icon='hrms', silk='plum', shift='.6',
   tag='People, attendance and payroll — connected.',
   intro='Hire-to-retire people management with attendance, leave and payroll built in, posting straight into your accounts.',
@@ -323,7 +324,7 @@ def page(path, title, desc, body, current='', extra_head=''):
   {drawer}
   <div class="subs">{drawer_subs}</div>
   <div style="margin-top:20px">{btn("Book a demo","~/contact.html")}</div>
-  <div class="dfoot"><span>{CONTACT["email"]}</span><span>{CONTACT["phone1"]} · {CONTACT["phone2"]}</span></div>
+  <div class="dfoot"><span>{EMAIL_HTML}</span><span>{CONTACT["phone1"]} · {CONTACT["phone2"]}</span></div>
 </div>
 
 <main id="main">
@@ -342,7 +343,7 @@ def page(path, title, desc, body, current='', extra_head=''):
       <div><h6>Products</h6><ul>{footer_prod}</ul></div>
       <div><h6>Industries</h6><ul>{footer_ind}</ul></div>
       <div><h6>Company</h6><ul><li><a href="~/about.html">About us</a></li><li><a href="~/projects.html">Projects</a></li><li><a href="~/about.html#process">How we work</a></li><li><a href="~/contact.html">Contact</a></li></ul></div>
-      <div><h6>Contact</h6><ul><li><a href="mailto:{CONTACT["email"]}">{CONTACT["email"]}</a></li><li><a href="tel:{CONTACT["tel1"]}">{CONTACT["phone1"]}</a></li><li><a href="tel:{CONTACT["tel2"]}">{CONTACT["phone2"]}</a></li><li><a href="~/contact.html#visit">{CONTACT["address"]}</a></li></ul></div>
+      <div><h6>Contact</h6><ul><li><a href="mailto:{CONTACT["email"]}">{EMAIL_HTML}</a></li><li><a href="tel:{CONTACT["tel1"]}">{CONTACT["phone1"]}</a></li><li><a href="tel:{CONTACT["tel2"]}">{CONTACT["phone2"]}</a></li><li><a href="~/contact.html#visit">{CONTACT["address"]}</a></li></ul></div>
     </div>
     <div class="foot-wave" aria-hidden="true"><div class="wave-gl" data-wave></div><div class="wordmark">FLEXINEX</div></div>
     <div class="fbot"><span>© <span data-year>2026</span> FlexiNex Technologies. All rights reserved.</span><a href="#main" class="to-top">Back to top ↑</a></div>
@@ -652,7 +653,7 @@ def about_page():
 <section class="sec-sm" id="visit"><div class="wrap"><div class="office r">
   <div class="oi"><span class="eyebrow">Visit us</span><h2 class="h3">Our Chennai office</h2>
     <p class="muted">{CONTACT["address"]}</p>
-    <p><a href="mailto:{CONTACT["email"]}" class="tlink">{CONTACT["email"]}</a></p>
+    <p><a href="mailto:{CONTACT["email"]}" class="tlink">{EMAIL_HTML}</a></p>
     <p class="muted">{CONTACT["phone1"]} · {CONTACT["phone2"]}</p>
     <div class="btns">{btn("Get directions","https://www.google.com/maps/search/?api=1&query=" + quote_plus(CONTACT["address"]),"sm ink").replace('<a ','<a target="_blank" rel="noopener" ')}</div></div>
   <iframe title="FlexiNex office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={quote_plus(CONTACT['address'])}&z=15&output=embed"></iframe>
@@ -690,7 +691,7 @@ def contact_page():
       <div class="btns" style="justify-content:center;margin-top:1.6rem">{btn("Back to home","~/index.html","sm ink")}{tlink("Explore products","~/products.html")}</div></div>
   </form>
   <aside class="side-cards">
-    <a class="scard r" href="mailto:{CONTACT["email"]}"><span class="ic">{ic("mail")}</span><span><small>Email</small><b>{CONTACT["email"]}</b></span></a>
+    <a class="scard r" href="mailto:{CONTACT["email"]}"><span class="ic">{ic("mail")}</span><span><small>Email</small><b>{EMAIL_HTML}</b></span></a>
     <a class="scard r" href="tel:{CONTACT["tel1"]}"><span class="ic">{ic("phone")}</span><span><small>Sales enquiries</small><b>{CONTACT["phone1"]} · {CONTACT["phone2"]}</b></span></a>
     <a class="scard r" href="#visit"><span class="ic">{ic("pin")}</span><span><small>Office</small><b>{CONTACT["address"]}</b></span></a>
     <div class="scard dk r"><span class="eyebrow" style="color:#c7d2fe">What happens next</span>

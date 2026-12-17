@@ -67,7 +67,7 @@ window.FX = {
      ],
      [
       "Value",
-      "₹62.4 L"
+      "₹62.4 L"
      ],
      [
       "Dispatched",

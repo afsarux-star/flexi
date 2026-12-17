@@ -662,7 +662,8 @@ a.scard:hover{transform:translateX(4px)}
   .burger{display:grid}
   .nav-r .btn{display:none}
   .conn,.why,.faq,.builder,.contact-grid,.ind-detail{grid-template-columns:1fr;gap:3rem}
-  .why-l,.result,.side-cards,.ind-nav{position:static}
+  .why-l,.side-cards,.ind-nav{position:static}
+  .result{position:relative;top:auto}
   .ind-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}
   .ind-nav a{white-space:nowrap}
   .pstage{grid-template-columns:1fr}
@@ -1071,3 +1072,45 @@ a.scard:hover{transform:translateX(4px)}
 .mega.sm{width:700px}
 .mega.sm .mega-list{grid-template-columns:1fr 1fr}
 .mega.sm .mega-list a:last-child{grid-column:1/-1;border-top:1px solid var(--line);border-radius:0 0 14px 14px;margin-top:4px;padding-top:.9rem}
+
+/* ================= responsive fixes ================= */
+/* product tabs: fit every tab on phones (no clipped, sideways-scrolling pill bar) */
+@media (max-width:640px){
+  .ptabs{display:grid;grid-template-columns:repeat(6,1fr);width:100%;border-radius:22px;gap:4px;overflow:visible}
+  .ptabs .ptab{grid-column:span 2;padding:.7rem .4rem;font-size:.92rem;text-align:center}
+  .ptabs .ptab:nth-of-type(4){grid-column:2 / span 2}
+  .ptabs .ptab.on{background:var(--ink)}
+  .ptabs .pill{display:none}
+}
+
+/* buttons: long labels wrap cleanly instead of overflowing a fixed-height pill */
+@media (max-width:640px){
+  .btn .l{height:auto;min-height:50px;padding:.72rem 1.35rem;line-height:1.25;font-size:1rem;text-align:left}
+  .btn .a{width:50px;height:50px;flex:none;align-self:center}
+  .btn.sm .l{min-height:44px}
+  .btn.sm .a{width:44px;height:44px}
+  .btns{flex-wrap:wrap}
+}
+/* industries quick-links bar (horizontal on tablet/phone) */
+@media (max-width:1100px){
+  .ind-nav{gap:6px;margin:0 calc(var(--gut) * -1);padding:4px var(--gut)}
+  .ind-nav a{flex:none;white-space:nowrap}
+}
+/* email & long words never split mid-word */
+.fgrid ul a[href^="mailto"]{overflow-wrap:normal;word-break:normal}
+/* dashboard figures stay on one line */
+.mini .mk b{white-space:nowrap}
+@media (max-width:560px){
+  .mini .mk{gap:7px}
+  .mini .mk div{padding:10px 9px}
+  .mini .mk b{font-size:.98rem}
+  .fgrid > div:last-child{grid-column:1/-1}
+}
+/* projects intro card: keep the illustration above the heading on narrow cards */
+@media (max-width:860px){
+  .pc.intro{position:relative;background-size:100% auto!important;background-position:center calc(var(--iy,0px))!important}
+  .pc.intro{--iy:-44px}
+  .pc.intro::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(79,70,229,0) 26%,#4f46e5 50%);pointer-events:none}
+  .pc.intro > *{position:relative;z-index:1}
+  .pc.intro h3{font-size:1.75rem}
+}
