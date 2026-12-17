@@ -417,6 +417,33 @@ MODAL = f'''<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-
   <div class="box"><button class="x" aria-label="Close">{ic("x", sw="2")}</button><div class="mimg"></div><div class="mbody"></div></div></div>'''
 
 # ------------------------------------------------------------------ HOME
+# ------------------------------------------------------------------ CLIENT LOGOS (home, under the hero)
+# Logos live in assets/img/clients/ as one-colour transparent PNGs (160px tall).
+CLIENTS = [('bright-metal-finishers','Bright Metal Finishers'),('dmw','DMW'),('tharagai','Tharagai Readymades'),
+ ('sal','Scientific Agriculture Laboratory'),('indotech','Indotech Metals'),('sieg','SIEG'),('eau-chemical','Eau Chemical'),
+ ('lakshmi-vacuum','Lakshmi Vacuum'),('hypertech','Hypertech Solutions'),('evergreen-agri-farm','Evergreen Agri Farm'),
+ ('hi-tech-tin-containers','Hi Tech Tin Containers'),('bright-electro-process','Bright Electro Process'),('alfa-marine','AL-FA Inc Marine'),
+ ('lohan-rajo','Lohan Rajo'),('rj-enterprise','RJ Enterprise'),('sivaga','Sivaga Technologies')]
+
+def client_logo(slug, name, hidden=False):
+    # Optical sizing: every logo gets the same visual area, capped in height and width,
+    # so wide wordmarks and square marks look equally weighted.
+    from PIL import Image
+    w0, h0 = Image.open(os.path.join(ROOT, 'assets/img/clients', slug + '.png')).size
+    r = w0 / h0; area = 3900
+    w = (area * r) ** .5; h = w / r
+    if h > 50: h = 50; w = h * r
+    if w > 168: w = 168; h = w / r
+    alt = '' if hidden else E(name)
+    li = '<li aria-hidden="true">' if hidden else '<li>'
+    return f'{li}<img src="~/assets/img/clients/{slug}.png" alt="{alt}" width="{round(w)}" height="{round(h)}" loading="lazy" decoding="async"></li>'
+
+def clients_strip():
+    a = ''.join(client_logo(s, n) for s, n in CLIENTS)
+    b = ''.join(client_logo(s, n, True) for s, n in CLIENTS)
+    return f'''<section class="clients" aria-label="Our clients"><div class="wrap"><p class="clients-t">Trusted by growing businesses</p></div>
+<div class="marquee"><ul class="mq-track">{a}{b}</ul></div></section>'''
+
 def home():
     dash = f'''<div class="laptop" id="laptop"><div class="rise"><div class="bezel"><div class="screen" id="screen"><div class="screen-in" id="screenIn">
   <div class="d-mac"><b>FlexiNex</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><div class="r"><span id="macDate">Mon Dec 14</span><span id="macTime">9:41 AM</span></div></div>
@@ -508,7 +535,7 @@ def home():
   </div>
   {dash}
 </div></section>
-{facts}{products}{builder}{hs}{why_block()}{steps_block()}{industries}{faq_block(FAQ_HOME)}{cta_band()}{MODAL}
+{clients_strip()}{facts}{products}{builder}{hs}{why_block()}{steps_block()}{industries}{faq_block(FAQ_HOME)}{cta_band()}{MODAL}
 <p class="wrap sample" style="margin-top:-30px;padding-bottom:20px">Dashboard figures, project cards and names shown on this page are illustrative samples.</p>'''
     page('index.html','FlexiNex Technologies — ERP, HRMS, CRM & Asset Management','FlexiNex Technologies builds connected ERP, HRMS, CRM and Asset Management software for growing businesses. Based in Chennai, India.', body)
 
