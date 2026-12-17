@@ -205,7 +205,7 @@ INDUSTRIES = [
  dict(id='construction',name='Services & Projects',icon='build',short='Site-wise job costing, material tracking and contractor billing.',
   chal=['Costs known only after the project ends','Material issued to sites is hard to track','Equipment moves between sites without records'],
   solv=['Project-wise budgets and cost tracking','Site stores with material issue and returns','Asset transfers between sites with history'],mods=['erp','asset-management','hrms']),
- dict(id='services',name='Professional Services',icon='brief',short='Projects, timesheets, billing and people in one place.',
+ dict(id='services',name='Project Management',icon='brief',short='Projects, timesheets, billing and people in one place.',
   chal=['Billing depends on manual timesheets','Leads and proposals tracked in email','Payroll prepared by hand'],
   solv=['Client and project billing in ERP','CRM pipeline with follow-ups','HRMS attendance and payroll'],mods=['crm','hrms','erp']),
  dict(id='retail',name='Multi-branch Retail',icon='store',short='Branch stock, transfers and asset registers across locations.',

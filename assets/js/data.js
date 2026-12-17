@@ -576,7 +576,7 @@ window.FX = {
   },
   {
    "id": "services",
-   "name": "Professional Services"
+   "name": "Project Management"
   },
   {
    "id": "retail",
