@@ -208,9 +208,9 @@ INDUSTRIES = [
  dict(id='distribution',name='Trading & Distribution',icon='bag',short='Purchasing, multi-warehouse stock, pricing, orders, dispatch and accounts.',
   chal=['Stock levels inaccurate across warehouses and branches','Inconsistent pricing, discounts and margins','Slow processing of large order volumes','Credit limits and overdue payments hard to track'],
   solv=['Multi-warehouse inventory with batch and serial tracking','Customer-specific pricing, discounts and credit limits','Enquiry-to-invoice sales and dispatch management','Product, customer and branch-wise MIS'],mods=['erp','crm']),
- dict(id='project-management',name='Project Management',icon='build',short='Site-wise job costing, material tracking and contractor billing.',
-  chal=['Costs known only after the project ends','Material issued to sites is hard to track','Equipment moves between sites without records'],
-  solv=['Project-wise budgets and cost tracking','Site stores with material issue and returns','Asset transfers between sites with history'],mods=['erp','asset-management','hrms']),
+ dict(id='project-management',name='Project Management',icon='build',short='Planning, budgets, resources, materials, billing and project profitability.',
+  chal=['Budgets hard to monitor against actual spend','Materials not available when projects need them','Little visibility into progress and delays','No consolidated view of project profitability'],
+  solv=['Project planning, timelines and responsibilities','Budgets and project-wise cost control','Material planning and issues against projects','Project billing, MIS and profitability analysis'],mods=['erp','asset-management','hrms']),
  dict(id='services',name='Professional Services',icon='brief',short='Projects, timesheets, billing and people in one place.',
   chal=['Billing depends on manual timesheets','Leads and proposals tracked in email','Payroll prepared by hand'],
   solv=['Client and project billing in ERP','CRM pipeline with follow-ups','HRMS attendance and payroll'],mods=['crm','hrms','erp']),
@@ -936,6 +936,60 @@ RICH['distribution'] = dict(
   cta_t='Take your trading & distribution business further.',
   cta_l='Success depends on how efficiently you manage products, suppliers, customers, inventory and finances. FlexiNex ERP connects these functions, reduces complexity and gives you the visibility to grow.')
 
+RICH['project-management'] = dict(
+  art='erp', eyebrow='Industries · Project Management',
+  headline='Plan better. Execute smarter. Deliver projects with confidence.',
+  lead='Plan, execute, monitor and control your projects on one integrated platform, with full visibility over resources, costs, billing and financial performance.',
+  tagline='One integrated platform for every project you run.',
+  intro=['Managing projects requires effective coordination of people, materials, budgets, timelines and multiple activities. Without proper planning and continuous monitoring, businesses often run into delays, cost overruns, resource constraints and limited visibility into overall project performance.',
+         'Disconnected systems and manual processes make it hard to track progress, control expenditure, manage resources and evaluate profitability. FlexiNex ERP connects project execution with procurement, inventory, resource management and financial operations, whether you run engineering projects, construction activities, infrastructure developments, industrial installations, maintenance contracts or client assignments.'],
+  flow=[('Plan','cal'),('Budget','wallet'),('Resources','people'),('Materials','box'),('Execution','target'),('Billing & MIS','chart')],
+  flow_t='Every stage of the project lifecycle, connected',
+  promises=[('Execution control','Plan, execute, monitor and control every project.'),
+            ('Cost visibility','Budgets, expenses and commitments tracked at every stage.'),
+            ('Project profitability','Revenue, costs and profit evaluated project by project.')],
+  chal_t='Addressing your business challenges.', chal_l='What businesses managing multiple projects commonly face.',
+  chal=[('Project planning & scheduling','Hard to define activities, assign responsibilities, set timelines and track milestones.','cal'),
+        ('Budget & cost control','Approved budgets are hard to monitor against actual expenditure and commitments.','wallet'),
+        ('Resource management','Manpower, materials, machinery and equipment poorly allocated and utilised.','people'),
+        ('Material & procurement coordination','Materials not available on time; project-specific buying is hard to manage.','cart'),
+        ('Project progress monitoring','Little visibility into completed activities, pending tasks, progress and delays.','clock'),
+        ('Expense tracking','Labour, material, subcontracting, travel and other costs are hard to consolidate.','invoice'),
+        ('Project profitability','No consolidated view of project-wise revenue, expenditure, variations and profit.','chart')],
+  caps_t='How FlexiNex ERP helps your business.',
+  caps=[('Project planning & management','Structured project information and better coordination between project teams and management.','cal',
+         ['Create and organise project records','Define project activities','Establish timelines','Assign responsibilities']),
+        ('Project budgeting & cost control','Better financial control throughout the project lifecycle.','wallet',
+         ['Prepare project budgets','Actual expenditure against approved estimates','Project-wise cost tracking','Budget variations identified early']),
+        ('Resource & manpower management','Visibility into how people and equipment are used across projects.','people',
+         ['Project manpower requirements','Resource allocation','Associated resource costs','Utilisation of personnel and equipment across projects']),
+        ('Material & procurement management','Control over material consumption, stock utilisation and procurement costs.','box',
+         ['Project material requirement planning','Procurement coordination','Inventory availability','Material issues against individual projects']),
+        ('Project execution & progress monitoring','Delays and operational issues surfaced for management attention.','target',
+         ['Project activities and work completion','Pending tasks','Execution status','Visibility into overall project progress']),
+        ('Project expenses & financial management','A consolidated view of project expenditure, integrated with accounts.','ledger',
+         ['Material costs','Labour expenses','Subcontracting charges','Travel and other operational costs','Integration with financial accounting']),
+        ('Project billing & revenue management','Visibility into customer billing and project revenue.','invoice',
+         ['Project-related billing information','Revenue from individual projects','Customer billing','Outstanding financial commitments']),
+        ('Project-wise MIS & profitability','Consolidated information for informed business decisions.','chart',
+         ['Budgets against actual expenditure','Project revenue','Resource utilisation','Project-wise profitability'])],
+  models_t='Designed for different project-based businesses.',
+  models=[('Construction & infrastructure companies','','build'),('Engineering & EPC contractors','','gear'),
+          ('Industrial installation & maintenance companies','','wrench'),('Electrical & mechanical contractors','','plug'),
+          ('Fabrication & manufacturing projects','','factory'),('Interior design & fit-out companies','','store'),
+          ('IT & professional service providers','','brief'),('Equipment installation & commissioning companies','','tool'),
+          ('Project-based trading & distribution businesses','','truck')],
+  why_t='Why choose FlexiNex ERP.',
+  why=[('Centralised project information','Activities, resources and transactions in one integrated platform.'),('Better budget control','Expenditure monitored against approved budgets and estimates.'),
+       ('Resource optimisation','Better allocation and use of manpower, materials and equipment.'),('Procurement coordination','Project requirements connected with purchasing and inventory.'),
+       ('Improved cost visibility','Expenses and financial commitments tracked at every stage.'),('Execution monitoring','Visibility into project progress and operational performance.'),
+       ('Financial accountability','Project-wise revenue, costs and profitability evaluated.'),('Integrated business operations','Projects connected with finance, sales, purchase, stores and inventory.'),
+       ('Scalable project management','Multiple projects and locations on one ERP platform.')],
+  cta_t='Deliver projects with greater control and confidence.',
+  cta_l='Successful projects need effective planning, seamless coordination, financial discipline and continuous monitoring. FlexiNex ERP connects your project operations with procurement, inventory, resources and accounts, across the whole project lifecycle.')
+
+NUM_WORDS = {5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine',10:'Ten'}
+
 def rich_industry_page(i):
     d = RICH[i['id']]
     contact = '~/contact.html?industry=' + i['id'] + '&modules=' + ','.join(i['mods'])
@@ -966,7 +1020,7 @@ def rich_industry_page(i):
                      f'<h3>{E(t)}</h3><p>{E(s)}</p><ul>' + ''.join(f'<li>{ic("check", sw="2.4")}{E(x)}</li>' for x in b) + '</ul></div>'
                      for k, (t, s, k2, b) in enumerate(d['caps']))
     caps = ('<section class="sec" id="capabilities"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Our solution</span>'
-        f'<h2 class="h2 r">{E(d["caps_t"])}</h2></div><p class="lead r">Seven connected capabilities on one database. Select one to see what it covers.</p></div>'
+        f'<h2 class="h2 r">{E(d["caps_t"])}</h2></div><p class="lead r">{NUM_WORDS.get(len(d['caps']), len(d['caps']))} connected capabilities on one database. Select one to see what it covers.</p></div>'
         f'<div class="capx r" data-capx><div class="capx-list" role="tablist" aria-label="Capabilities">{tabs}</div><div class="capx-ps">{panels}</div></div></div></section>')
 
     cmp = ''
@@ -981,18 +1035,20 @@ def rich_industry_page(i):
           f'<div class="cmp-cols">{col("a", a_t, a_i, a_l)}{col("b", b_t, b_i, b_l)}</div></div></div></section>')
 
     mcards = ''.join(f'<div class="model r"><span class="ic">{ic(k2)}</span><div><h3>{E(t)}</h3>{f"<p>{E(s)}</p>" if s else ""}</div></div>' for t, s, k2 in d['models'])
-    if len(d['models']) % 4:
+    m3 = len(d['models']) % 4 and not len(d['models']) % 3
+    if len(d['models']) % 4 and not m3:
         mcards += f'<a class="model model-cta r" href="{contact}"><div><h3>Something different?</h3><p>Tell us how your business runs.</p></div><span class="lc-go">{ic("arrow", sw="2")}</span></a>'
     models = (f'<section class="sec{"" if cmp else " paper"}"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Who it is for</span>'
         f'<h2 class="h2 r">{E(d["models_t"])}</h2></div><p class="lead r">FlexiNex ERP is configured around the operational requirements of each business model.</p></div>'
-        f'<div class="models">{mcards}</div></div></section>')
+        f'<div class="models{" c3" if m3 else ""}">{mcards}</div></div></section>')
 
     wcards = ''.join(f'<div class="why-i r"><span class="wn">{k+1:02d}</span><h3>{E(t)}</h3><p>{E(s)}</p></div>' for k, (t, s) in enumerate(d['why']))
-    if len(d['why']) % 4:
+    w3 = len(d['why']) % 4 and not len(d['why']) % 3
+    if len(d['why']) % 4 and not w3:
         wcards += f'<a class="why-i why-cta r" href="{contact}"><h3>See it on your own processes</h3><span class="tlink">Book a demo {ic("right", sw="2")}</span></a>'
     why = ('<section class="sec dark why-sec"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Why FlexiNex ERP</span>'
         f'<h2 class="h2 r">{E(d["why_t"])}</h2></div><p class="lead r">Business outcomes, not just software features.</p></div>'
-        f'<div class="whys">{wcards}</div></div></section>')
+        f'<div class="whys{" c3" if w3 else ""}">{wcards}</div></div></section>')
 
     body = hero + intro + chal + caps + cmp + models + why + cta_band(title=E(d['cta_t']), lead=E(d['cta_l']), mods=','.join(i['mods']))
     page(f'industries/{i["id"]}/index.html', i['name'] + ' ERP — FlexiNex Technologies',

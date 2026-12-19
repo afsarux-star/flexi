@@ -1116,3 +1116,5 @@ a.scard:hover{transform:translateX(4px)}
 }
 /* long hero headlines (e.g. three-sentence taglines) stay compact */
 .ph h1.long{font-size:clamp(2.1rem,3.9vw,3.7rem);max-width:22ch;line-height:1.06}
+/* nine-item lists sit in a balanced 3 x 3 grid on desktop */
+@media (min-width:1101px){.models.c3,.whys.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
