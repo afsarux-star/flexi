@@ -211,9 +211,9 @@ INDUSTRIES = [
  dict(id='project-management',name='Project Management',icon='build',short='Planning, budgets, resources, materials, billing and project profitability.',
   chal=['Budgets hard to monitor against actual spend','Materials not available when projects need them','Little visibility into progress and delays','No consolidated view of project profitability'],
   solv=['Project planning, timelines and responsibilities','Budgets and project-wise cost control','Material planning and issues against projects','Project billing, MIS and profitability analysis'],mods=['erp','asset-management','hrms']),
- dict(id='services',name='Professional Services',icon='brief',short='Projects, timesheets, billing and people in one place.',
-  chal=['Billing depends on manual timesheets','Leads and proposals tracked in email','Payroll prepared by hand'],
-  solv=['Client and project billing in ERP','CRM pipeline with follow-ups','HRMS attendance and payroll'],mods=['crm','hrms','erp']),
+ dict(id='automotive',name='Automotive & Auto Components',icon='gear',short='Production, inventory, quality, traceability and supplier management for auto parts makers.',
+  chal=['Large component and finished-goods variety across locations','Production schedules and BOM materials hard to coordinate','Batch and serial traceability hard to maintain','Little visibility into manufacturing costs'],
+  solv=['Inventory with batch and serial tracking','Production planning, BOM and material consumption','Quality inspection and traceability records','Manufacturing cost, MIS and profitability'],mods=['erp','asset-management','hrms']),
  dict(id='logistics',name='Logistics & Supply Chain',icon='truck',short='Warehouses, orders, dispatch and freight costs from procurement to delivery.',
   chal=['Stock movement across warehouses hard to track','Shipments, dispatches and deliveries hard to coordinate','Little visibility of freight and vehicle costs','No consolidated view of operations and profit'],
   solv=['Multi-warehouse inventory and stock movement','Order, dispatch and delivery documentation','Transportation and freight cost tracking','Finance and MIS connected to operations'],mods=['erp','crm'])
@@ -611,7 +611,7 @@ def industries_page():
 <section class="sec"><div class="wrap ind-detail"><nav class="ind-nav" aria-label="Industries">{nav}</nav><div>{blocks}
 <p class="sample">Industry list and examples to be confirmed by FlexiNex.</p></div></div></section>
 {cta_band(title="Don't see your industry?", lead='FlexiNex is configured per trade. Tell us how your business runs and we will show you how it fits.')}'''
-    page('industries.html','Industries — FlexiNex Technologies','How FlexiNex ERP, HRMS, CRM and Asset Management fit manufacturing, retail and e-commerce, trading and distribution, project management, professional services, and logistics and supply chain.', body, current='industries.html')
+    page('industries.html','Industries — FlexiNex Technologies','How FlexiNex ERP, HRMS, CRM and Asset Management fit manufacturing, retail and e-commerce, trading and distribution, project management, automotive and auto components, and logistics and supply chain.', body, current='industries.html')
 
 # ------------------------------------------------------------------ PROJECTS
 def projects_page():
@@ -988,6 +988,54 @@ RICH['project-management'] = dict(
   cta_t='Deliver projects with greater control and confidence.',
   cta_l='Successful projects need effective planning, seamless coordination, financial discipline and continuous monitoring. FlexiNex ERP connects your project operations with procurement, inventory, resources and accounts, across the whole project lifecycle.')
 
+RICH['automotive'] = dict(
+  art='erp', eyebrow='Industries · Automotive & Auto Components',
+  headline='Drive operational excellence. Improve production efficiency. Accelerate growth.',
+  lead='Procurement, inventory, production, quality, sales and finance on one integrated platform, for automotive component manufacturers, auto ancillaries, spare parts distributors and engineering businesses.',
+  tagline='One integrated platform for automotive manufacturing.',
+  intro=['The automotive and auto components industry demands precision, quality, timely production and efficient supply chain management. Complex manufacturing processes, multiple components, supplier relationships, inventory requirements and delivery commitments become harder to manage as operations expand. Disconnected systems and manual processes often lead to production delays, material shortages, inventory discrepancies, quality issues and limited visibility into manufacturing costs.',
+         'FlexiNex ERP brings your key operations together on one integrated platform, streamlining procurement, inventory, production, quality management, sales and financial operations. Whether you are an automotive component manufacturer, auto ancillary, spare parts distributor or engineering business, it helps improve operational control, optimise resources and support sustainable growth.'],
+  flow=[('Suppliers','people'),('Inventory','box'),('Production','factory'),('Quality','shield'),('Dispatch','truck'),('Accounts','ledger')],
+  flow_t='From raw material to delivered part, connected',
+  promises=[('Production efficiency','Better material planning and manufacturing coordination.'),
+            ('Quality & traceability','Batch- and serial-wise identification across operations.'),
+            ('Cost visibility','Production expenses and manufacturing profitability in view.')],
+  chal_t='Addressing your business challenges.', chal_l='What automotive and auto component businesses commonly face.',
+  chal=[('Inventory complexity','Large product varieties, components, raw materials and finished goods across locations.','box'),
+        ('Production planning','Material availability, production schedules, BOM requirements and shop-floor activities to coordinate.','cal'),
+        ('Supplier management','Timely procurement of quality materials while controlling purchase costs and supplier performance.','people'),
+        ('Quality & traceability','Batch- and serial-wise identification and quality monitoring throughout operations.','shield'),
+        ('Cost management','Raw material consumption, production expenses and manufacturing cost variations to track.','wallet'),
+        ('Order fulfilment','Customer orders, delivery schedules and commitments managed without disrupting production.','truck'),
+        ('Business visibility','Accurate information on production performance, inventory, sales and profitability.','search')],
+  caps_t='How FlexiNex ERP helps your business.',
+  caps=[('Inventory & warehouse management','Raw materials, components, semi-finished and finished goods, managed accurately.','box',
+         ['Stock movement visibility','Batch and serial numbers','Warehouse transfers','Inventory valuation']),
+        ('Production & manufacturing management','Improved manufacturing efficiency, from plan to finished goods.','factory',
+         ['Production planning','BOM management','Material requirements and production orders','Material consumption','Work-in-progress and finished goods','Production costs']),
+        ('Procurement & supplier management','Critical components and raw materials available on time.','cart',
+         ['Purchase requisitions','Supplier records','Purchase orders and goods receipts','Purchase price variations','Procurement planning']),
+        ('Quality & traceability management','Support for quality assurance and product traceability.','shield',
+         ['Batch and serial number tracking','Visibility of materials and finished products','Quality inspection records','Material movement monitoring']),
+        ('Sales & order management','Sales, production and warehouse teams working together.','doc',
+         ['Customer enquiries and quotations','Sales orders','Invoicing and dispatch','Pending orders and delivery commitments']),
+        ('Financial & cost management','Procurement, production, inventory and sales integrated with accounts.','ledger',
+         ['Manufacturing costs','Operational expenses','Receivables and payables','Overall business profitability']),
+        ('Business intelligence & MIS','Meaningful information for informed management decisions.','chart',
+         ['Production performance','Material consumption','Inventory ageing','Purchase trends','Sales performance','Product-wise profitability'])],
+  models_t='Designed for different automotive businesses.',
+  models=[('Automotive component manufacturers','','factory'),('Auto ancillary industries','','gear'),
+          ('Automobile spare parts manufacturers','','wrench'),('Automobile spare parts distributors','','truck'),
+          ('Precision engineering & machining units','','target'),('Sheet metal & fabrication industries','','tool'),
+          ('Plastic & rubber component manufacturers','','box'),('Automobile parts trading & wholesale businesses','','bag')],
+  why_t='Why choose FlexiNex ERP.',
+  why=[('Integrated operations','Procurement, production, inventory, sales and finance connected.'),('Production efficiency','Better material planning and manufacturing coordination.'),
+       ('Inventory accuracy','Better control over components and finished goods.'),('Quality & traceability','Improved product identification and material tracking.'),
+       ('Cost visibility','Production expenses and manufacturing profitability monitored.'),('Supply chain coordination','Stronger supplier management and customer fulfilment.'),
+       ('Scalable business management','Expansion across warehouses and manufacturing locations.'),('Management insights','Consolidated operational and financial information.')],
+  cta_t='Accelerate your automotive business.',
+  cta_l='In an industry where precision, quality and timely delivery define success, every function has to work together. FlexiNex ERP connects manufacturing, procurement, inventory, sales and finance, helping you improve efficiency, strengthen control and build a competitive business.')
+
 NUM_WORDS = {5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine',10:'Ten'}
 
 def rich_industry_page(i):
@@ -1088,6 +1136,10 @@ def industry_pages():
             rich_industry_page(i)
         elif i['id'] != 'manufacturing':
             industry_page(i)
+    # Professional Services became Automotive & Auto Components
+    os.makedirs('industries/services', exist_ok=True)
+    open('industries/services/index.html', 'w').write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Automotive & Auto Components — FlexiNex Technologies</title>'
+        '<link rel="canonical" href="../automotive/"><meta http-equiv="refresh" content="0; url=../automotive/"></head><body><a href="../automotive/">Automotive &amp; Auto Components</a></body></html>')
     # Education was removed from the industry list; send its old address to the overview
     os.makedirs('industries/education', exist_ok=True)
     open('industries/education/index.html', 'w').write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Industries — FlexiNex Technologies</title>'
