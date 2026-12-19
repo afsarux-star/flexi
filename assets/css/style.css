@@ -1114,3 +1114,5 @@ a.scard:hover{transform:translateX(4px)}
   .pc.intro > *{position:relative;z-index:1}
   .pc.intro h3{font-size:1.75rem}
 }
+/* long hero headlines (e.g. three-sentence taglines) stay compact */
+.ph h1.long{font-size:clamp(2.1rem,3.9vw,3.7rem);max-width:22ch;line-height:1.06}

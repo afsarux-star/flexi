@@ -205,9 +205,9 @@ INDUSTRIES = [
  dict(id='retail',name='Retail & e-Commerce',icon='store',short='Stores, online orders, inventory, billing and customers on one platform.',
   chal=['Stock levels inaccurate across outlets and channels','Stores, online and wholesale on separate systems','Stock-outs, excess stock and slow movers','Slow order processing and fulfilment'],
   solv=['Centralised inventory with barcode and batch tracking','Integrated retail, wholesale and online sales','E-commerce order management and returns','Procurement, customer credit and accounts connected'],mods=['erp','crm']),
- dict(id='distribution',name='Trading & Distribution',icon='bag',short='Multi-warehouse stock, orders, dispatch and collections.',
-  chal=['Orders arrive through many channels','No single view of stock across warehouses','Collections tracked in spreadsheets'],
-  solv=['CRM quotations that convert to orders','Multi-warehouse inventory with transfers','Receivables ageing and follow-up reminders'],mods=['erp','crm']),
+ dict(id='distribution',name='Trading & Distribution',icon='bag',short='Purchasing, multi-warehouse stock, pricing, orders, dispatch and accounts.',
+  chal=['Stock levels inaccurate across warehouses and branches','Inconsistent pricing, discounts and margins','Slow processing of large order volumes','Credit limits and overdue payments hard to track'],
+  solv=['Multi-warehouse inventory with batch and serial tracking','Customer-specific pricing, discounts and credit limits','Enquiry-to-invoice sales and dispatch management','Product, customer and branch-wise MIS'],mods=['erp','crm']),
  dict(id='project-management',name='Project Management',icon='build',short='Site-wise job costing, material tracking and contractor billing.',
   chal=['Costs known only after the project ends','Material issued to sites is hard to track','Equipment moves between sites without records'],
   solv=['Project-wise budgets and cost tracking','Site stores with material issue and returns','Asset transfers between sites with history'],mods=['erp','asset-management','hrms']),
@@ -374,7 +374,7 @@ def page_hero(crumbs, eyebrow, title, lead, ctas, side='', silk='violet', shift=
     <div>
       <nav class="crumbs lift" aria-label="Breadcrumb">{cr}</nav>
       <span class="eyebrow lift">{eyebrow}</span>
-      <h1 class="split" style="margin-top:1.1rem"{accent}>{title}</h1>
+      <h1 class="split{' long' if len(title) > 60 else ''}" style="margin-top:1.1rem"{accent}>{title}</h1>
       <p class="lead lift">{lead}</p>
       <div class="btns lift">{ctas}</div>
     </div>
@@ -888,6 +888,54 @@ RICH = {
   cta_l='From procurement and warehouse management to dispatch, distribution and financial control, FlexiNex ERP brings your critical operations together. Request a personalised demo.'),
 }
 
+RICH['distribution'] = dict(
+  art='erp', eyebrow='Industries · Trading & Distribution',
+  headline='Simplify trading operations. Strengthen distribution. Accelerate business growth.',
+  lead='Purchasing, inventory, sales, orders, warehouses and accounts on one integrated platform, for wholesalers, distributors, dealers, importers and multi-location trading companies.',
+  tagline='One integrated platform for trading and distribution.',
+  intro=['Trading and distribution businesses operate in a highly competitive environment where efficient procurement, accurate inventory, competitive pricing and timely order fulfilment are critical. Multiple suppliers, product categories, warehouses, customer accounts and distribution channels become harder to manage as volumes grow.',
+         'Disconnected systems and manual processes lead to inventory discrepancies, procurement inefficiencies, delayed orders, pricing inconsistencies and limited visibility into profitability. FlexiNex ERP brings purchasing, inventory, sales, order management, warehouse operations and financial accounting together, with the control you need to scale with confidence.'],
+  flow=[('Suppliers','people'),('Purchase','cart'),('Warehouse','box'),('Sales orders','doc'),('Dispatch','truck'),('Accounts','ledger')],
+  flow_t='From supplier to customer, on one platform',
+  promises=[('Improve efficiency','Products, suppliers, customers, inventory and finances connected.'),
+            ('Strengthen financial control','Outstanding payments, cash flow, pricing and margins in view.'),
+            ('Accelerate growth','Expand across branches, warehouses and distribution networks.')],
+  chal_t='Addressing your business challenges.', chal_l='What trading and distribution businesses commonly face.',
+  chal=[('Inventory management','Hard to keep stock levels accurate across warehouses, branches and product categories.','box'),
+        ('Procurement inefficiencies','Multiple suppliers, purchase prices, lead times and replenishment needs to manage.','cart'),
+        ('Pricing & margin control','Keeping pricing consistent, customer discounts in check and margins healthy.','tag'),
+        ('Order processing delays','Large volumes of enquiries, quotations, sales orders and dispatches.','clock'),
+        ('Customer credit management','Credit limits, outstanding balances and overdue payments to monitor.','wallet'),
+        ('Warehouse coordination','Stock transfers, goods receipts, picking, packing and dispatch to manage.','scan'),
+        ('Limited business visibility','Hard to analyse product profitability, customer performance and stock movement.','search')],
+  caps_t='How FlexiNex ERP helps your business.',
+  caps=[('Inventory & warehouse management','Complete visibility of inventory across warehouses and business locations.','box',
+         ['Product categories and stock movements','Batch and serial number tracking','Stock transfers between locations','Inventory valuation','Replenishment requirements']),
+        ('Purchase & procurement management','Streamlined buying with better supplier control.','cart',
+         ['Supplier management','Purchase requisitions and purchase orders','Goods receipts and purchase invoices','Supplier-wise pricing and purchase history','Outstanding purchase commitments']),
+        ('Sales & order management','The complete sales cycle, from enquiry to invoice.','doc',
+         ['Customer enquiries and quotations','Sales orders','Invoicing and returns','Pending order visibility','Customer commitments in view']),
+        ('Pricing & customer management','Pricing, credit and customer records in one place.','tag',
+         ['Customer-specific pricing','Discount structures','Credit limits and payment terms','Centralised customer records','Purchase history, outstanding balances and customer-wise sales']),
+        ('Distribution & dispatch management','Sales, warehouse and dispatch teams working together.','truck',
+         ['Stock allocation','Delivery documentation','Inter-branch transfers','Dispatch-related transactions','Timely order fulfilment']),
+        ('Financial & accounting management','Purchasing, sales and inventory integrated with accounts.','ledger',
+         ['Receivables and payables','Cash flow','Expenses','Inventory valuation','Overall business profitability']),
+        ('Business intelligence & MIS','Meaningful business information for better decisions.','chart',
+         ['Product-wise sales analysis','Stock ageing and inventory movement','Purchase trends','Customer profitability and supplier performance','Branch-wise business reports'])],
+  models_t='Designed for different trading & distribution businesses.',
+  models=[('Electrical & electronics distributors','','plug'),('Hardware & building material traders','','build'),
+          ('Industrial tools & equipment suppliers','','gear'),('Fasteners & engineering products distributors','','link'),
+          ('Paints & packaging material traders','','box'),('Furniture & furniture hardware dealers','','store'),
+          ('FMCG & consumer goods distributors','','cart'),('Wholesale & import-export businesses','','globe')],
+  why_t='Why choose FlexiNex ERP.',
+  why=[('Integrated business management','Procurement, inventory, sales and finance on one platform.'),('Multi-warehouse visibility','Stock availability and movements across locations.'),
+       ('Better procurement control','Improved supplier coordination and purchasing decisions.'),('Pricing & margin management','Control over customer pricing, discounts and profitability.'),
+       ('Efficient order processing','Customer orders, invoicing and dispatch streamlined.'),('Financial transparency','Outstanding payments, cash flow and performance monitored.'),
+       ('Scalable operations','Expansion across branches, warehouses and distribution networks.'),('Management insights','Timely, consolidated information for informed decisions.')],
+  cta_t='Take your trading & distribution business further.',
+  cta_l='Success depends on how efficiently you manage products, suppliers, customers, inventory and finances. FlexiNex ERP connects these functions, reduces complexity and gives you the visibility to grow.')
+
 def rich_industry_page(i):
     d = RICH[i['id']]
     contact = '~/contact.html?industry=' + i['id'] + '&modules=' + ','.join(i['mods'])
@@ -921,19 +969,21 @@ def rich_industry_page(i):
         f'<h2 class="h2 r">{E(d["caps_t"])}</h2></div><p class="lead r">Seven connected capabilities on one database. Select one to see what it covers.</p></div>'
         f'<div class="capx r" data-capx><div class="capx-list" role="tablist" aria-label="Capabilities">{tabs}</div><div class="capx-ps">{panels}</div></div></div></section>')
 
-    (a_t, a_i, a_l), (b_t, b_i, b_l) = d['cmp']
-    col = lambda key, t, k2, l: (f'<div class="cmp-col" data-side="{key}"><div class="cmp-h"><span class="ic">{ic(k2)}</span><h3>{E(t)}</h3></div><ul>'
-                                 + ''.join(f'<li style="--i:{j}">{ic("check", sw="2.4")}{E(x)}</li>' for j, x in enumerate(l)) + '</ul></div>')
-    cmp = ('<section class="sec paper"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Two sides</span>'
-        f'<h2 class="h2 r">{E(d["cmp_t"])}</h2></div><p class="lead r">{E(d["cmp_l"])}</p></div>'
-        f'<div class="cmp r" data-cmp data-on="a"><div class="cmp-sw" role="group" aria-label="Choose a focus">'
-        f'<button type="button" data-s="a" aria-pressed="true">{E(a_t)}</button><button type="button" data-s="b" aria-pressed="false">{E(b_t)}</button><i class="knob"></i></div>'
-        f'<div class="cmp-cols">{col("a", a_t, a_i, a_l)}{col("b", b_t, b_i, b_l)}</div></div></div></section>')
+    cmp = ''
+    if d.get('cmp'):
+      (a_t, a_i, a_l), (b_t, b_i, b_l) = d['cmp']
+      col = lambda key, t, k2, l: (f'<div class="cmp-col" data-side="{key}"><div class="cmp-h"><span class="ic">{ic(k2)}</span><h3>{E(t)}</h3></div><ul>'
+                                   + ''.join(f'<li style="--i:{j}">{ic("check", sw="2.4")}{E(x)}</li>' for j, x in enumerate(l)) + '</ul></div>')
+      cmp = ('<section class="sec paper"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Two sides</span>'
+          f'<h2 class="h2 r">{E(d["cmp_t"])}</h2></div><p class="lead r">{E(d["cmp_l"])}</p></div>'
+          f'<div class="cmp r" data-cmp data-on="a"><div class="cmp-sw" role="group" aria-label="Choose a focus">'
+          f'<button type="button" data-s="a" aria-pressed="true">{E(a_t)}</button><button type="button" data-s="b" aria-pressed="false">{E(b_t)}</button><i class="knob"></i></div>'
+          f'<div class="cmp-cols">{col("a", a_t, a_i, a_l)}{col("b", b_t, b_i, b_l)}</div></div></div></section>')
 
     mcards = ''.join(f'<div class="model r"><span class="ic">{ic(k2)}</span><div><h3>{E(t)}</h3>{f"<p>{E(s)}</p>" if s else ""}</div></div>' for t, s, k2 in d['models'])
     if len(d['models']) % 4:
         mcards += f'<a class="model model-cta r" href="{contact}"><div><h3>Something different?</h3><p>Tell us how your business runs.</p></div><span class="lc-go">{ic("arrow", sw="2")}</span></a>'
-    models = ('<section class="sec"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Who it is for</span>'
+    models = (f'<section class="sec{"" if cmp else " paper"}"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Who it is for</span>'
         f'<h2 class="h2 r">{E(d["models_t"])}</h2></div><p class="lead r">FlexiNex ERP is configured around the operational requirements of each business model.</p></div>'
         f'<div class="models">{mcards}</div></div></section>')
 
