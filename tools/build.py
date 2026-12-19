@@ -339,7 +339,7 @@ def page(path, title, desc, body, current='', extra_head=''):
     </div>
     <div class="fgrid">
       <div><a href="~/index.html" class="brand"><img src="~/assets/img/brand/flexinex-logo-full.png" alt="FlexiNex Technologies — Flexible Technology. Smarter Technology." class="logo-full" width="252" height="90"></a>
-        <p>Flexible Solutions. Smarter Technology. Connected ERP, HRMS, CRM and asset software for growing businesses.</p></div>
+        <p>We are a Chennai team building connected ERP, HRMS, CRM and asset management software for growing businesses — and staying with our clients long after go-live.</p></div>
       <div><h6>Products</h6><ul>{footer_prod}</ul></div>
       <div><h6>Industries</h6><ul>{footer_ind}</ul></div>
       <div><h6>Company</h6><ul><li><a href="~/about.html">About us</a></li><li><a href="~/projects.html">Projects</a></li><li><a href="~/about.html#process">How we work</a></li><li><a href="~/contact.html">Contact</a></li></ul></div>
