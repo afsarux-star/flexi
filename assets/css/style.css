@@ -1118,3 +1118,8 @@ a.scard:hover{transform:translateX(4px)}
 .ph h1.long{font-size:clamp(2.1rem,3.9vw,3.7rem);max-width:22ch;line-height:1.06}
 /* nine-item lists sit in a balanced 3 x 3 grid on desktop */
 @media (min-width:1101px){.models.c3,.whys.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* industry overview: heading and copy span the full width, copy in two columns */
+.ov .h2{max-width:none;text-wrap:balance}
+.ov-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(32px,5vw,72px);margin-top:clamp(22px,2.6vw,34px)}
+.ov-cols .lead{max-width:none;margin:0}
+@media (max-width:860px){.ov-cols{grid-template-columns:1fr}}

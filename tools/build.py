@@ -1001,8 +1001,8 @@ def rich_industry_page(i):
     nodes = ''.join(f'<li style="--i:{k}"><span class="fv-ic">{ic(k2)}</span><b>{E(t)}</b></li>' for k, (t, k2) in enumerate(d['flow']))
     prom = ''.join(f'<div class="fv-p"><span>0{k+1}</span><h4>{E(t)}</h4><p>{E(s)}</p></div>' for k, (t, s) in enumerate(d['promises']))
     intro = ('<section class="sec"><div class="wrap">'
-        '<div class="head-row"><div><span class="eyebrow r">Overview</span>'
-        f'<h2 class="h2 r">{E(d["tagline"])}</h2></div><div>' + ''.join(f'<p class="lead r">{E(p)}</p>' for p in d['intro']) + '</div></div>'
+        '<div class="ov"><span class="eyebrow r">Overview</span>'
+        f'<h2 class="h2 r">{E(d["tagline"])}</h2><div class="ov-cols">' + ''.join(f'<p class="lead r">{E(p)}</p>' for p in d['intro']) + '</div></div>'
         f'<div class="flowv r" style="--n:{n}"><canvas class="gl" data-silk="indigo" data-shift=".25"></canvas>'
         f'<div class="fv-h"><span class="eyebrow" style="color:#c7d2fe">How it connects</span><h3>{E(d["flow_t"])}</h3></div>'
         f'<ol class="fv-track">{nodes}</ol><div class="fv-ps">{prom}</div></div></div></section>')
