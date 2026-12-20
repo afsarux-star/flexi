@@ -1146,7 +1146,7 @@ def digital_page(i):
         for k, (t, icn, short, s, b) in enumerate(d['services']))
     bscenes, pscenes = dx_scenes()
     stage = ('<div class="dx-stage" id="dx-stage" data-s="0" role="tabpanel" aria-live="polite"><div class="dx-glow"></div><div class="dx-tilt">'
-             '<div class="dx-browser"><div class="dx-bar"><i></i><i></i><i></i><span class="dx-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>yourbusiness.com</span></div>'
+             '<div class="dx-browser"><div class="dx-bar"><i></i><i></i><i></i><span class="dx-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>https://flexinextechnologies.com/</span></div>'
              f'<div class="dx-screen">{bscenes}</div></div>'
              f'<div class="dx-phone"><span class="notch"></span><div class="dx-pscreen">{pscenes}</div></div>'
              '</div></div>')
