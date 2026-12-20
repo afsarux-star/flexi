@@ -789,7 +789,17 @@ def manufacturing_page():
         f'<div class="lib-grid" id="libGrid">{cards}</div>'
         '<div class="lib-empty" id="libEmpty" hidden><h3>No brochures match those filters.</h3><p class="muted">Try a different keyword or clear the filters.</p>'
         '<button type="button" class="btn-o" id="libClear">Clear filters</button></div></div></section>')
-    body = hero + capsec + libsec + faq_block(MFG_FAQ, title='Manufacturing questions.') + cta_band(title='See FlexiNex running on your shop floor.', mods='erp,hrms,asset-management')
+    flow = [('Planning', 'cal'), ('Purchase', 'cart'), ('Stores', 'box'), ('Production', 'factory'), ('Quality', 'shield'), ('Dispatch', 'truck')]
+    prom = [('Live shop-floor visibility', 'Every work order, operation and machine, as it happens.'),
+            ('Full traceability', 'Each finished lot traced back to its raw-material batches and forward to the customer.'),
+            ('True costing', 'Material, labour and overhead costs per order, product and plant.')]
+    nodes = ''.join(f'<li style="--i:{k}"><span class="fv-ic">{ic(k2)}</span><b>{E(t)}</b></li>' for k, (t, k2) in enumerate(flow))
+    ps = ''.join(f'<div class="fv-p"><span>0{k+1}</span><h4>{E(t)}</h4><p>{E(x)}</p></div>' for k, (t, x) in enumerate(prom))
+    flowsec = ('<section class="sec flow-sec"><div class="wrap">'
+        f'<div class="flowv r" style="--n:{len(flow)}"><canvas class="gl" data-silk="indigo" data-shift=".25"></canvas>'
+        '<div class="fv-h"><span class="eyebrow" style="color:#c7d2fe">How it connects</span><h3>From raw material to finished goods, on one platform</h3></div>'
+        f'<ol class="fv-track">{nodes}</ol><div class="fv-ps">{ps}</div></div></div></section>')
+    body = hero + flowsec + capsec + libsec + faq_block(MFG_FAQ, title='Manufacturing questions.') + cta_band(title='See FlexiNex running on your shop floor.', mods='erp,hrms,asset-management')
     page('industries/manufacturing/index.html', 'Manufacturing ERP — FlexiNex Technologies',
          'FlexiNex for manufacturers: production planning, costing, job work, subcontracting, quality, maintenance and payroll, plus a brochure library by product, industry and role.',
          body, current='industries.html')

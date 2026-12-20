@@ -1313,3 +1313,7 @@ a.scard:hover{transform:translateX(4px)}
 /* keep laptop content clear of the overlapping phone */
 .bs{inset:0 19% 0 0}
 .b3 .hub{left:50%}
+/* manufacturing: process-flow card sits directly under the hero */
+.flow-sec{padding-top:clamp(40px,5vw,72px)}
+.flow-sec .flowv{margin-top:0}
+.flow-sec + .sec{padding-top:0}
