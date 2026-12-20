@@ -1059,12 +1059,12 @@ DIGI = dict(
       'At FlexiNex Technologies, we transform business ideas into practical technology solutions through mobile application development, website development, customised web applications and related IT services.',
       'From establishing your digital presence to developing applications that simplify business processes, we help businesses use technology to improve productivity, enhance customer experiences and accelerate growth.'],
   services=[
-    ('Mobile application development','phone','Mobile apps',
-     'Intuitive, feature-rich mobile applications that keep your business connected with customers, employees and business partners.',
-     ['Android and iOS application development','Business and enterprise mobile applications','Customer and employee engagement applications','Custom mobile applications based on business requirements','API and third-party application integration']),
     ('Website design & development','monitor','Websites',
      'A professional online presence with modern, responsive and user-friendly websites that reflect your brand and business identity.',
      ['Corporate and business websites','Responsive website design','E-commerce website development','Product and service portfolio websites','Website redesign, enhancement and maintenance']),
+    ('Mobile application development','phone','Mobile apps',
+     'Intuitive, feature-rich mobile applications that keep your business connected with customers, employees and business partners.',
+     ['Android and iOS application development','Business and enterprise mobile applications','Customer and employee engagement applications','Custom mobile applications based on business requirements','API and third-party application integration']),
     ('Custom web application development','code','Web applications',
      'Customised web applications designed around your specific operational requirements, to simplify business processes.',
      ['Custom business applications','Workflow and process automation','Customer and vendor portals','Business dashboards and reporting applications','Database-driven web applications','Integration with existing business systems']),
@@ -1090,13 +1090,13 @@ def _sk(cls='', w=''):
 def dx_scenes():
     # Browser scenes (laptop) and phone scenes, one per service. Purely illustrative UI, no data.
     b = [
-      # 0 mobile apps: app admin
-      '<div class="bs b0"><div class="b0-side">' + ''.join(_sk('', w) for w in ['70%','55%','62%','48%']) + '</div><div class="b0-main">'
-      + _sk('h', '40%') + ''.join(f'<div class="row" style="--d:{k}"><span class="av"></span>{_sk("", "38%")}{_sk("pill", "")}</div>' for k in range(5)) + '</div></div>',
       # 1 website
       '<div class="bs b1"><div class="b1-nav"><span class="lg"></span>' + _sk('', '9%') + _sk('', '9%') + _sk('', '9%') + '<span class="cta"></span></div>'
       '<div class="b1-hero"><div>' + _sk('xl', '82%') + _sk('xl', '58%') + _sk('', '70%') + '<span class="btnk"></span></div><div class="b1-art"></div></div>'
       '<div class="b1-cards">' + ''.join(f'<div class="c" style="--d:{k}"><span class="ic"></span>{_sk("", "70%")}{_sk("", "50%")}</div>' for k in range(3)) + '</div></div>',
+      # 0 mobile apps: app admin
+      '<div class="bs b0"><div class="b0-side">' + ''.join(_sk('', w) for w in ['70%','55%','62%','48%']) + '</div><div class="b0-main">'
+      + _sk('h', '40%') + ''.join(f'<div class="row" style="--d:{k}"><span class="av"></span>{_sk("", "38%")}{_sk("pill", "")}</div>' for k in range(5)) + '</div></div>',
       # 2 custom web apps: dashboard
       '<div class="bs b2"><div class="b2-side">' + ''.join(f'<span class="{"on" if k == 1 else ""}"></span>' for k in range(6)) + '</div><div class="b2-main">'
       '<div class="kpis">' + ''.join(f'<div style="--d:{k}">{_sk("", "50%")}{_sk("big", "70%")}</div>' for k in range(3)) + '</div>'
@@ -1114,10 +1114,10 @@ def dx_scenes():
       + '<div class="deploy"><em>Enhancement release</em><span class="track"><span></span></span></div></div>',
     ]
     p = [
-      '<div class="ps p0"><div class="p-top">' + _sk('', '46%') + '<span class="av"></span></div><div class="p-card"></div>'
-      + ''.join(f'<div class="p-row" style="--d:{k}"><span class="ic"></span>{_sk("", "58%")}</div>' for k in range(3)) + '<div class="p-tabs"><span class="on"></span><span></span><span></span><span></span></div></div>',
       '<div class="ps p1"><div class="p1-nav"><span class="lg"></span><span class="burger"></span></div>' + _sk('xl', '86%') + _sk('xl', '60%') + '<span class="btnk"></span><div class="p1-art"></div>'
       + ''.join(f'<div class="c" style="--d:{k}"></div>' for k in range(2)) + '</div>',
+      '<div class="ps p0"><div class="p-top">' + _sk('', '46%') + '<span class="av"></span></div><div class="p-card"></div>'
+      + ''.join(f'<div class="p-row" style="--d:{k}"><span class="ic"></span>{_sk("", "58%")}</div>' for k in range(3)) + '<div class="p-tabs"><span class="on"></span><span></span><span></span><span></span></div></div>',
       '<div class="ps p2">' + _sk('h', '62%') + ''.join(f'<div class="flow" style="--d:{k}"><span class="ic"></span><div>{_sk("", "70%")}{_sk("", "45%")}</div><span class="chk"></span></div>' for k in range(3)) + '<span class="btnk wide"></span></div>',
       '<div class="ps p3">' + _sk('h', '55%') + ''.join(f'<div class="sync" style="--d:{k}"><span class="spin"></span>{_sk("", "55%")}</div>' for k in range(4)) + '</div>',
       '<div class="ps p4">' + _sk('h', '50%') + ''.join(f'<div class="note" style="--d:{k}"><span class="ic"></span><div>{_sk("", "75%")}{_sk("", "50%")}</div></div>' for k in range(3)) + '</div>',
