@@ -61,6 +61,9 @@ I = {
  'plug':'<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',
  'scan':'<path d="M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4M7 12h10"/>',
  'search':'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+ 'phone':'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ 'monitor':'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+ 'code':'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
  'truck':'<path d="M2 6h11v10H2zM13 10h4l4 4v2h-8z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
  'globe':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
 }
@@ -216,7 +219,10 @@ INDUSTRIES = [
   solv=['Inventory with batch and serial tracking','Production planning, BOM and material consumption','Quality inspection and traceability records','Manufacturing cost, MIS and profitability'],mods=['erp','asset-management','hrms']),
  dict(id='logistics',name='Logistics & Supply Chain',icon='truck',short='Warehouses, orders, dispatch and freight costs from procurement to delivery.',
   chal=['Stock movement across warehouses hard to track','Shipments, dispatches and deliveries hard to coordinate','Little visibility of freight and vehicle costs','No consolidated view of operations and profit'],
-  solv=['Multi-warehouse inventory and stock movement','Order, dispatch and delivery documentation','Transportation and freight cost tracking','Finance and MIS connected to operations'],mods=['erp','crm'])
+  solv=['Multi-warehouse inventory and stock movement','Order, dispatch and delivery documentation','Transportation and freight cost tracking','Finance and MIS connected to operations'],mods=['erp','crm']),
+ dict(id='web-mobility',name='Web Development & Mobility',icon='phone',svc=True,short='Mobile apps, websites, custom web applications, integrations and ongoing support.',
+  chal=['Mobile application development','Website design & development','Custom web application development','API & system integration','Application maintenance & support'],
+  solv=['Business-focused approach','Customised development','Seamless integration with your systems','Continued support beyond go-live'],mods=[])
 ]
 
 WHY = [
@@ -522,7 +528,7 @@ def home():
     <div class="pc end"><h3>Your project could be next.</h3><p>See every project, filter by industry and module.</p>{btn("View all projects","~/projects.html","sm")}</div>
   </div></div></section>'''
 
-    inds = ''.join(f'<a href="{ind_href(i)}" class="ind"><span class="ar">{ic("arrow", sw="2")}</span><span class="ic">{ic(i["icon"])}</span><h3>{i["name"]}</h3><p>{i["short"]}</p></a>' for i in INDUSTRIES)
+    inds = ''.join(f'<a href="{ind_href(i)}" class="ind"><span class="ar">{ic("arrow", sw="2")}</span><span class="ic">{ic(i["icon"])}</span><h3>{i["name"]}</h3><p>{i["short"]}</p></a>' for i in INDUSTRIES if not i.get('svc'))
     industries = f'''<section class="sec paper"><div class="wrap">
   <div class="head-row"><div><span class="eyebrow r">Industries</span><h2 class="h2 r">Configured for the way your industry runs.</h2></div><div class="r">{tlink("See all industries","~/industries.html")}</div></div>
   <div class="ind-grid r">{inds}</div></div></section>'''
@@ -594,10 +600,17 @@ def product_page(p):
     page(p['url'], f'{p["name"]} — FlexiNex Technologies', p['intro'], body, current='products.html')
 
 # ------------------------------------------------------------------ INDUSTRIES
+def svc_block(i):
+    items = ''.join(f"<li>{ic('check', sw='2.4')}{c}</li>" for c in i["chal"])
+    why = ''.join(f"<li>{ic('check', sw='2.4')}{c}</li>" for c in i["solv"])
+    return (f'<article class="ind-block r" id="{i["id"]}"><div class="hd"><span class="ic">{ic(i["icon"])}</span><div><h2>{i["name"]}</h2><p class="muted">{i["short"]}</p></div></div>'
+            f'<div class="solv"><h4>What we build</h4><ul>{items}</ul></div><div class="solv"><h4>Why FlexiNex Technologies</h4><ul>{why}</ul></div>'
+            f'<div class="foot"><div></div><div class="btns">{tlink("View full page", ind_href(i))}{btn("Discuss your project", "~/contact.html?industry=" + i["id"], "sm")}</div></div></article>')
+
 def industries_page():
     nav = ''.join(f'<a href="#{i["id"]}"><i></i>{i["name"]}</a>' for i in INDUSTRIES)
     names = {p['slug']:(p['name'] if p['slug']!='erp' else 'ERP') for p in PRODUCTS}
-    blocks = ''.join(f'''<article class="ind-block r" id="{i["id"]}">
+    blocks = ''.join(svc_block(i) if i.get('svc') else f'''<article class="ind-block r" id="{i["id"]}">
   <div class="hd"><span class="ic">{ic(i["icon"])}</span><div><h2>{i["name"]}</h2><p class="muted">{i["short"]}</p></div></div>
   {f'<p class="ind-intro">{i["intro"]}</p>' if i.get("intro") else ''}
   {('<div class="ind-caps">' + ''.join(f'<div class="cap"><span class="ic">{ic(k)}</span><div><b>{t}</b><span>{d}</span></div></div>' for t,d,k in i["caps"]) + '</div>') if i.get("caps") else ''}
@@ -1036,6 +1049,122 @@ RICH['automotive'] = dict(
   cta_t='Accelerate your automotive business.',
   cta_l='In an industry where precision, quality and timely delivery define success, every function has to work together. FlexiNex ERP connects manufacturing, procurement, inventory, sales and finance, helping you improve efficiency, strengthen control and build a competitive business.')
 
+# ------------------------------------------------------------------ WEB DEVELOPMENT & MOBILITY (Digital Solutions & Technology Services)
+# Content from "Digital Solutions & Technology Services" (client-supplied).
+DIGI = dict(
+  headline='Innovate. Develop. Transform your digital presence.',
+  lead='Mobile applications, websites, custom web applications and integrations, designed around your business objectives and built to grow with you.',
+  ov_t='Business ideas, turned into practical technology solutions.',
+  ov=['In today\u2019s digital-first business environment, technology is essential for reaching customers, improving operational efficiency and creating new business opportunities. Businesses need reliable, scalable and user-friendly digital solutions that align with their objectives and evolving requirements.',
+      'At FlexiNex Technologies, we transform business ideas into practical technology solutions through mobile application development, website development, customised web applications and related IT services.',
+      'From establishing your digital presence to developing applications that simplify business processes, we help businesses use technology to improve productivity, enhance customer experiences and accelerate growth.'],
+  services=[
+    ('Mobile application development','phone','Mobile apps',
+     'Intuitive, feature-rich mobile applications that keep your business connected with customers, employees and business partners.',
+     ['Android and iOS application development','Business and enterprise mobile applications','Customer and employee engagement applications','Custom mobile applications based on business requirements','API and third-party application integration']),
+    ('Website design & development','monitor','Websites',
+     'A professional online presence with modern, responsive and user-friendly websites that reflect your brand and business identity.',
+     ['Corporate and business websites','Responsive website design','E-commerce website development','Product and service portfolio websites','Website redesign, enhancement and maintenance']),
+    ('Custom web application development','code','Web applications',
+     'Customised web applications designed around your specific operational requirements, to simplify business processes.',
+     ['Custom business applications','Workflow and process automation','Customer and vendor portals','Business dashboards and reporting applications','Database-driven web applications','Integration with existing business systems']),
+    ('API & system integration','plug','Integrations',
+     'Different applications and business platforms connected into one unified, efficient technology environment.',
+     ['API development and integration','ERP and third-party application integration','Payment gateway integration','E-commerce platform integration','Data exchange and synchronisation solutions']),
+    ('Application maintenance & support','shield','Maintenance & support',
+     'Digital applications that stay reliable, efficient and aligned with your changing business needs.',
+     ['Website and application maintenance','Bug fixing and performance optimisation','Application upgrades and enhancements','Technical troubleshooting and support','Ongoing maintenance services'])],
+  why=[('Business-focused approach','Technology solutions aligned with your business objectives.','target'),
+       ('Customised development','Applications designed around your unique requirements.','code'),
+       ('User-friendly solutions','A focus on functionality, usability and customer experience.','people'),
+       ('Seamless integration','Your applications connected with existing business systems.','plug'),
+       ('Scalable technology','Solutions that evolve as your business grows.','chart'),
+       ('Continued support','Assistance beyond development and deployment.','shield')],
+)
+
+def _sk(cls='', w=''):
+    # skeleton line used inside the device mock-ups
+    st = f' style="width:{w}"' if w else ''
+    return f'<i class="sk {cls}"{st}></i>'
+
+def dx_scenes():
+    # Browser scenes (laptop) and phone scenes, one per service. Purely illustrative UI, no data.
+    b = [
+      # 0 mobile apps: app admin
+      '<div class="bs b0"><div class="b0-side">' + ''.join(_sk('', w) for w in ['70%','55%','62%','48%']) + '</div><div class="b0-main">'
+      + _sk('h', '40%') + ''.join(f'<div class="row" style="--d:{k}"><span class="av"></span>{_sk("", "38%")}{_sk("pill", "")}</div>' for k in range(5)) + '</div></div>',
+      # 1 website
+      '<div class="bs b1"><div class="b1-nav"><span class="lg"></span>' + _sk('', '9%') + _sk('', '9%') + _sk('', '9%') + '<span class="cta"></span></div>'
+      '<div class="b1-hero"><div>' + _sk('xl', '82%') + _sk('xl', '58%') + _sk('', '70%') + '<span class="btnk"></span></div><div class="b1-art"></div></div>'
+      '<div class="b1-cards">' + ''.join(f'<div class="c" style="--d:{k}"><span class="ic"></span>{_sk("", "70%")}{_sk("", "50%")}</div>' for k in range(3)) + '</div></div>',
+      # 2 custom web apps: dashboard
+      '<div class="bs b2"><div class="b2-side">' + ''.join(f'<span class="{"on" if k == 1 else ""}"></span>' for k in range(6)) + '</div><div class="b2-main">'
+      '<div class="kpis">' + ''.join(f'<div style="--d:{k}">{_sk("", "50%")}{_sk("big", "70%")}</div>' for k in range(3)) + '</div>'
+      '<div class="b2-grid"><div class="bars">' + ''.join(f'<b style="--h:{h}%;--d:{k}"></b>' for k, h in enumerate([42, 64, 50, 78, 58, 88, 70])) + '</div>'
+      '<div class="tbl">' + ''.join(f'<div style="--d:{k}">{_sk("", "60%")}<span class="st"></span></div>' for k in range(4)) + '</div></div></div></div>',
+      # 3 API & integration: hub and spokes
+      '<div class="bs b3"><svg viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true">'
+      + ''.join(f'<path id="dxp{k}" d="M200 115 L{x} {y}"/>' for k, (x, y) in enumerate([(70, 50), (330, 50), (70, 180), (330, 180)]))
+      + ''.join(f'<circle r="3.2" class="pk"><animateMotion dur="{2.2 + k * .35}s" repeatCount="indefinite" keyPoints="{"0;1" if k % 2 else "1;0"}" keyTimes="0;1" calcMode="linear"><mpath href="#dxp{k}"/></animateMotion></circle>' for k in range(4))
+      + '</svg><div class="hub"><span>Your application</span></div>'
+      + ''.join(f'<div class="node n{k}"><span>{t}</span></div>' for k, t in enumerate(['ERP', 'Payment gateway', 'E-commerce', 'Third-party apps'])) + '</div>',
+      # 4 maintenance & support: status board
+      '<div class="bs b4"><div class="b4-head">' + _sk('h', '34%') + '<span class="ok">All systems running</span></div>'
+      + ''.join(f'<div class="st-row" style="--d:{k}"><span class="dot"></span><em>{t}</em><span class="pill">Operational</span></div>' for k, t in enumerate(['Website', 'Mobile app', 'Web application', 'Integrations']))
+      + '<div class="deploy"><em>Enhancement release</em><span class="track"><span></span></span></div></div>',
+    ]
+    p = [
+      '<div class="ps p0"><div class="p-top">' + _sk('', '46%') + '<span class="av"></span></div><div class="p-card"></div>'
+      + ''.join(f'<div class="p-row" style="--d:{k}"><span class="ic"></span>{_sk("", "58%")}</div>' for k in range(3)) + '<div class="p-tabs"><span class="on"></span><span></span><span></span><span></span></div></div>',
+      '<div class="ps p1"><div class="p1-nav"><span class="lg"></span><span class="burger"></span></div>' + _sk('xl', '86%') + _sk('xl', '60%') + '<span class="btnk"></span><div class="p1-art"></div>'
+      + ''.join(f'<div class="c" style="--d:{k}"></div>' for k in range(2)) + '</div>',
+      '<div class="ps p2">' + _sk('h', '62%') + ''.join(f'<div class="flow" style="--d:{k}"><span class="ic"></span><div>{_sk("", "70%")}{_sk("", "45%")}</div><span class="chk"></span></div>' for k in range(3)) + '<span class="btnk wide"></span></div>',
+      '<div class="ps p3">' + _sk('h', '55%') + ''.join(f'<div class="sync" style="--d:{k}"><span class="spin"></span>{_sk("", "55%")}</div>' for k in range(4)) + '</div>',
+      '<div class="ps p4">' + _sk('h', '50%') + ''.join(f'<div class="note" style="--d:{k}"><span class="ic"></span><div>{_sk("", "75%")}{_sk("", "50%")}</div></div>' for k in range(3)) + '</div>',
+    ]
+    return ''.join(b), ''.join(p)
+
+def digital_page(i):
+    d = DIGI
+    contact = '~/contact.html?industry=' + i['id']
+    hero = page_hero([('Home', '~/index.html'), ('Industries', '~/industries.html'), (i['name'], '')], 'Digital Solutions & Technology Services',
+        d['headline'], d['lead'],
+        btn('Discuss your project', contact, 'light') + '<a href="#services" class="btn-o">Explore services</a>',
+        silk='indigo', shift='.4', short=True, art='platform')
+
+    ribbon = ''.join(f'<button type="button" class="dx-chip r" data-go="{k}"><span class="ic">{ic(icn)}</span>{E(short)}</button>' for k, (t, icn, short, s, b) in enumerate(d['services']))
+    ov = ('<section class="sec"><div class="wrap"><div class="ov"><span class="eyebrow r">Overview</span>'
+          f'<h2 class="h2 r">{E(d["ov_t"])}</h2><div class="ov-cols c3">' + ''.join(f'<p class="lead r">{E(p)}</p>' for p in d['ov']) + '</div></div>'
+          f'<div class="dx-ribbon">{ribbon}</div></div></section>')
+
+    n = len(d['services'])
+    tabs = ''.join(
+        f'<div class="dx-item{" on" if k == 0 else ""}" data-i="{k}">'
+        f'<button type="button" role="tab" id="dx-t{k}" aria-selected="{"true" if k == 0 else "false"}" aria-controls="dx-stage" tabindex="{0 if k == 0 else -1}">'
+        f'<span class="n">{k+1:02d}</span><span class="ic">{ic(icn)}</span><span class="t">{E(t)}</span><i class="bar"></i></button>'
+        f'<div class="dx-body"><div><p>{E(s)}</p><ul>' + ''.join(f'<li>{ic("check", sw="2.4")}{E(x)}</li>' for x in b) + '</ul></div></div></div>'
+        for k, (t, icn, short, s, b) in enumerate(d['services']))
+    bscenes, pscenes = dx_scenes()
+    stage = ('<div class="dx-stage" id="dx-stage" data-s="0" role="tabpanel" aria-live="polite"><div class="dx-glow"></div><div class="dx-tilt">'
+             '<div class="dx-browser"><div class="dx-bar"><i></i><i></i><i></i><span class="dx-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>yourbusiness.com</span></div>'
+             f'<div class="dx-screen">{bscenes}</div></div>'
+             f'<div class="dx-phone"><span class="notch"></span><div class="dx-pscreen">{pscenes}</div></div>'
+             '</div></div>')
+    services = ('<section class="sec paper" id="services"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">What we build</span>'
+        '<h2 class="h2 r">Our digital solutions &amp; services.</h2></div><p class="lead r">Five services, from your first website to applications your whole business runs on. Select one to see it in action.</p></div>'
+        f'<div class="dx r" data-dx><div class="dx-list" role="tablist" aria-label="Services">{tabs}</div>{stage}</div></div></section>')
+
+    why = ('<section class="sec"><div class="wrap"><div class="head-row"><div><span class="eyebrow r">Why FlexiNex Technologies</span>'
+        '<h2 class="h2 r">Why choose FlexiNex Technologies.</h2></div><p class="lead r">One team for design, development, integration and ongoing support.</p></div>'
+        '<div class="spot-grid">' + ''.join(f'<div class="spot-card r"><span class="ic">{ic(icn)}</span><span class="wn">{k+1:02d}</span><h3>{E(t)}</h3><p>{E(s)}</p></div>' for k, (t, s, icn) in enumerate(d['why'])) + '</div></div></section>')
+
+    cta = cta_band(title='Have a website, app or integration in mind?',
+                   lead='From establishing your digital presence to applications that simplify business processes, tell us what you need and we will show you how we would build it.')
+    cta = cta.replace('~/contact.html"', contact.replace('&', '&amp;') + '"').replace('Book a demo</span><h2>', 'Talk to us</span><h2>').replace('>Book a demo<', '>Discuss your project<')
+    page(f'industries/{i["id"]}/index.html', i['name'] + ' — FlexiNex Technologies',
+         'FlexiNex Technologies digital services: mobile application development, website design and development, custom web applications, API and system integration, and application maintenance and support.',
+         hero + ov + services + why + cta, current='industries.html')
+
 NUM_WORDS = {5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine',10:'Ten'}
 
 def rich_industry_page(i):
@@ -1132,7 +1261,9 @@ def industry_page(i):
 
 def industry_pages():
     for i in INDUSTRIES:
-        if i['id'] in RICH:
+        if i.get('svc'):
+            digital_page(i)
+        elif i['id'] in RICH:
             rich_industry_page(i)
         elif i['id'] != 'manufacturing':
             industry_page(i)

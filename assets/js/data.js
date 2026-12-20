@@ -585,6 +585,10 @@ window.FX = {
   {
    "id": "logistics",
    "name": "Logistics & Supply Chain"
+  },
+  {
+   "id": "web-mobility",
+   "name": "Web Development & Mobility"
   }
  ]
 };

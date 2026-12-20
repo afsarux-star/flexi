@@ -430,6 +430,62 @@ if (indNav.length) {
   $$('.ind-block').forEach(b => spy.observe(b));
 }
 
+/* ---------- web development & mobility: service explorer with device stage ---------- */
+$$('[data-dx]').forEach(box => {
+  const items = $$('.dx-item', box), tabs = items.map(it => $('button', it));
+  const stage = $('.dx-stage', box), tilt = $('.dx-tilt', box);
+  const bs = $$('.bs', box), ps = $$('.ps', box), DUR = 6500;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, timer = null, visible = false, hover = false;
+  box.style.setProperty('--dx-dur', DUR / 1000 + 's');
+  function show(i, user) {
+    cur = (i + items.length) % items.length;
+    items.forEach((it, k) => { const on = k === cur; it.classList.toggle('on', on); tabs[k].setAttribute('aria-selected', String(on)); tabs[k].tabIndex = on ? 0 : -1; });
+    stage.dataset.s = cur;
+    [bs, ps].forEach(list => list.forEach((el, k) => {
+      if (k === cur) { el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); } else el.classList.remove('on');
+    }));
+    if (user) { box.classList.add('manual'); stop(); } else restart();
+  }
+  function restart() {
+    const b = $('.bar', items[cur]); if (b) { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }
+    stop(); if (!reduce && visible && !hover && !box.classList.contains('manual')) timer = setTimeout(() => show(cur + 1), DUR);
+  }
+  function stop() { clearTimeout(timer); timer = null; }
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => show(k, true));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); show(cur + d, true); tabs[cur].focus(); }
+    });
+  });
+  box.addEventListener('mouseenter', () => { hover = true; box.classList.add('paused'); stop(); });
+  box.addEventListener('mouseleave', () => { hover = false; box.classList.remove('paused'); restart(); });
+  new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; visible ? restart() : stop(); }), { threshold: .3 }).observe(box);
+  if (reduce) box.classList.add('manual');
+  show(0);
+  // subtle 3D tilt that follows the pointer
+  if (!reduce && matchMedia('(pointer:fine)').matches) {
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      tilt.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
+    });
+    stage.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
+  }
+  // service chips in the overview jump to the matching service
+  $$('.dx-chip[data-go]').forEach(c => c.addEventListener('click', () => {
+    show(+c.dataset.go, true);
+    const y = box.getBoundingClientRect().top + scrollY - 110;
+    if (lenis) lenis.scrollTo(y); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+});
+
+/* ---------- spotlight cards follow the pointer ---------- */
+$$('.spot-card').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
+
 /* ---------- industry pages: capability explorer ---------- */
 $$('[data-capx]').forEach(box => {
   const tabs = $$('[role=tab]', box), panels = $$('[role=tabpanel]', box), DUR = 7000;
