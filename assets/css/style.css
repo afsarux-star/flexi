@@ -1317,3 +1317,8 @@ a.scard:hover{transform:translateX(4px)}
 .flow-sec{padding-top:clamp(40px,5vw,72px)}
 .flow-sec .flowv{margin-top:0}
 .flow-sec + .sec{padding-top:0}
+/* footer brand copy: tagline + two short paragraphs */
+.fgrid p.f-tag{color:var(--ink);font-weight:600;margin-top:1.3rem}
+.fgrid p.f-tag + p{margin-top:.5rem}
+.fgrid p.f-more{margin-top:.7rem}
+.fgrid > div:first-child p{max-width:40ch;line-height:1.6}
