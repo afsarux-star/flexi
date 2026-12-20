@@ -573,7 +573,7 @@ def products_page():
 def product_page(p):
     i = PRODUCTS.index(p)
     feats = ''.join(f'<div class="card spot r"><span class="ic">{ic(k)}</span><h3>{t}</h3><p>{d}</p></div>' for t,d,k in p['features'])
-    flow = ''.join(f'<div class="fl"><span class="b">{ic(k)}</span><h4>{t}</h4><p>{d}</p></div>' for t,d,k in p['flow'])
+    flow = ''.join(f'<li style="--i:{n}"><span class="fv-ic">{ic(k)}</span><b>{t}</b><small>{d}</small></li>' for n,(t,d,k) in enumerate(p['flow']))
     bens = ''.join(f'<div class="r"><span class="eyebrow">{j+1:02d}</span><h3 class="h3" style="margin:.9rem 0 .6rem">{t}</h3><p class="muted">{d}</p></div>' for j,(t,d) in enumerate(p['benefits']))
     others = [q for q in PRODUCTS if q is not p]
     rel = ''.join(f'<a href="~/{q["url"]}" class="card spot r"><span class="ic">{ic(q["icon"])}</span><h3>{q["name"] if q["slug"]!="erp" else "ERP"}</h3><p>{E(q["tag"])}</p><span class="tlink">Explore {ic("right", sw="2")}</span></a>' for q in others)
@@ -588,9 +588,10 @@ def product_page(p):
 <section class="sec paper" id="features"><div class="wrap">
   <div class="head-row"><div><span class="eyebrow r">Features</span><h2 class="h2 r">Everything your team needs, in one module.</h2></div><p class="lead r">Configured during implementation to match your documents, approvals and reports.</p></div>
   <div class="grid g4">{feats}</div></div></section>
-<section class="sec dark pt-host"><div class="pt-gl" data-particles data-size="2" aria-hidden="true"></div><div class="wrap">
-  <div class="head-row"><div><span class="eyebrow r">How it flows</span><h2 class="h2 r">One process, start to finish.</h2></div><p class="lead r">Each step updates the next automatically — no re-typing between departments.</p></div>
-  <div class="flow" style="--n:{len(p["flow"])}"><div class="fl-line"><i></i></div>{flow}</div></div></section>
+<section class="sec flow-sec"><div class="wrap">
+  <div class="flowv r" style="--n:{len(p["flow"])}"><canvas class="gl" data-silk="indigo" data-shift=".25"></canvas>
+    <div class="fv-h"><span class="eyebrow" style="color:#c7d2fe">How it flows</span><h3>One process, start to finish.</h3><p class="fv-sub">Each step updates the next automatically — no re-typing between departments.</p></div>
+    <ol class="fv-track">{flow}</ol></div></div></section>
 {faq_block(p["faqs"], title=f'{p["label"]} questions.')}
 <section class="sec paper"><div class="wrap">
   <div class="head-row"><div><span class="eyebrow r">Works with</span><h2 class="h2 r">Better together.</h2></div><div class="r">{tlink("Next: " + nxt["name"], "~/" + nxt["url"])}</div></div>

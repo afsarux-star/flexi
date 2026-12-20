@@ -1322,3 +1322,7 @@ a.scard:hover{transform:translateX(4px)}
 .fgrid p.f-tag + p{margin-top:.5rem}
 .fgrid p.f-more{margin-top:.7rem}
 .fgrid > div:first-child p{max-width:40ch;line-height:1.6}
+/* product pages: process flow in the animated card */
+.fv-sub{color:#a6a8bb;margin-top:.6rem;font-size:1rem;max-width:56ch}
+.fv-track small{display:block;margin-top:-6px;font-size:.85rem;line-height:1.4;color:#a6a8bb;max-width:16ch}
+.flow-sec .flowv{padding-bottom:48px}
