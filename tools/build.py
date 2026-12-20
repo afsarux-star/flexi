@@ -647,10 +647,10 @@ def projects_page():
 # ------------------------------------------------------------------ ABOUT
 def about_page():
     pr = ''.join(f'<div class="card spot r"><span class="ic">{ic(k)}</span><h3>{t}</h3><p>{d}</p></div>' for t,d,k in PRINCIPLES)
-    body = page_hero([('Home','~/index.html'),('About us','')],'About FlexiNex','Flexible solutions. Smarter technology.','We are a Chennai team building connected ERP, HRMS, CRM and asset management software for growing businesses — and staying with our clients long after go-live.',
+    body = page_hero([('Home','~/index.html'),('About us','')],'About FlexiNex','Flexible solutions. Smarter technology.','We build connected business solutions that bring ERP, HRMS, CRM and Asset Management together to help growing businesses operate smarter, work more efficiently and stay in control.',
         btn('Work with us','~/contact.html','light') + '<a href="#principles" class="btn-o">Our principles</a>', silk='aurora', shift='.6', short=True, art='platform', accent=2) + f'''
 <section class="sec"><div class="wrap"><span class="eyebrow r">Our story</span>
-  <p class="statement" data-words style="margin-top:1.6rem">Growing businesses outgrow spreadsheets long before they can afford rigid, one-size-fits-all software. We build connected systems that fit how each team actually works — and grow with it.</p></div></section>
+  <p class="statement" data-words style="margin-top:1.6rem">Our commitment goes beyond implementation. We work alongside our clients with the technology, expertise and continued support they need to adapt, grow and succeed.</p></div></section>
 <section class="sec dark pt-host"><div class="pt-gl" data-particles data-size="2" aria-hidden="true"></div><div class="wrap">
   <span class="eyebrow r">What drives us</span>
   <p class="quote r" style="margin-top:1.4rem">Software should <em>fit</em> the business — not force the business to fit the software.</p>
