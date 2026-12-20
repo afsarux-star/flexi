@@ -133,7 +133,7 @@ h1,h2,h3,h4,h5{font-family:var(--display);font-weight:400;letter-spacing:-.022em
 .mega-list a:hover .ic{background:var(--violet);color:#fff}
 .mega-list .ic svg{width:19px;height:19px}
 .mega-list b{display:block;font-weight:600;font-size:.94rem}
-.mega-list span span{font-size:.82rem;color:var(--muted)}
+.mega-list span span{display:block;font-size:.82rem;line-height:1.45;color:var(--muted);margin-top:3px}
 .mega-feat{border-radius:16px;background:var(--ink);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;min-height:260px}
 .mega-feat::after{content:"";position:absolute;width:300px;height:300px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,#4f46e5,transparent 70%);opacity:.8}
 .mega-feat > *{position:relative;z-index:1}
