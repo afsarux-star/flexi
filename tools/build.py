@@ -523,7 +523,7 @@ def home():
     <div class="hs-meta"><div class="hs-count"><b id="hsNow">01</b> / <span id="hsAll">{len(PROJECTS):02d}</span></div><div class="hs-bar" id="hsBar"><i></i></div>
     <div class="hs-nav"><button class="circ" id="hsPrev" aria-label="Previous project">{ic("left", sw="2")}</button><button class="circ" id="hsNext" aria-label="Next project">{ic("right", sw="2")}</button></div></div></div>
   <div class="hs-track" id="hsTrack">
-    <div class="pc intro" style="background:#4f46e5 url('~/assets/img/art/intro.svg') center top/cover no-repeat"><h3>Every implementation is a custom fit.</h3><p style="color:rgba(255,255,255,.82);margin-top:.8rem">Scroll to see how FlexiNex connects ERP, HRMS, CRM and assets for different businesses. Click any project for details.</p><p class="sample" style="color:rgba(255,255,255,.6)">Sample projects — replace with real case studies.</p></div>
+    <div class="pc intro" style="background:#4f46e5 url('~/assets/img/art/intro.svg') center top/cover no-repeat"><h3>Every implementation is a custom fit.</h3><p style="color:rgba(255,255,255,.82);margin-top:.8rem">Scroll to see how FlexiNex connects ERP, HRMS, CRM and assets for different businesses. Click any project for details.</p></div>
     {cards}
     <div class="pc end"><h3>Your project could be next.</h3><p>See every project, filter by industry and module.</p>{btn("View all projects","~/projects.html","sm")}</div>
   </div></div></section>'''
@@ -639,7 +639,6 @@ def projects_page():
   <div id="filters" class="r"><div class="filters" role="group" aria-label="Filter by industry">{fb}</div>
   <div class="filters" role="group" aria-label="Filter by module" style="margin-top:-20px">{fm}<span class="fcount" id="fcount" aria-live="polite"></span></div></div>
   <div class="pgrid">{cards}</div>
-  <p class="sample">Sample projects — replace with real FlexiNex case studies and photos in tools/build.py.</p>
 </div></section>
 {cta_band(title='Your project could be next.')}{MODAL}'''
     page('projects.html','Projects — FlexiNex Technologies','Selected FlexiNex implementations across manufacturing, distribution, construction, services and institutions.', body, current='projects.html')
