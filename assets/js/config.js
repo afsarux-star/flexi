@@ -8,7 +8,7 @@
      - Node server (server/server.js) hosting this site:      '/api/contact'
      - PHP hosting with contact.php in the site root:          'contact.php' */
 window.FX_CONFIG = {
-  web3formsKey: '',
+  web3formsKey: '4956ae30-4147-445b-beab-841bfad53097',
   contactEndpoint: '/api/contact',
   email: 'sales@flexinextechnologies.com'
 };
