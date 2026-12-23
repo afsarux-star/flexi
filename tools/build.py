@@ -685,10 +685,6 @@ def contact_page():
     <div class="fld"><select id="size" name="size"><option value="">Select</option><option>1–25</option><option>26–100</option><option>101–500</option><option>500+</option></select><label for="size">Team size</label></div>
     <div class="fld"><select id="industry" name="industry"><option value="">Select</option>{inds}<option value="other">Other</option></select><label for="industry">Industry</label></div>
     <div class="full"><div class="grp-t">Modules you're interested in</div><div class="chips">{mods}</div></div>
-    <div class="full"><div class="grp-t">Preferred way to reach you</div><div class="chips">
-      <input type="radio" name="pref" id="p-email" value="Email" checked><label for="p-email">Email</label>
-      <input type="radio" name="pref" id="p-phone" value="Phone call"><label for="p-phone">Phone call</label>
-      <input type="radio" name="pref" id="p-wa" value="WhatsApp"><label for="p-wa">WhatsApp</label></div></div>
     <div class="fld full"><textarea id="message" name="message" placeholder=" "></textarea><label for="message">Tell us about your business and what you'd like to improve</label></div>
     <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
     <label class="full consent"><input type="checkbox" name="consent" checked> I agree to be contacted by FlexiNex about my enquiry.</label>
