@@ -1,8 +1,14 @@
-/* Where the contact form sends enquiries. Pick one:
-   - Node server (server/server.js) hosting this site:      '/api/contact'   (default)
-   - PHP hosting with contact.php in the site root:          'contact.php'
-   - Static host (e.g. GitHub Pages) + Node server elsewhere: 'https://your-api-host.com/api/contact' */
+/* Where the "Request your demo" form sends enquiries.
+
+   Web3Forms (recommended for GitHub Pages / any static host):
+     1. Go to https://web3forms.com, enter the email address that should receive enquiries,
+        and copy the access key they email you.
+     2. Paste it into web3formsKey below. Enquiries are then emailed to that address.
+   With web3formsKey empty, the form falls back to contactEndpoint:
+     - Node server (server/server.js) hosting this site:      '/api/contact'
+     - PHP hosting with contact.php in the site root:          'contact.php' */
 window.FX_CONFIG = {
+  web3formsKey: '',
   contactEndpoint: '/api/contact',
   email: 'sales@flexinextechnologies.com'
 };

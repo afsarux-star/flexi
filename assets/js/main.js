@@ -598,6 +598,24 @@ if (form) {
   Object.keys(rules).forEach(n => { const el = form.elements[n]; el && el.addEventListener('blur', () => check(n)); el && el.addEventListener('input', () => el.closest('.fld').classList.contains('bad') && check(n)); });
 
   const msg = $('#formMsg'), btn = $('.submit', form);
+  // Web3Forms: emails the enquiry to the address the access key was created for.
+  async function sendWeb3Forms(d) {
+    const label = v => { const i = form.querySelector(`input[name="modules"][value="${CSS.escape(v)}"]`); const l = i && form.querySelector(`label[for="${i.id}"]`); return l ? l.textContent.trim() : v; };
+    const opt = sel => (sel && sel.selectedIndex > 0) ? sel.options[sel.selectedIndex].text : '—';
+    const payload = {
+      access_key: CFG.web3formsKey,
+      subject: `New demo request — ${d.company} (${d.name})`,
+      from_name: 'FlexiNex website',
+      botcheck: false,
+      'Name': d.name, 'Company': d.company, email: d.email, 'Phone': d.phone || '—',
+      'Team size': opt(form.size), 'Industry': opt(form.industry),
+      'Modules': d.modules.length ? d.modules.map(label).join(', ') : '—',
+      'Message': d.message || '—', 'Sent from page': location.href
+    };
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.success) throw new Error((out.body && out.body.message) || out.message || `Request failed (${res.status})`);
+  }
   form.addEventListener('submit', async e => {
     e.preventDefault(); msg.className = 'form-msg';
     const ok = Object.keys(rules).map(check).every(Boolean);
@@ -605,14 +623,18 @@ if (form) {
     if (!form.consent.checked) { msg.className = 'form-msg bad'; msg.textContent = 'Please agree to be contacted so we can reply.'; return; }
     const data = {
       name: form.name.value.trim(), company: form.company.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(),
-      size: form.size.value, industry: form.industry.value, contactPref: (form.querySelector('input[name="pref"]:checked') || {}).value || 'Email',
+      size: form.size.value, industry: form.industry.value, contactPref: 'Email',
       modules: $$('input[name="modules"]:checked', form).map(i => i.value), message: form.message.value.trim(), website: form.website.value, page: location.pathname
     };
     btn.disabled = true; $('.t', btn).textContent = 'Sending…';
     try {
-      const res = await fetch(CFG.contactEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok || !out.ok) throw new Error(out.error || `Request failed (${res.status})`);
+      if (data.website) { /* honeypot filled: a bot. Pretend success, send nothing. */ }
+      else if (CFG.web3formsKey) await sendWeb3Forms(data);
+      else {
+        const res = await fetch(CFG.contactEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || `Request failed (${res.status})`);
+      }
       $$('.form > *:not(.done)', form.parentElement).forEach(el => el.style.display = 'none');
       const done = $('.done', form); done.style.display = 'block';
       $('#doneName').textContent = data.name.split(' ')[0];
